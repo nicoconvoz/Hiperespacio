@@ -136,3 +136,67 @@ fórmula exacta ½ + 1/(k − 1).
 
 **Reproducir:** `go run ./cmd/tejido` (el piso 4 tarda alrededor de un minuto:
 el conteo en cajas es un programa dinámico de costo k·L²·p).
+
+---
+
+## H3 — El organismo: la dimensión no se declara, se mide
+
+**La idea del capitán.** Dimensiones agrupadas en un organismo tridimensional
+(el cardumen de Razar, Janax, `documentacion/so/ideas.md`, 2026-11-03) que crea
+puentes entre direcciones doblándolas, con capas superpuestas que no se tocan.
+Y para decidir dónde se dobla, su diagrama de Venn de Janax (`so/venn.inc`):
+dos conjuntos, una palabra con regiones, criterio, orden y cantidad.
+
+**A qué se parece en el oficio.** Dimensión espectral (la usa la gravedad
+cuántica: Ambjørn, Jurkiewicz y Loll, 2005); redes de mundo pequeño (Watts y
+Strogatz, 1998); dimensiones compactas de Kaluza-Klein; capas que comparten
+coordenadas sin interactuar. Lo propio: la palabra Venn como el lenguaje que
+decide qué pares superpuestos se vuelven puente.
+
+**El instrumento.** Un caminante perezoso (se queda con probabilidad ½) suelta
+desde un lugar; la probabilidad de volver cae como t^(−d/2), así que
+d_s = −2·dlog P/dlog t. Se resta el equilibrio para que el tamaño finito no
+mienta. Juez: en toros chicos de dimensión 1, 2 y 3 la simulación coincide con
+la fórmula exacta de autovalores a 10⁻¹².
+
+**Mediciones** (`go run ./cmd/tejido`):
+
+- **La regla:** recta, plano y espacio dan 1,009, 2,011 y 3,090.
+- **Kaluza-Klein:** un cubo de 41 con un anillo de 6 capas en cada lugar.
+  Dimensión según la escala: [2,4] 2,66 · [4,10] 3,83 · [10,20] 4,28 ·
+  [20,40] 3,98 · [40,80] 3,41 · [80,150] 3,09 · [150,300] 3,11. **De cerca se
+  ve la cuarta dirección; de lejos desaparece.** La primera ventana está
+  dominada por la discreción de la red, y el pico de 4,28 es el sobretiro de la
+  transición, cuando el anillo se llena.
+- **Doblar con puentes al azar** (cubo de 31, 29.791 lugares, dimensión en
+  [20,40]): 0 puentes 3,06 · 744 3,23 · 1.489 3,36 · 2.979 3,67 · 5.958 4,24 ·
+  29.791 8,24. Cuantos más pliegues, más dimensiones aparentes: con un puente
+  por lugar el organismo ya parece de 8.
+- **Superpuestas sin tocarse:** con la palabra Venn sin la región común, la
+  fuga a la otra capa en 50 pasos es **0 exacto**.
+- **La palabra decide la geometría:** los mismos 30 puentes, fuga a la otra
+  capa en 10 pasos:
+
+| criterio | desde el centro | desde lejos |
+|---|---|---|
+| cercanía al centro | 0,342 | **0 exacto** |
+| disperso | 0,030 | 0,147 |
+
+Con los puentes juntos en el centro, desde lejos no se cruza en 10 pasos: el
+puente está fuera del alcance del caminante, como fuera de un cono de luz.
+
+**Dos predicciones que fallaron, anotadas.**
+1. Kaluza-Klein con un anillo de 12 sobre un cubo de 31 dio 3,76 a escala
+   larga, no 3. La ventana [120, 240] caía dentro del tiempo de llenado del
+   propio anillo, τ = M²/(π²σ²) ≈ 117 pasos. Se corrigió con la fórmula (anillo
+   de 6, τ ≈ 29; cubo de 41, saturación ≈ 1.360), no tanteando.
+2. Los puentes iban a subir la dimensión «al menos +1» con n/20 puentes:
+   número puesto a ojo, y midió +0,30. Ahora se pre-registra solo la dirección
+   (más puentes, más dimensión) y la tabla dice cuánto.
+
+**Lectura honesta.** Nada de esto es una dimensión física nueva: es la
+dimensión que percibe un caminante en un grafo. Lo que muestra es que, en el
+organismo del capitán, **la dimensión depende de la escala y de los pliegues**,
+y que la palabra Venn es un lenguaje suficiente para decidir dónde se dobla.
+
+**Reproducir:** `go run ./cmd/tejido` (el piso 5 tarda unos segundos).

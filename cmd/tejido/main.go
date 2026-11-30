@@ -128,5 +128,33 @@ func main() {
 		fmt.Printf("k=%d: %.4f  ", k, tejido.ExponenteUmbral(k))
 	}
 	fmt.Println()
-}
 
+	fmt.Println("\n== 5. EL ORGANISMO: la dimension medida por un caminante ==")
+	for _, c := range []struct{ L, d int }{{2001, 1}, {201, 2}, {41, 3}} {
+		g := tejido.Toro(c.L, c.d)
+		fmt.Printf("  toro de dimension %d: medida %.3f\n", c.d, tejido.DimEspectral(tejido.Calor(g, 0, 200), g.N(), 100, 200))
+	}
+	kk := tejido.Producto(tejido.Toro(41, 3), tejido.Toro(6, 1))
+	pk := tejido.Calor(kk, 0, 300)
+	fmt.Print("  cubo con un anillo de 6 capas en cada lugar, dimension segun la escala:\n   ")
+	for _, v := range [][2]int{{2, 4}, {4, 10}, {10, 20}, {20, 40}, {40, 80}, {80, 150}, {150, 300}} {
+		fmt.Printf(" [%d,%d]: %.2f", v[0], v[1], tejido.DimEspectral(pk, kk.N(), v[0], v[1]))
+	}
+	fmt.Println()
+	base := tejido.Toro(31, 3)
+	n := base.N()
+	fmt.Print("  puentes al azar sobre un cubo de 31, dimension en [20,40]:")
+	for _, b := range []int{0, n / 40, n / 20, n / 10, n / 5, n} {
+		fmt.Printf("  %d: %.2f", b, tejido.DimEspectralMedia(tejido.ConPuentes(base, b, 7), 20, 40, 8, 3))
+	}
+	fmt.Println()
+	b15 := tejido.Toro(15, 3)
+	sin := tejido.OrganismoVenn(b15, tejido.PalabraVenn{Regiones: tejido.VennSoloA | tejido.VennSoloB})
+	fmt.Printf("  palabra Venn sin la region comun: fuga a la otra capa en 50 pasos = %v\n", tejido.FugaACapa(sin, b15.N(), 0, 50))
+	cerca := tejido.OrganismoVenn(b15, tejido.PalabraVenn{Regiones: tejido.VennComunes, Criterio: tejido.CritCercania, Cantidad: 30})
+	disp := tejido.OrganismoVenn(b15, tejido.PalabraVenn{Regiones: tejido.VennComunes, Criterio: tejido.CritDisperso, Cantidad: 30})
+	c := tejido.Centro(b15)
+	fmt.Println("  30 puentes, fuga a la otra capa en 10 pasos:   desde el centro    desde lejos")
+	fmt.Printf("    criterio cercania al centro              %.3e         %.3e\n", tejido.FugaACapa(cerca, b15.N(), c, 10), tejido.FugaACapa(cerca, b15.N(), 0, 10))
+	fmt.Printf("    criterio disperso                        %.3e         %.3e\n", tejido.FugaACapa(disp, b15.N(), c, 10), tejido.FugaACapa(disp, b15.N(), 0, 10))
+}
