@@ -20,7 +20,7 @@ El modelo motivador (la nota al pie 3 del anuncio de Alpöge) y su relación con
 (`01-f1-y-la-superficie.md`), el piso 3 (forma de Weil sobre ℤ, `02-positividad-de-weil.md`) ni los pisos
 posteriores, que se tratan en los capítulos hermanos `04-organismo-venn-nudo-membrana.md`, `05-el-murcielago.md`,
 `06-el-vortice-del-siete.md` y `07-el-circuito-del-siete.md`. El programa `cmd/tejido` se menciona sólo como
-consumidor (`cmd/tejido/main.go:121-150`); su especificación completa está en `08-el-comando-y-la-reproduccion.md`.
+consumidor (`cmd/tejido/main.go:124-153`); su especificación completa está en `08-el-comando-y-la-reproduccion.md`.
 
 Todas las rutas son relativas a la raíz del repositorio (módulo `github.com/nicoconvoz/Hiperespacio`, `go.mod:1`).
 
@@ -97,7 +97,7 @@ p·N(p, k, p) = Σ_{h=0}^{p−1} S_k(h) = p^k + (p − 1)·p^⌈k/2⌉,
 
 de modo que para k par ε = +1 exactamente (derivación; ver §4.4 para lo que la prueba fija). Para k impar la misma
 identidad da p·N = p^k + (p − 1)·p^((k+1)/2); ni la batería ni el programa lo verifican, porque ambos recorren sólo
-k par (`tejido/cadena_test.go:102`, `cmd/tejido/main.go:130`).
+k par (`tejido/cadena_test.go:102`, `cmd/tejido/main.go:133`).
 
 Para una caja [0, L)^k con 1 ≤ L ≤ p, sea P la proyección diagonal sobre [0, L). Entonces
 S_B(h) := Σ_{x∈[0,L)^k} e_p(h·Q_k(x)) = **1**_Lᵀ·(M·P)^(k−2)·M·**1**_L para k ≥ 2, y con ‖P‖ ≤ 1, ‖M‖ = √p,
@@ -192,7 +192,7 @@ referencia son `camino` (`tejido/cadena_test.go:31-37`) y `estrella` (`tejido/ca
 
 **Resultado medido citado.** Con p = 101 y h = 1, |S| camino / p^k vale 9,9·10⁻³ (k = 2, 3), 9,8·10⁻⁵ (k = 4, 5),
 9,7·10⁻⁷ (k = 6, 7) y 9,6·10⁻⁹ (k = 8, 9) (H2, `docs/HALLAZGOS.md:103-110`), producido por
-`cmd/tejido/main.go:122-128`. Los veredictos pre-registrados se dan por cumplidos a 10⁻⁹ en p = 11 y 101, k = 2 … 9
+`cmd/tejido/main.go:125-131`. Los veredictos pre-registrados se dan por cumplidos a 10⁻⁹ en p = 11 y 101, k = 2 … 9
 (H2, `docs/HALLAZGOS.md:112-114`).
 
 ---
@@ -278,14 +278,14 @@ Con L = p, p·N − p^k = (p − 1)·p^⌈k/2⌉ (§1.3). Con L < p, el error p�
 | Cota de la cadena en cajas | `TestBoxCountObeysChainBound`, etiqueta V4 (`tejido/cadena_test.go:113-127`) | p = 101, k = 2 … 7, L ∈ {5, 10, 20, 40, 101}; error ≤ cota·(1 + 10⁻¹²) (`tejido/cadena_test.go:122`). Pre-registrada. |
 
 Observación: la prueba del signo fija |ε| = 1, no el signo. El valor ε = +1 exacto (p = 31, k = 2 … 8) es un resultado
-medido de H2 (`docs/HALLAZGOS.md:117-119`), producido por `cmd/tejido/main.go:129-134`, y coincide con la derivación
+medido de H2 (`docs/HALLAZGOS.md:117-119`), producido por `cmd/tejido/main.go:132-137`, y coincide con la derivación
 de §1.3.
 
 **Resultados medidos citados.** La cota de la cadena se cumple en todos los casos de `TestBoxCountObeysChainBound`
-(p = 101). El programa recorre además p = 1009 con L ∈ {16, 32, 64, 128} y k = 3 … 7 (`cmd/tejido/main.go:138-140`),
+(p = 101). El programa recorre además p = 1009 con L ∈ {16, 32, 64, 128} y k = 3 … 7 (`cmd/tejido/main.go:141-143`),
 pero sólo imprime el error relativo |p·N/L^k − 1|, sin comprobar la cota: en esa tabla no hay aserción. El error
 relativo baja con L y con k, por ejemplo con L = 128 vale 6,9 para k = 3 y 1,6·10⁻⁴ para k = 6, con la misma escalera
-par/impar (H2, `docs/HALLAZGOS.md:120-125`; tabla producida por `cmd/tejido/main.go:135-145`). La
+par/impar (H2, `docs/HALLAZGOS.md:120-125`; tabla producida por `cmd/tejido/main.go:138-148`). La
 corrida completa del piso 4 tarda alrededor de un minuto (`docs/HALLAZGOS.md:137-138`).
 
 ---
@@ -319,14 +319,14 @@ k ≥ 2, θ(k) > ½ y θ(k) → ½ cuando k → ∞.
 
 Historia registrada: la primera versión de esta prueba exigía 0,5 ± 10⁻³ en k = 1001 y falló, porque el valor exacto es
 0,5 + 1/1000; se reemplazó por la identidad exacta (H2, `docs/HALLAZGOS.md:133-135`). El programa imprime θ para
-k ∈ {3, 5, 10, 100, 1000} (`cmd/tejido/main.go:146-150`).
+k ∈ {3, 5, 10, 100, 1000} (`cmd/tejido/main.go:149-153`).
 
 ---
 
 ## 6. Reproducción
 
 - Pruebas: `go test ./tejido -run 'Chain|Link|Star|ZeroCount|BoxCount|Threshold'`.
-- Tablas de H2: `go run ./cmd/tejido`, sección "4. LA CADENA" (`cmd/tejido/main.go:121-150`).
+- Tablas de H2: `go run ./cmd/tejido`, sección "4. LA CADENA" (`cmd/tejido/main.go:124-153`).
 
 Todo es determinista: no hay semillas ni sorteos en este piso.
 

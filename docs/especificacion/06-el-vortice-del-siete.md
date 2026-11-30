@@ -1,4 +1,4 @@
-# 06. Piso 8: el vórtice del Siete (campo de gauge discreto con el grupo del reloj)
+# 06. Pisos 8 y 11: el vórtice del Siete y la brújula de dos vórtices (campo de gauge discreto con el grupo del reloj)
 
 ## Alcance
 
@@ -10,7 +10,8 @@ rectangulares; el caminante perezoso sobre el espacio total (sitio, reloj); el e
 órbitas de r ↦ 2r en las unidades. Las fuentes son `tejido/vortice.go` y su prueba `tejido/vortice_test.go`.
 El conductor de línea de comandos es `pisoVortice` (`cmd/tejido/vortice.go:10-47`), despachado por
 `-piso 8` (`cmd/tejido/main.go:43`); sólo imprime y no se especifica aquí más allá de las mediciones que
-reporta H6.
+reporta H6. La §7 especifica además la brújula de dos vórtices del piso 11 (`tejido/brujula.go`,
+`tejido/brujula_test.go`; H9), que comparte el mecanismo de transporte por corte.
 
 No cubre: el conteo sobre F₁ y la superficie ([01-f1-y-la-superficie.md](01-f1-y-la-superficie.md)), la
 positividad de Weil ([02-positividad-de-weil.md](02-positividad-de-weil.md)), la cadena de sumas
@@ -275,6 +276,114 @@ base 18 → 8 caras, 2 vórtices (`tejido/vortice_test.go:95`). Coinciden con φ
 dos en 8, 16, 18 y 22, y que esa lista coincide con la del «reloj completo» del teorema del Siete medida en
 otro proyecto (Diosyunalma); esa coincidencia externa no se verifica en este repositorio.
 
+## 7. Piso 11: la brújula de dos vórtices (`tejido/brujula.go`)
+
+Sección agregada por la revisión de completitud: el tipo `Brujula` (commit `c8cb8ad`) no estaba documentado en
+ningún capítulo. Es un plano (ℤ/L)² con nueve hilos por sitio y **dos** núcleos cuyos giros no conmutan; reutiliza
+la idea de transporte por corte de §2, pero en dos dimensiones y con el reloj fijo en ℤ/9.
+
+### 7.1 Definiciones
+
+- **Hoja.** Estado del reloj r ∈ ℤ/9; la hoja 0 se nombra 9 en la salida (`cmd/tejido/brujula.go:18-23`).
+- **Letras** (`letra`, `tejido/brujula.go:37-49`): A: r ↦ 2r; a: r ↦ 5r (inverso de A, pues 2·5 ≡ 1 mod 9);
+  B: r ↦ r + 1; b: r ↦ r + 8 (inverso de B). Cualquier otro byte deja r fijo (`tejido/brujula.go:48`).
+- **Melodía.** Palabra w = c₁c₂…c_n sobre {A, a, B, b}; se toca de izquierda a derecha:
+  Tocar(r, w) = c_n(…c₂(c₁(r))) (`tejido/brujula.go:52-57`). Ejemplo fijado por prueba: Tocar(1, "AB") = 3 y
+  Tocar(1, "BA") = 4 (`tejido/brujula_test.go:12-20`).
+- **Grupo generado.** ⟨A, B⟩ = {r ↦ u·r + t : u ∈ (ℤ/9)^×, t ∈ ℤ/9}, el grupo afín Aff(ℤ/9), de orden
+  φ(9)·9 = 6·9 = 54, porque 2 genera (ℤ/9)^× (orden 6) y B genera las traslaciones (`tejido/brujula.go:16-18`).
+
+### 7.2 Contrato de `Brujula` y `NuevaBrujula`
+
+`Brujula{L, xa, xb, yc int}` (`tejido/brujula.go:27-29`); `NuevaBrujula(L, xa, xb, yc)` sólo copia los campos
+(`tejido/brujula.go:32`). Núcleo A entre las columnas xa y xa+1, núcleo B entre xb y xb+1, ambos entre las filas
+yc e yc+1 (`tejido/brujula.go:20-21`). xa < 0 o xb < 0 desactiva ese vórtice (`tejido/brujula.go:28`). `md`
+reduce módulo L (`tejido/brujula.go:34`).
+
+### 7.3 Transporte: `paso` y `Recorrer`
+
+**`paso(x, y, dx, dy, r)`** (`tejido/brujula.go:60-79`). Sólo los enlaces verticales entre las filas yc e yc+1
+transportan. Con x' = md(x):
+
+| Enlace | Condición | Efecto | Referencia |
+|---|---|---|---|
+| subida (dy = +1) desde md(y) = yc | xa ≥ 0 y x' ≤ xa (corte A, hacia la izquierda) | `letra('a')` | `tejido/brujula.go:62-65` |
+| subida (dy = +1) desde md(y) = yc | xb ≥ 0 y x' ≥ xb + 1 (corte B, hacia la derecha) | `letra('B')` | `tejido/brujula.go:66-68` |
+| bajada (dy = −1) con md(y−1) = yc | xa ≥ 0 y x' ≤ xa | `letra('A')` | `tejido/brujula.go:70-73` |
+| bajada (dy = −1) con md(y−1) = yc | xb ≥ 0 y x' ≥ xb + 1 | `letra('b')` | `tejido/brujula.go:74-76` |
+
+Los cortes salen de cada núcleo en sentidos opuestos hasta la costura, para no superponerse
+(`tejido/brujula.go:21-23`). Un lazo antihorario que rodea sólo el núcleo A cruza el corte A una vez en bajada y
+aplica A; uno que rodea sólo B cruza el corte B una vez en subida y aplica B.
+
+**`Recorrer(r, w)`** (`tejido/brujula.go:84-121`). Para cada letra recorre un rectángulo real de la red con
+base (x₀, y₀) = (xa + 4, yc − 4) y alto 8 (`tejido/brujula.go:85-86`), llamando a `paso` en cada enlace
+(`tejido/brujula.go:88-93`): ancho 6 hacia la izquierda para A/a (llega a xa − 2), ancho xb + 4 − x₀ hacia la
+derecha para B/b (llega a xb + 4) (`tejido/brujula.go:94-95`); mayúsculas en sentido antihorario, minúsculas en
+horario (`tejido/brujula.go:97-118`).
+
+**Invariante (la melodía es la holonomía).** Recorrer(r, w) = Tocar(r, w). Verificado para r = 1 y
+w ∈ {A, B, AB, BA, aB, AAb, BBBA} por `TestMelodyIsTheLatticeHolonomy` (`tejido/brujula_test.go:25-32`), con el
+plano de prueba `NuevaBrujula(21, 5, 13, 10)` (`tejido/brujula_test.go:8`).
+
+**Precondiciones implícitas de `Recorrer`** (deducidas de la geometría, no validadas por el código): xa ≥ 2
+(para que xa − 2 no se reduzca módulo L), xa + 4 ≤ xb (que el tramo vertical de la base no cruce el corte B),
+xb + 4 < L, L > 9 (que los tramos verticales de alto 8 no den la vuelta al toro) y ambos vórtices activos. El
+plano probado (L = 21, xa = 5, xb = 13, yc = 10) las cumple.
+
+**Complejidad.** `Tocar`: O(|w|). `Recorrer`: O(|w|·(16 + 2·ancho)) llamadas a `paso`, memoria O(1).
+
+### 7.4 Búsquedas en el grupo: `Alcanzables`, `TamanoGrupo`, `Rumbo`
+
+- **`Alcanzables(r0, vortices)`** (`tejido/brujula.go:125-149`): búsqueda en anchura sobre ℤ/9 con las letras de
+  `vortices` y sus minúsculas (`tejido/brujula.go:129-131`); devuelve la órbita de r0 en orden ascendente
+  (`tejido/brujula.go:142-148`). Con "A" la órbita de 1 es 1·⟨2⟩ = {1, 2, 4, 5, 7, 8} (6 hojas); con "AB", las 9.
+- **`TamanoGrupo()`** (`tejido/brujula.go:153-173`): búsqueda en anchura sobre permutaciones de 9 elementos
+  (arreglos `[9]int` como clave de mapa), componiendo cada permutación con cada letra de "AaBb"
+  (`tejido/brujula.go:161-165`); devuelve 54.
+- **`Rumbo(r0, meta)`** (`tejido/brujula.go:177-195`): búsqueda en anchura desde r0 sobre las letras en el orden
+  A, a, B, b (`tejido/brujula.go:186`); guarda en `previo` la palabra completa de cada estado descubierto
+  (`tejido/brujula.go:189`) y devuelve la de `meta`. Es una melodía de longitud mínima; entre varias mínimas
+  devuelve la primera en orden de anchura con ese orden de letras. Devuelve "" si r0 = meta.
+
+**Invariante.** Las cuatro funciones algebraicas (`Tocar`, `Alcanzables`, `TamanoGrupo`, `Rumbo`) no consultan
+L, xa, xb ni yc; `Alcanzables` recibe el conjunto de vórtices como argumento.
+
+**Complejidad.** `Alcanzables` y `Rumbo`: a lo sumo 9·4 transiciones; `TamanoGrupo`: 54·4 composiciones de 9
+entradas y 54 claves. Todas deterministas.
+
+**Pruebas.** `TestTwoVorticesOpenEverySheet` (`tejido/brujula_test.go:38-49`): 6 hojas con "A", 9 con "AB",
+grupo de 54. `TestCompassFindsShortestMelody` (`tejido/brujula_test.go:53-66`): para cada meta ∈ {0, …, 8},
+Tocar(1, Rumbo(1, meta)) = meta y ninguna palabra más corta (enumeradas por `palabras`,
+`tejido/brujula_test.go:68-83`) llega a meta.
+
+### 7.5 Control con caminantes: `MasaPorHilo`
+
+**Contrato.** `MasaPorHilo(x, y, r0, T)` (`tejido/brujula.go:199-230`) suelta masa 1 en (x, y, r0) y devuelve,
+tras T pasos, la masa total por hilo (vector de 9).
+
+**Algoritmo.** Índice idx(x, y, r) = (md(y)·L + md(x))·9 + r (`tejido/brujula.go:203`). Caminante perezoso:
+en cada paso, para cada estado con masa a ≠ 0, a/2 queda en el lugar y a/8 va a cada uno de los cuatro vecinos
+`dirs2D` (`tejido/circuito.go:85`) con el hilo transportado por `paso` (`tejido/brujula.go:209-221`). Doble
+búfer p, q intercambiado en cada paso (`tejido/brujula.go:223`). Suma final por r = i mod 9
+(`tejido/brujula.go:225-228`).
+
+**Invariantes.** Masa total 1 salvo redondeo (1/2 + 4·1/8 = 1). Con sólo A activo, ×2 y ×5 preservan
+mcd(r, 9), de modo que la clase de r0 (anillo o cárcel {0, 3, 6}) se conserva; partiendo del anillo, la masa en
+la cárcel es **cero exacto** (nunca se suma nada en esos índices), no un número pequeño.
+
+**Complejidad.** O(T·9L²·5) tiempo y 2·9L² flotantes de memoria. Determinista, sin semillas.
+
+**Prueba.** `TestWalkersReachThePrisonOnlyWithTwoVortices` (`tejido/brujula_test.go:88-101`): L = 21, partida en
+(3, 10) hilo 1, T = 300; con `NuevaBrujula(21, 5, -1, 10)` la masa en los hilos 0, 3, 6 es exactamente 0
+(`tejido/brujula_test.go:94-96`); con los dos vórtices es > 0 (`tejido/brujula_test.go:97-99`).
+
+### 7.6 Resultado medido (H9)
+
+`docs/HALLAZGOS.md:599-612` registra los cinco veredictos pre-registrados como cumplidos, y
+`docs/HALLAZGOS.md:617-626` la tabla de la brújula desde la hoja 1: destino 2 con A, 3 con AB, 4 con AA, 5 con a,
+6 con aB, 7 con aa, 8 con bb y 9 con b. El conductor `pisoBrujula` se especifica en el capítulo 08 (§8.6).
+
 ## Resultados medidos (H6)
 
 Todos provienen de `docs/HALLAZGOS.md`, hallazgo H6, con `go run ./cmd/tejido -piso 8` en un cubo de lado 15,
@@ -333,6 +442,20 @@ base 10, núcleo (7, 7):
   en los tres.
 - **Comentario desalineado.** El comentario de `avanzar` nombra el parámetro `conBranches`
   (`tejido/vortice.go:148-149`); el parámetro real es `conRamas` (`tejido/vortice.go:150`).
+- **Brújula: precondiciones geométricas sin validar.** `NuevaBrujula` no comprueba L, xa, xb ni yc
+  (`tejido/brujula.go:32`); `Recorrer` sólo es correcta bajo las condiciones de §7.3, y sólo se probó en
+  L = 21, xa = 5, xb = 13, yc = 10 (`tejido/brujula_test.go:8`).
+- **Brújula: comentario de prueba desalineado.** El comentario de `brujulaDePrueba` dice que cada corte va
+  «desde su núcleo hacia la derecha» (`tejido/brujula_test.go:5-7`); en el código el corte A va hacia la
+  izquierda (x ≤ xa) y el B hacia la derecha (x ≥ xb + 1) (`tejido/brujula.go:21-23`, `tejido/brujula.go:63`,
+  `tejido/brujula.go:66`).
+- **Brújula: `Rumbo` no distingue «ya estás» de «inalcanzable».** Ambos casos devuelven la cadena vacía
+  (`tejido/brujula.go:183-185`, `tejido/brujula.go:194`). Con los dos generadores fijos todo estado es
+  alcanzable, así que el segundo caso no ocurre hoy.
+- **Brújula: el álgebra ignora la geometría.** `Tocar`, `Alcanzables`, `TamanoGrupo` y `Rumbo` no leen los
+  campos del plano (§7.4): un vórtice desactivado con xa < 0 sigue disponible en ellas. El reloj está fijo en ℤ/9.
+- **Brújula: las «hojas» son capas internas.** Como dice H9, son estados del hilo en el mismo sitio, no lugares
+  nuevos del espacio físico (`docs/HALLAZGOS.md:634-637`).
 - **Alcance de la afirmación.** Como señala H6, el resultado aritmético (la duplicación módulo 9 y sus órbitas)
   es conocido y demostrado; lo que aporta este piso es su realización como campo de gauge discreto sobre un
   retículo y las observables de transporte. No se afirma ninguna propiedad continua ni de límite L → ∞.

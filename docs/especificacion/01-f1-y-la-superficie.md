@@ -13,7 +13,7 @@ Este capítulo especifica los dos primeros pisos del paquete `tejido`:
 No cubre el piso 3 (la forma de Weil sobre ℤ, `tejido/weil.go`), ni los pisos posteriores (cadena, organismo, circuito,
 etc.), ni los autovaloradores de dimensión arbitraria `AutovaloresN` (`tejido/weil.go:210-212`) y `AutovaloresSim`
 (`tejido/circuito.go:158-160`); esos se tratan en los capítulos hermanos de `docs/especificacion/` (`02-*.md` a
-`08-*.md`). El programa de línea de comandos que imprime estos resultados (`cmd/tejido/main.go:52-80`) se menciona sólo
+`08-*.md`). El programa de línea de comandos que imprime estos resultados (`cmd/tejido/main.go:55-83`) se menciona sólo
 como consumidor.
 
 Todas las rutas son relativas a la raíz del repositorio (módulo `github.com/nicoconvoz/Hiperespacio`, `go.mod`).
@@ -164,11 +164,11 @@ x_n = 3·2ⁿ − 2; para n = 20, x₂₀ = 3.145.726.
 **Pruebas.** `TestPointsAloneNeverWeaveDimension` (`tejido/f1_test.go:68-84`): dimensión 0 tras 20 rondas y dimensión 1
 tras `Serie(x, Recta())`. El veredicto se fijó antes de correr (comentario en `tejido/f1_test.go:68-72`). La prueba
 verifica sólo la dimensión (`tejido/f1_test.go:78-83`); el conteo x₂₀ = 3.145.726 no se comprueba en ninguna prueba:
-sólo lo calcula e imprime el programa de línea de comandos con `x.Contar(1)` (`cmd/tejido/main.go:57`).
+sólo lo calcula e imprime el programa de línea de comandos con `x.Contar(1)` (`cmd/tejido/main.go:60`).
 
 **Resultado medido (H1, piso 1, `docs/HALLAZGOS.md:16-27`).** [5]_q! vale 3.043.425 en q = 4, 9.765 en q = 2 y 120 en
 q = 1; veinte rondas de tejido de puntos dan 3.145.726 puntos y dimensión 0; con un hilo, dimensión 1. Lo imprime
-`cmd/tejido/main.go:52-60` (encabezado en la línea 52, bucle de tejido en 53-56, impresiones en 57-60).
+`cmd/tejido/main.go:55-63` (encabezado en la línea 55, bucle de tejido en 56-59, impresiones en 60-63).
 
 **Determinismo.** Todo el piso 1 es aritmética determinista; no hay semillas ni aleatoriedad.
 
@@ -328,8 +328,8 @@ la desigualdad directamente sobre los conteos, que es la conclusión del argumen
 
 **Resultados medidos (H1, piso 2, `docs/HALLAZGOS.md:29-40`).** 427 de 427 islas tienen exactamente una dirección
 positiva; la isla más tensa alcanza a²/4p = 0,9834; el conteo falso abre una segunda dirección positiva. Los imprime
-`cmd/tejido/main.go:62-80`, que usa el mismo umbral 10⁻⁹ (`cmd/tejido/main.go:69`), calcula max_p a²/(4p)
-(`cmd/tejido/main.go:76-77`) y lo imprime en `cmd/tejido/main.go:79-80`.
+`cmd/tejido/main.go:65-83`, que usa el mismo umbral 10⁻⁹ (`cmd/tejido/main.go:72`), calcula max_p a²/(4p)
+(`cmd/tejido/main.go:79-80`) y lo imprime en `cmd/tejido/main.go:82-83`.
 
 **Margen espectral (medición de este capítulo, no de `docs/HALLAZGOS.md`).** Con una copia del código, sobre las 427
 islas: el autovalor negativo más cercano a cero es −1,94·10⁻⁵ (p = 1627); el menor autovalor positivo es 9,40 (p = 7).

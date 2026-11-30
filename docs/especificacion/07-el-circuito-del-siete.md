@@ -1,4 +1,4 @@
-# 07. Piso 9: el circuito LC del Siete (espectro, simulación temporal, color y sonido)
+# 07. Piso 9: el circuito LC del Siete (espectro, simulación temporal, color, sonido y formato `.nube`)
 
 ## Alcance
 
@@ -9,9 +9,10 @@ núcleo; su laplaciano real completo; su descomposición exacta en nueve sectore
 solucionador simétrico `AutovaloresSim` (reducción de Householder a tridiagonal más QL implícito); la integración
 temporal por Verlet de velocidades y sus energías. Especifica también el conductor de línea de comandos
 `pisoCircuito` (`cmd/tejido/circuito.go:24-115`), despachado por `-piso 9` (`cmd/tejido/main.go:45-47`) y
-llamado en la corrida completa (`cmd/tejido/main.go:183`), con la pintura por media circular, las láminas SVG/PNG,
+llamado en la corrida completa (`cmd/tejido/main.go:186`), con la pintura por media circular, las láminas SVG/PNG,
 el formato WAV y la sonificación `sonidoReloj` (`cmd/tejido/sonido.go:19-62`). Las pruebas están en
-`tejido/circuito_test.go`. Los resultados medidos que se citan son los de H7 en `docs/HALLAZGOS.md`.
+`tejido/circuito_test.go`. La §11 especifica el formato de nube `.nube` v3 (`tejido/nube.go`, pruebas en
+`tejido/nube_test.go`), que el piso 10 usa para exportar el campo del circuito. Los resultados medidos que se citan son los de H7 en `docs/HALLAZGOS.md`.
 
 No cubre: el conteo sobre F₁ y la superficie ([01-f1-y-la-superficie.md](01-f1-y-la-superficie.md)), la
 positividad de Weil ([02-positividad-de-weil.md](02-positividad-de-weil.md)), la cadena
@@ -509,6 +510,89 @@ Sonificación: 3600 pasos de circuito más 198 450 × 6 senos. WAV: O(n) tiempo 
 
 Ninguna.
 
+## 11. La nube de partículas `.nube` v3: `NubeVortice` y `Bytes`
+
+Sección agregada por la revisión de completitud: el capítulo 08 remite aquí el formato `.nube` que escriben los
+pisos 10 y 10c (`cmd/tejido/placa.go:157-214`, `cmd/tejido/nubereal.go:115-150`), y ningún capítulo lo
+especificaba. La fuente es `tejido/nube.go`; las pruebas, `tejido/nube_test.go`.
+
+### 11.1 Tipos
+
+- `CeldaNube{Hay bool; R, G, B uint8}`: una celda de la grilla fina, con o sin partícula (`tejido/nube.go:24-27`).
+- `HuesoNube{Madre int; Ax, Ay, Bx, By float64}`: un segmento de A (pivote) a B que cuelga de `Madre`; −1 es raíz
+  y las madres deben preceder a las hijas (`tejido/nube.go:31-34`).
+- `NubeVortice{W, H int; Celdas []CeldaNube; Huesos []HuesoNube}`: grilla W × H en orden de fila, fila 0 arriba
+  (`tejido/nube.go:37-41`).
+- `ptoNube{x, y, r, g, b float64; hueso int}`: partícula interna con su hueso dominante (`tejido/nube.go:43-47`).
+
+**Unidades** (`tejido/nube.go:19-21`): el dibujo mide 1 de alto, X = 0 en el centro horizontal, Y crece hacia
+abajo. Cada partícula está en el centro exacto de su celda.
+
+### 11.2 Formato binario (little-endian, `tejido/nube.go:158`)
+
+| Campo | Tipo | Valor | Referencia |
+|---|---|---|---|
+| magia | 4 bytes | `NUBE` | `tejido/nube.go:159` |
+| versión | u8 | 3 | `tejido/nube.go:160` |
+| paso fino | f32 | 1/H | `tejido/nube.go:51`, `tejido/nube.go:161` |
+| huesos | u16 | len(Huesos) | `tejido/nube.go:162` |
+| por hueso (42 bytes) | i16 + 9·f32 + u32 | Madre, Ax, Ay, Bx, By, brazo, alcance, x0, x1, y1, masa | `tejido/nube.go:164-176` |
+| niveles | u8 | 4 | `tejido/nube.go:179-183` |
+| por nivel | f32, i32, i32, u16, u16 | paso, k0x, k0y, w, h | `tejido/nube.go:186-190` |
+| bits de presencia | ⌈w·h/8⌉ bytes | bit j = fila·w + columna, LSB primero | `tejido/nube.go:137`, `tejido/nube.go:144`, `tejido/nube.go:191` |
+| colores | 3 bytes por partícula | RGB en orden de lectura | `tejido/nube.go:146-150`, `tejido/nube.go:192` |
+
+Posición de lectura de la partícula en (columna c, fila f) de un nivel: X = (k0x + 2c)·paso/2,
+Y = (k0y + 2f)·paso/2 (`tejido/nube_test.go:10-14`). El comentario del archivo declara que el formato es el del
+exportador y el lector de Gotching (`tejido/nube.go:9-17`); este repositorio no contiene ese código y la
+compatibilidad se verifica sólo con el lector independiente de la prueba y con el lector de Janax citado en H8
+(`docs/HALLAZGOS.md:508-514`).
+
+### 11.3 Algoritmo de `Bytes` (`tejido/nube.go:155-195`)
+
+1. **Nivel fino** (`fina`, `tejido/nube.go:50-61`): paso = 1/H; para cada celda j con `Hay`,
+   x = (j mod W + 0,5 − W/2)·paso, y = (⌊j/W⌋ + 0,5)·paso, y su hueso dominante.
+2. **Hueso dominante** (`dominante`, `tejido/nube.go:65-74`): argmax de 1/(d² + 10⁻⁶), con d la distancia de
+   `distSegmento` (`tejido/nube.go:76-84`: proyección sobre el segmento con t ∈ [0, 1]; segmento degenerado →
+   distancia a A). Equivale al argmin de d; en empate gana el primer índice (comparación estricta); −1 si no hay
+   huesos.
+3. **Calibración** (`calibrar`, `tejido/nube.go:201-251`), sobre el nivel fino y para cada partícula de hueso
+   h ≥ 0: alcance_h = máx ‖p − A_h‖; masa_h = número de partículas; territorio x0_h = mín x, x1_h = máx x,
+   y1_h = máx y (`tejido/nube.go:226-230`); brazo_h = máx ‖p − A_h‖ sobre las partículas que tocan (vecindad 4
+   en medias celdas, ±2) una partícula de otro hueso g ≥ 0 que no sea h ni descendiente de h
+   (`tejido/nube.go:231-243`; `desciende`, `tejido/nube.go:208-216`). Huesos sin masa: territorio 0
+   (`tejido/nube.go:245-249`).
+4. **Niveles gruesos** (`encoger`, `tejido/nube.go:89-120`), tres veces (`tejido/nube.go:179-182`): paso' = 2·paso;
+   agrupa por (⌊x/paso'⌋, ⌊y/paso'⌋); cada grupo es una partícula en el centro de su bloque, ((k + 0,5)·paso'),
+   con el color medio; salida en orden de lectura (y exterior, x interior).
+5. **Rejilla** (`rejillaNube`, `tejido/nube.go:126-152`): coordenadas en medios pasos k = round(2x/paso),
+   enteras porque toda partícula está en un centro de celda; w = (k1x − k0x)/2 + 1, h = (k1y − k0y)/2 + 1;
+   colores convertidos con `aByte` = redondeo recortado a [0, 255] (`tejido/nube.go:122`).
+
+**Invariantes.** (i) Ida y vuelta exacta del nivel fino: cada partícula en su centro de celda y con su color
+exacto. (ii) paso_{l+1} = 2·paso_l. (iii) Σ_h masa_h = número de partículas finas cuando hay al menos un hueso.
+(iv) Ninguna coordenada se redondea más allá de la conversión a f32 del paso.
+
+**Complejidad.** `fina`: O(W·H·|Huesos|). `calibrar`: O(n) con un mapa de n entradas (n partículas finas).
+`encoger`: O(n + área de la caja de bloques). `rejillaNube`: O(n + w·h). Memoria O(W·H). Determinista: sin
+semillas; el orden de salida no depende del orden de iteración de los mapas, porque `encoger` recorre la caja
+en orden de lectura.
+
+### 11.4 Pruebas
+
+Las tres usan la nube 6 × 4 con dos huesos de `nubeDePrueba` (`tejido/nube_test.go:84-97`) y el lector
+independiente `leerNube` (`tejido/nube_test.go:22-82`).
+
+- `TestNubeRoundTrip` (`tejido/nube_test.go:102-134`): paso fino 1/4 (10⁻⁷), huesos y madres, nivel 0 de 6 × 4,
+  cada partícula en su centro (10⁻⁶) con su color exacto, sin partículas sobrantes.
+- `TestNubeLevelsAverage` (`tejido/nube_test.go:139-176`): cuatro niveles, cada paso el doble (10⁻⁷); la primera
+  partícula del nivel 1 tiene el rojo medio de su bloque (± 1).
+- `TestNubeBonesCalibrated` (`tejido/nube_test.go:181-196`): Σ masa = partículas finas; alcance > 0 y x0 ≤ x1
+  para todo hueso con masa.
+
+H8 registra además que el lector de Janax, sin código compartido con el escritor, abre las nubes del piso 10
+con 192 × 192 celdas, 36.864 partículas, 7 huesos y 4 niveles (`docs/HALLAZGOS.md:512-514`).
+
 ## Límites conocidos
 
 - **m = 9 fijo.** `NuevoCircuito` no acepta base (`tejido/circuito.go:31`), `mover` tiene el inverso 5 fijo
@@ -549,3 +633,17 @@ Ninguna.
 - **Reproducibilidad bit a bit** entre arquitecturas no garantizada (FMA permitida por la especificación de Go);
   las cifras de H7 se reproducen dentro de la precisión impresa, no por igualdad de bits (no verificado en otra
   arquitectura).
+- **`.nube`: nube vacía no contemplada.** Sin partículas, `rejillaNube` deja k0 = MaxInt32 y k1 = MinInt32 y
+  calcula w y h a partir de ellos (`tejido/nube.go:127-137`); el resultado no es una grilla válida. No hay guarda
+  ni prueba (comportamiento exacto no verificado en ejecución).
+- **`.nube`: desbordes de campo sin comprobar.** w y h se escriben como u16 (`tejido/nube.go:189-190`), `Madre`
+  como i16 (`tejido/nube.go:165`) y la cantidad de huesos como u16 (`tejido/nube.go:162`), sin verificar rango.
+  Una cadena de madres con ciclo haría que `desciende` no termine (`tejido/nube.go:208-216`); la precondición
+  «madres antes que hijas» sólo está en el comentario (`tejido/nube.go:30`).
+- **`.nube`: compatibilidad externa declarada, no probada aquí.** La equivalencia con el exportador y con
+  `NubeViva.cs` de Gotching se afirma en comentarios (`tejido/nube.go:9-11`, `tejido/nube.go:86-88`,
+  `tejido/nube.go:197-200`); el código de Gotching no está en el repositorio. H8 aclara que la nube no se cargó
+  todavía en el motor del juego (`docs/HALLAZGOS.md:520-522`).
+- **`.nube`: los niveles gruesos pierden el hueso.** `encoger` no asigna `hueso` (queda 0 por valor cero,
+  `tejido/nube.go:115-116`); no afecta la salida porque la calibración sólo usa el nivel fino
+  (`tejido/nube.go:163`).

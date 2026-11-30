@@ -11,7 +11,7 @@ campanas gaussianas pares, calculada por la fórmula explícita **usando sólo p
 del polo y el lugar arquimediano (digamma compleja); el juez que la recalcula sumando sobre ceros conocidos de ζ; el
 control del cuarteto fugado; el señuelo de Cramér; y el diagonalizador simétrico por rotaciones de Jacobi
 (`AutovaloresN`). Todo está en `tejido/weil.go:1-256` y sus pruebas en `tejido/weil_test.go:1-85`; el programa que
-imprime las mediciones de H1 está en `cmd/tejido/main.go:82-119`.
+imprime las mediciones de H1 está en `cmd/tejido/main.go:85-122`.
 
 No cubre los pisos 1 y 2 de H1 (conteos sobre F₁ y la superficie E × E, `tejido/f1.go`, `tejido/superficie.go`; la
 función homónima `Gram(p int)` de `tejido/superficie.go:77` es otra cosa y se documenta allí), ni los hallazgos H2 a H7.
@@ -108,9 +108,9 @@ Tiempo O(tope); memoria O(tope/log tope) esperada.
 
 ### Pruebas
 
-**Ninguna prueba automática.** El control se ejecuta sólo en `cmd/tejido/main.go:110-119`: semillas 1..20,
+**Ninguna prueba automática.** El control se ejecuta sólo en `cmd/tejido/main.go:113-122`: semillas 1..20,
 `tope = 200000`, la misma familia de 41 campanas, y un sorteo cuenta como ruptura si su menor autovalor es menor que
-−1000·ruido (`cmd/tejido/main.go:115`). Resultado registrado en H1: 20 de 20 sorteos rompen la positividad, el peor hasta
+−1000·ruido (`cmd/tejido/main.go:118`). Resultado registrado en H1: 20 de 20 sorteos rompen la positividad, el peor hasta
 −2,03 (`docs/HALLAZGOS.md:56-58`).
 
 ## 3. Familia de campanas: `Centros`, `gauss`, `producto`, `bump`
@@ -258,10 +258,10 @@ Tiempo O(N²·(Z + 4)) con Z = `len(ceros)`; memoria O(N²).
 
 `ruido(w, b)` (`tejido/weil_test.go:45-54`) es la máxima diferencia entrada a entrada entre `w.Gram(b, 1)` y
 `GramCeros(b, 1, cerosJuez)`. Es la escala contra la que se juzgan todos los umbrales del §9, de modo que éstos son
-relativos al instrumento y no absolutos. La misma cantidad se calcula en `cmd/tejido/main.go:94-101` y se imprime en `cmd/tejido/main.go:102`.
+relativos al instrumento y no absolutos. La misma cantidad se calcula en `cmd/tejido/main.go:97-104` y se imprime en `cmd/tejido/main.go:105`.
 
 Valores registrados en H1 (`docs/HALLAZGOS.md:50-51`): peor diferencia 2,6 × 10⁻¹⁰ por campana aislada (seis centros
-en `cmd/tejido/main.go:85`) y 8,0 × 10⁻¹⁰ en la matriz entera de 41 × 41.
+en `cmd/tejido/main.go:88`) y 8,0 × 10⁻¹⁰ en la matriz entera de 41 × 41.
 
 ## 7. Digamma compleja: `Digamma`
 
@@ -358,10 +358,10 @@ Resultados registrados en H1 (`docs/HALLAZGOS.md:50-58`): menor autovalor desde 
 ruido); con el cuarteto fugado, −0,413; con primos de Cramér, 20 de 20 sorteos rompen la positividad (peor −2,03).
 
 El programa imprime además, como referencia, el menor y el mayor autovalor de la forma calculada desde los **ceros**
-(`cmd/tejido/main.go:104`, `106`). H1 no registra esos valores, por lo que este capítulo no los cita.
+(`cmd/tejido/main.go:107`, `109`). H1 no registra esos valores, por lo que este capítulo no los cita.
 
 Reproducción: `go test ./tejido -run 'Digamma|PrimeSide|WeilForm|EscapedZero'` para las propiedades, y
-`go run ./cmd/tejido` (sección 3 de su salida, `cmd/tejido/main.go:82-119`) para los números de H1. Las cuatro pruebas
+`go run ./cmd/tejido` (sección 3 de su salida, `cmd/tejido/main.go:85-122`) para los números de H1. Las cuatro pruebas
 pasan en una copia limpia del código; el tiempo observado fue de unos 19 s, de los cuales unos 8,5 s corresponden a
 `TestWeilFormFromPrimesIsPositive` (observación de una ejecución, no medición registrada en H1). Si el árbol de trabajo
 contiene archivos `_test.go` transitorios ajenos a este capítulo que no compilan, la orden falla antes de correr estas
@@ -382,7 +382,7 @@ de −1,5 × 10⁻²³, un residuo de redondeo (`docs/HALLAZGOS.md:66-73`, `teji
 2. **Juez limitado a veinte ceros con nueve decimales.** Para centros cercanos a 77 o mayores el juez omite ceros que
    pesan. El origen del ruido medido (≈10⁻¹⁰) no está identificado; una explicación plausible, **no verificada**, es la
    precisión de nueve decimales de los γ del juez.
-3. **El control de Cramér no tiene prueba automática.** Sólo existe en `cmd/tejido/main.go:110-119`; su resultado
+3. **El control de Cramér no tiene prueba automática.** Sólo existe en `cmd/tejido/main.go:113-122`; su resultado
    depende además del generador de `math/rand`.
 4. **Parámetros numéricos absolutos en `Gram`.** dr = 0,005 es absoluto y no se adapta a s (`tejido/weil.go:102`);
    el corte R = máx(0, máx t_j) + 12s sí escala con s (`tejido/weil.go:97-101`). Para s ≪ 1 la integral arquimediana

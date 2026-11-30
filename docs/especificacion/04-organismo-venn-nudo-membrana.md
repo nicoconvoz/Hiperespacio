@@ -15,7 +15,7 @@ positividad de Weil ([02-positividad-de-weil.md](02-positividad-de-weil.md)), la
 exponenciales (capítulo 03), el murciélago que reconstruye pliegues por eco (capítulo 05, que reutiliza
 `Calor` y `OrganismoVenn`, `tejido/murcielago.go:27`, `tejido/murcielago.go:50`), ni el vórtice y el circuito
 del Siete, que tienen su propio `avanzar` (`tejido/vortice.go:150`). La impresión de tablas la hace
-`cmd/tejido` (`cmd/tejido/main.go:152-179`, `cmd/tejido/nudo.go:11-40`) y no se especifica aquí.
+`cmd/tejido` (`cmd/tejido/main.go:155-182`, `cmd/tejido/nudo.go:11-40`) y no se especifica aquí.
 
 ## Definiciones y notación
 
@@ -218,7 +218,7 @@ ventana [20, 40], 8 fuentes, semilla 3; con `ConPuentes(base, b, 7)` para b ∈ 
 (`tejido/organismo_test.go:132-137`). Se pre-registra sólo la dirección; la magnitud la reporta H3: 0 puentes
 3,06 · 744 3,23 · 1.489 3,36 · 2.979 3,67 · 5.958 4,24 · 29.791 8,24. El umbral original «+1 con n/20 puentes»
 midió +0,30 y se retiró (`tejido/organismo_test.go:124-127`, H3). Los valores para n/5 = 5.958 y n = 29.791
-salen de la corrida de `cmd/tejido` (`cmd/tejido/main.go:167`), no de la batería de pruebas, que no los exige.
+salen de la corrida de `cmd/tejido` (`cmd/tejido/main.go:170`), no de la batería de pruebas, que no los exige.
 
 ## 4. La palabra Venn
 
@@ -312,7 +312,7 @@ dos copias de la base (A en 0..n−1, B en n..2n−1) más una arista k — n+k 
 - `TestVennWithoutSharedRegionNeverTouches` (`tejido/organismo_test.go:61-71`): T(11, 3); con
   `Regiones = VennSoloA | VennSoloB`, la fuga desde el sitio 0 en 50 pasos debe ser exactamente 0
   (comparación `!= 0`, `tejido/organismo_test.go:64`); con `VennComunes` y `Cantidad = 20`, debe ser > 0.
-  H3 reporta 0 exacto en la corrida de `cmd/tejido` sobre T(15, 3) (`cmd/tejido/main.go:171-173`); la prueba
+  H3 reporta 0 exacto en la corrida de `cmd/tejido` sobre T(15, 3) (`cmd/tejido/main.go:174-176`); la prueba
   lo exige sobre T(11, 3).
 - `TestVennAllPairsIsTheProduct` (`tejido/organismo_test.go:74-84`): T(7, 3); el organismo con todos los pares
   y `Producto(base, Toro(2, 1))` tienen el mismo núcleo de calor desde 0 en t = 0..40, a 10⁻¹².

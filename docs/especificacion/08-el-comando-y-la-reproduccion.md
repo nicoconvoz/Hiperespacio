@@ -4,11 +4,11 @@
 
 Este capítulo especifica el programa de línea de comandos `cmd/tejido` (paquete `main`, archivos
 `cmd/tejido/main.go`, `mapa.go`, `nudo.go`, `vortice.go`, `circuito.go`, `sonido.go`, `placa.go`,
-`particulas.go` y `nubereal.go`: nueve archivos): su única bandera, el despacho por pisos, qué calcula e
+`particulas.go`, `nubereal.go` y `brujula.go`: diez archivos): su única bandera, el despacho por pisos, qué calcula e
 imprime cada piso, qué archivos escribe en `docs/` y con qué formato, y su costo. Especifica además la
 biblioteca de trazadores `tejido/trazadores.go`, que sólo usa el piso 10 (§8.4), la batería de pruebas
-versionada del paquete `tejido` (50 funciones `Test*` en once archivos `*_test.go`, estado del commit
-`db72ee6`), los metadatos de publicación (`go.mod`, `.zenodo.json`, `CITATION.cff`, `README.md`) y el
+versionada del paquete `tejido` (55 funciones `Test*` en doce archivos `*_test.go`, estado del commit
+`c8cb8ad`), los metadatos de publicación (`go.mod`, `.zenodo.json`, `CITATION.cff`, `README.md`) y el
 procedimiento de reproducción.
 
 No especifica los algoritmos de la biblioteca, que tienen su capítulo propio: F₁ y la superficie E × E
@@ -20,17 +20,17 @@ No especifica los algoritmos de la biblioteca, que tienen su capítulo propio: F
 ([06-el-vortice-del-siete.md](06-el-vortice-del-siete.md)) y el circuito del Siete con el formato `.nube`
 (capítulo 07). Aquí esas funciones aparecen sólo como llamadas, con los parámetros con que el comando las invoca.
 
-Los resultados numéricos se citan exclusivamente tal como los reporta `docs/HALLAZGOS.md` (hallazgos H1 a H8).
+Los resultados numéricos se citan exclusivamente tal como los reporta `docs/HALLAZGOS.md` (hallazgos H1 a H9).
 Este capítulo no agrega mediciones propias, salvo una observación de tiempo marcada explícitamente como tal.
 
 ## Definiciones y notación
 
-- **Piso.** Cada uno de los diez experimentos que el comando ejecuta en secuencia. Los pisos 1 a 5 están
-  escritos en línea dentro de `main` (`cmd/tejido/main.go:52-179`); los pisos 6 a 10 son funciones propias
-  (`pisoMurcielago`, `pisoNudo`, `pisoVortice`, `pisoCircuito`, `pisoPlaca`; llamadas en
-  `cmd/tejido/main.go:180-184`). El piso 10 tiene tres partes: `pisoPlaca` (10), `pisoParticulas` (10b) y
+- **Piso.** Cada uno de los once experimentos que el comando ejecuta en secuencia. Los pisos 1 a 5 están
+  escritos en línea dentro de `main` (`cmd/tejido/main.go:55-182`); los pisos 6 a 11 son funciones propias
+  (`pisoMurcielago`, `pisoNudo`, `pisoVortice`, `pisoCircuito`, `pisoPlaca`, `pisoBrujula`; llamadas en
+  `cmd/tejido/main.go:183-188`). El piso 10 tiene tres partes: `pisoPlaca` (10), `pisoParticulas` (10b) y
   `pisoNubeReal` (10c); las dos últimas las invoca `pisoPlaca` al terminar (`cmd/tejido/placa.go:71-72`).
-- **Edificio.** La ejecución completa, pisos 1 a 10 en orden (`cmd/tejido/main.go:52-185`).
+- **Edificio.** La ejecución completa, pisos 1 a 11 en orden (`cmd/tejido/main.go:55-188`).
 - **Lámina.** Archivo gráfico (SVG, PNG o GIF) escrito por el comando en `docs/`.
 - **Veredicto pre-registrado.** Condición de aceptación fijada en el comentario de la prueba antes de correrla;
   la prueba la codifica como aserción. Cuando el comentario de la prueba no la declara pre-registrada, la tabla
@@ -46,7 +46,7 @@ Este capítulo no agrega mediciones propias, salvo una observación de tiempo ma
 ## 1. Módulo, dependencias y cadena de herramientas
 
 **Contrato.** El módulo es `github.com/nicoconvoz/Hiperespacio` y declara `go 1.26.5` (`go.mod:1-3`). No
-tiene directivas `require`: sólo usa la biblioteca estándar (`go.mod:1-3`; `README.md:39`). La directiva `go`
+tiene directivas `require`: sólo usa la biblioteca estándar (`go.mod:1-3`; `README.md:40`). La directiva `go`
 exige una cadena de herramientas ≥ 1.26.5; con una anterior, el comando `go` intentará descargar la versión
 requerida según `GOTOOLCHAIN`. El código usa las funciones integradas `min` y `max` (p. ej.
 `cmd/tejido/mapa.go:101`, `tejido/murcielago_test.go:54-56`), que requieren Go ≥ 1.21, condición que la
@@ -61,7 +61,7 @@ directiva ya cubre.
 ## 2. `main`: bandera y despacho
 
 **Contrato.** Una sola bandera entera, `-piso` (valor por omisión 0), con texto de ayuda «corre solo ese piso
-(6 a 10); 0 = todo el edificio» (`cmd/tejido/main.go:33`).
+(6 a 11); 0 = todo el edificio» (`cmd/tejido/main.go:33`).
 
 | Valor de `-piso` | Efecto | Referencia |
 |---|---|---|
@@ -70,11 +70,12 @@ directiva ya cubre.
 | 8 | `pisoVortice()` y termina | `cmd/tejido/main.go:42-44` |
 | 9 | `pisoCircuito()` y termina | `cmd/tejido/main.go:45-47` |
 | 10 | `pisoPlaca()` (que a su vez llama a `pisoParticulas()` y `pisoNubeReal()`) y termina | `cmd/tejido/main.go:48-50`, `cmd/tejido/placa.go:71-72` |
-| cualquier otro (0, 1–5, negativos, > 10) | el edificio completo, pisos 1 a 10 | `cmd/tejido/main.go:52-185` |
+| 11 | `pisoBrujula()` y termina | `cmd/tejido/main.go:51-53` |
+| cualquier otro (0, 1–5, negativos, > 11) | el edificio completo, pisos 1 a 11 | `cmd/tejido/main.go:55-188` |
 
 **Invariante.** No existe forma de ejecutar aisladamente los pisos 1 a 5: cualquier valor no listado cae en
 el edificio completo, porque el `switch` no tiene rama `default` y el flujo continúa tras él
-(`cmd/tejido/main.go:35-51`). El programa no valida el valor ni informa error.
+(`cmd/tejido/main.go:35-54`). El programa no valida el valor ni informa error.
 
 **Directorio de trabajo.** Todas las rutas de salida son relativas (`"docs/..."`), p. ej.
 `cmd/tejido/circuito.go:91-96`, `cmd/tejido/mapa.go:49`, `cmd/tejido/placa.go:38-40`. El comando debe
@@ -87,21 +88,21 @@ castellano sin tildes. El formato de las líneas es el de los `fmt.Printf` citad
 
 ### 3.1 Piso 1: el sótano sobre F₁
 
-**Algoritmo** (`cmd/tejido/main.go:52-60`).
+**Algoritmo** (`cmd/tejido/main.go:55-63`).
 1. x ← `Punto()`; veinte veces x ← `Serie(Paralelo(x, Punto()), Paralelo(Punto(), Punto()))`
-   (`cmd/tejido/main.go:53-56`).
-2. Imprime x.Contar(1) y x.Dimension() (`cmd/tejido/main.go:57`), y la dimensión de `Serie(x, Recta())`
-   (`cmd/tejido/main.go:58`).
-3. Imprime [5]_q! evaluado en q = 4, 2, 1 (`cmd/tejido/main.go:59-60`).
+   (`cmd/tejido/main.go:56-59`).
+2. Imprime x.Contar(1) y x.Dimension() (`cmd/tejido/main.go:60`), y la dimensión de `Serie(x, Recta())`
+   (`cmd/tejido/main.go:61`).
+3. Imprime [5]_q! evaluado en q = 4, 2, 1 (`cmd/tejido/main.go:62-63`).
 
 **Resultado de referencia (H1).** 3.145.726 puntos, dimensión 0; con un hilo, dimensión 1; [5]_q! = 3.043.425,
 9.765 y 120 (`docs/HALLAZGOS.md:23-27`).
 
 ### 3.2 Piso 2: la superficie E × E
 
-**Algoritmo** (`cmd/tejido/main.go:62-80`). Para cada p en `PrimosBuenos(3000)`: autovalores de la matriz de
-Gram 4 × 4 (`Autovalores(Gram(p))`), cuenta de autovalores > 10⁻⁹ (`cmd/tejido/main.go:69`) y
-a = p + 1 − #E(F_p); acumula el máximo de a²/(4p) (`cmd/tejido/main.go:76-77`). Imprime el número de islas,
+**Algoritmo** (`cmd/tejido/main.go:65-83`). Para cada p en `PrimosBuenos(3000)`: autovalores de la matriz de
+Gram 4 × 4 (`Autovalores(Gram(p))`), cuenta de autovalores > 10⁻⁹ (`cmd/tejido/main.go:72`) y
+a = p + 1 − #E(F_p); acumula el máximo de a²/(4p) (`cmd/tejido/main.go:79-80`). Imprime el número de islas,
 cuántas tienen exactamente una dirección positiva, y el máximo.
 
 **Resultado de referencia (H1).** 427 de 427 islas con una sola dirección positiva; máximo a²/4p = 0,9834
@@ -109,21 +110,21 @@ cuántas tienen exactamente una dirección positiva, y el máximo.
 
 ### 3.3 Piso 3: la forma de Weil desde los primos
 
-**Algoritmo** (`cmd/tejido/main.go:82-119`).
-1. w ← `NuevaWeil(200000)` (primos hasta 2·10⁵; `cmd/tejido/main.go:83`).
+**Algoritmo** (`cmd/tejido/main.go:85-122`).
+1. w ← `NuevaWeil(200000)` (primos hasta 2·10⁵; `cmd/tejido/main.go:86`).
 2. Juez por campana: para c ∈ {14,13; 21; 25; 30,42; 40; 50}, compara la entrada 1 × 1 del lado de primos
    `w.Gram({c}, 1)` con el lado de ceros `GramCeros({c}, 1, ceros)` y acumula la máxima diferencia
-   (`cmd/tejido/main.go:85-92`). `ceros` son los veinte primeros ceros de ζ con nueve decimales
+   (`cmd/tejido/main.go:88-95`). `ceros` son los veinte primeros ceros de ζ con nueve decimales
    (`cmd/tejido/main.go:25-30`).
-3. 41 centros equiespaciados en [10, 50] (`Centros(10, 50, 41)`, `cmd/tejido/main.go:94`); *ruido* :=
-   max_{i,j} |G^primos_ij − G^ceros_ij| (`cmd/tejido/main.go:95-102`).
-4. Menor y mayor autovalor de ambas formas (`cmd/tejido/main.go:103-106`).
+3. 41 centros equiespaciados en [10, 50] (`Centros(10, 50, 41)`, `cmd/tejido/main.go:97`); *ruido* :=
+   max_{i,j} |G^primos_ij − G^ceros_ij| (`cmd/tejido/main.go:98-105`).
+4. Menor y mayor autovalor de ambas formas (`cmd/tejido/main.go:106-109`).
 5. Control 1: autovalores de `GramCerosConFuga(b, 1, ceros, 0.4, 30)`, un cuarteto β = ½ ± 0,4 a altura 30
-   (`cmd/tejido/main.go:107-108`).
+   (`cmd/tejido/main.go:110-111`).
 6. Control 2: para semillas 1..20, `NuevaWeilCramer(200000, semilla)`; cuenta los sorteos cuyo menor autovalor
-   es < −1000·ruido y registra el peor (`cmd/tejido/main.go:110-119`).
+   es < −1000·ruido y registra el peor (`cmd/tejido/main.go:113-122`).
 
-**Determinismo.** Las veinte semillas son fijas (`cmd/tejido/main.go:111`) y alimentan
+**Determinismo.** Las veinte semillas son fijas (`cmd/tejido/main.go:114`) y alimentan
 `rand.New(rand.NewSource(semilla))` (`tejido/weil.go:61`); la secuencia de `math/rand` con fuente sembrada es
 reproducible entre versiones de Go.
 
@@ -133,14 +134,14 @@ de 20 sorteos, el peor −2,03 (`docs/HALLAZGOS.md:50-58`).
 
 ### 3.4 Piso 4: la cadena
 
-**Algoritmo** (`cmd/tejido/main.go:121-150`).
+**Algoritmo** (`cmd/tejido/main.go:124-153`).
 1. Para q = 101 y k = 2..9 imprime |S_k^camino(1)|/q^k y |S_k^estrella(1)|/q^k, con
-   S_k(h) = Σ_{x∈F_q^k} e_q(h·Q_k(x)) (`cmd/tejido/main.go:122-128`).
+   S_k(h) = Σ_{x∈F_q^k} e_q(h·Q_k(x)) (`cmd/tejido/main.go:125-131`).
 2. Para p = 31 y k ∈ {2, 4, 6, 8}: N ← `ContarCerosCaja(31, k, 31)` y
-   ε = (p·N − p^k)/((p − 1)·p^{k/2}) (`cmd/tejido/main.go:130-134`).
+   ε = (p·N − p^k)/((p − 1)·p^{k/2}) (`cmd/tejido/main.go:133-137`).
 3. Para p = 1009, L ∈ {16, 32, 64, 128} y k = 3..7: error relativo |p·N/L^k − 1| con
-   N = `ContarCerosCaja(1009, k, L)` (`cmd/tejido/main.go:135-145`).
-4. `ExponenteUmbral(k)` para k ∈ {3, 5, 10, 100, 1000} (`cmd/tejido/main.go:146-150`).
+   N = `ContarCerosCaja(1009, k, L)` (`cmd/tejido/main.go:138-148`).
+4. `ExponenteUmbral(k)` para k ∈ {3, 5, 10, 100, 1000} (`cmd/tejido/main.go:149-153`).
 
 **Complejidad.** El paso 3 domina: según H2, el conteo en cajas es un programa dinámico de costo k·L²·p y el
 piso tarda alrededor de un minuto (`docs/HALLAZGOS.md:137-138`).
@@ -151,17 +152,17 @@ k = 2..8 (`docs/HALLAZGOS.md:117-119`); en p = 1009, L = 128: 6,9 con k = 3 y 1,
 
 ### 3.5 Piso 5: el organismo
 
-**Algoritmo** (`cmd/tejido/main.go:152-179`).
+**Algoritmo** (`cmd/tejido/main.go:155-182`).
 1. Regla: dimensión espectral de toros (L, d) ∈ {(2001, 1), (201, 2), (41, 3)} en la ventana [100, 200],
-   fuente 0 (`cmd/tejido/main.go:153-156`).
+   fuente 0 (`cmd/tejido/main.go:156-159`).
 2. Kaluza-Klein: `Producto(Toro(41, 3), Toro(6, 1))`, núcleo de calor hasta t = 300 y dimensión en siete
-   ventanas [2,4] … [150,300] (`cmd/tejido/main.go:157-163`).
+   ventanas [2,4] … [150,300] (`cmd/tejido/main.go:160-166`).
 3. Puentes: sobre `Toro(31, 3)` (n = 29.791), b ∈ {0, n/40, n/20, n/10, n/5, n} puentes con
    `ConPuentes(base, b, 7)` y `DimEspectralMedia(·, 20, 40, 8, 3)` (8 fuentes, semilla 3)
-   (`cmd/tejido/main.go:164-170`).
-4. Venn: fuga a la capa B en 50 pasos sin región común (`cmd/tejido/main.go:171-173`); 30 puentes por
+   (`cmd/tejido/main.go:167-173`).
+4. Venn: fuga a la capa B en 50 pasos sin región común (`cmd/tejido/main.go:174-176`); 30 puentes por
    criterio de cercanía y disperso, fuga en 10 pasos desde el centro y desde el sitio 0
-   (`cmd/tejido/main.go:174-179`).
+   (`cmd/tejido/main.go:177-182`).
 
 **Determinismo.** Semilla 7 en `ConPuentes` (`tejido/organismo.go:83`), semilla 3 en `DimEspectralMedia`
 (`tejido/organismo.go:144`); el criterio disperso es un orden por hash fijo k·2654435761 mod 2³²
@@ -499,9 +500,47 @@ de un minuto» para `-piso 10` (`docs/HALLAZGOS.md:524`), sin indicar máquina.
   192 × 192 celdas con 25.166 partículas, 7 huesos y 4 niveles (`docs/HALLAZGOS.md:569-572`); la distancia a
   la energía crece de 0,054 (t = 80) a 0,079 (t = 450) (`docs/HALLAZGOS.md:575-577`).
 
+### 8.6 Piso 11: `pisoBrujula` (`cmd/tejido/brujula.go:28-59`)
+
+Sección agregada por la revisión de completitud (commit `c8cb8ad`). La biblioteca que usa, `tejido/brujula.go`,
+se especifica en [06-el-vortice-del-siete.md](06-el-vortice-del-siete.md), §7.
+
+**Contrato.** Sin entradas. Despachado por `-piso 11` (`cmd/tejido/main.go:51-53`) y llamado al final del
+edificio (`cmd/tejido/main.go:188`). Escribe `docs/sonido-brujula.wav` y `docs/brujula.svg`
+(`cmd/tejido/brujula.go:56-57`).
+
+**Algoritmo.**
+1. Plano `NuevaBrujula(21, 5, 13, 10)` (`cmd/tejido/brujula.go:30`), el mismo de las pruebas
+   (`tejido/brujula_test.go:8`).
+2. Imprime Tocar(1, "AB") y Tocar(1, "BA"), las hojas alcanzables desde 1 con "A" y con "AB", y `TamanoGrupo()`
+   (`cmd/tejido/brujula.go:31-33`). Las hojas se imprimen con `nombres`, que aplica `nombreHoja` (0 → 9) a cada
+   elemento (`cmd/tejido/brujula.go:61-67`, `cmd/tejido/brujula.go:18-23`).
+3. Para cada destino meta = 1 … 9 (m = meta mod 9): w = Rumbo(1, m); reconstruye el camino tocando la melodía
+   letra por letra (`cmd/tejido/brujula.go:37-45`); imprime destino, melodía (o «(ya estas)» si es vacía) y camino
+   (`cmd/tejido/brujula.go:46-50`).
+4. Audio a tasa 22.050 Hz (`cmd/tejido/brujula.go:36`): por cada hoja del camino, una nota
+   `nota(notaHoja[h], 0,32 s, tasa)`; tras cada destino, un silencio de tasa/3 muestras (1/3 s)
+   (`cmd/tejido/brujula.go:51-54`). `nota` genera n = ⌊0,32·tasa⌋ muestras de
+   x(t) = mín(1, t/0,01)·e^(−3t/0,32)·(sen(2πft) + 0,3·sen(4πft)) (`cmd/tejido/brujula.go:70-79`). `notaHoja`
+   asigna al anillo las notas de `sonidoReloj` y a la cárcel 3, 6, 9 las notas F4, B3 y B4; el propio código las
+   declara «gusto, no datos» (`cmd/tejido/brujula.go:12-16`). La señal se escribe con `escribirWAV`
+   (`cmd/tejido/brujula.go:56`; formato en el capítulo 07, §10).
+5. Rosa de los vientos `rosaBrujula` (`cmd/tejido/brujula.go:84-129`): SVG de 720 × 760; la hoja r en el ángulo
+   −π/2 + 2π·(nombreHoja(r) − 1)/9 sobre un círculo de radio 250 centrado en (360, 380)
+   (`cmd/tejido/brujula.go:85-90`); una flecha dorada r → Tocar(r, "A") y una azul r → Tocar(r, "B") para cada r,
+   omitidas si son puntos fijos (A fija la hoja 9) (`cmd/tejido/brujula.go:99-117`); nodos del anillo con el tono
+   de `colorCara` y la cárcel en gris (`cmd/tejido/brujula.go:118-126`).
+
+**Determinismo y complejidad.** Sin aleatoriedad. Costo dominado por la síntesis de audio: 22 notas de
+7.056 muestras más 9 silencios de 7.350 (camino de 1 + |w| hojas por destino, con las melodías de H9). H9
+documenta «un segundo» para `-piso 11` (`docs/HALLAZGOS.md:639`).
+
+**Resultado de referencia (H9).** Tabla de destinos en `docs/HALLAZGOS.md:617-626`; el orden importa (3 contra
+4) y el grupo tiene 54 movimientos (`docs/HALLAZGOS.md:600-607`).
+
 ## 9. La batería de pruebas
 
-**Ejecución.** `go test ./...` (`README.md:35`). Las 50 pruebas versionadas son deterministas: las únicas
+**Ejecución.** `go test ./...` (`README.md:36`). Las 55 pruebas versionadas son deterministas: las únicas
 fuentes aleatorias de la biblioteca son `rand.NewSource(semilla)` con semilla explícita (`tejido/organismo.go:83`,
 `tejido/organismo.go:144`, `tejido/nudo.go:49`, `tejido/weil.go:61`, `tejido/trazadores.go:75`; las pruebas
 de trazadores usan las semillas 3 y 9, `tejido/trazadores_test.go:42-43`, `tejido/trazadores_test.go:76`), y
@@ -616,6 +655,24 @@ toro de forma independiente (`tejido/murcielago_test.go:9-25`).
 | `TestNubeLevelsAverage` | `tejido/nube_test.go:139` | cuatro niveles, cada paso el doble del anterior (10⁻⁷); la primera partícula gruesa tiene el rojo medio de su bloque 2 × 2 (± 1) | sí |
 | `TestNubeBonesCalibrated` | `tejido/nube_test.go:181` | la suma de masas de huesos = número de partículas finas; alcance > 0 y territorio x0 ≤ x1 para huesos con masa | sí |
 
+### 9.10b Piso 10c — `tejido/trazadores_test.go` (§8.4)
+
+| Prueba | Ubicación | Qué verifica (tolerancia) | Pre-reg. |
+|---|---|---|---|
+| `TestFluxConservesEnergyNodeByNode` | `tejido/trazadores_test.go:12` | circuito L = 12 tras 80 pasos de 0,01; diferencia finita de e_i con h = 10⁻⁴ contra −Σ_j J_ij: máx \|de_i/dt + Σ_j J_ij\| ≤ 10⁻³·máx \|Σ_j J_ij\| (`tejido/trazadores_test.go:20-31`) | sí |
+| `TestTracersFollowTheEnergy` | `tejido/trazadores_test.go:39` | L = 24, 40.000 trazadores (semilla 3), 640 pasos de 0,125 (t = 80): por hilo \|PorHilo − E_r/ΣE\| ≤ 0,02 con `EnergiaPorHilo` (`tejido/trazadores_test.go:49-59`), TV < 0,10, y el control `alAzar` con TV mayor (`tejido/trazadores_test.go:60-69`) | sí (con control) |
+| `TestTracersChangeWireOnlyAtTheConnector` | `tejido/trazadores_test.go:74` | L = 16, 5.000 trazadores (semilla 9), 400 pasos: todo cambio de hilo ocurre en un enlace con giro w ≠ 0 y lleva r a `mover(r, w)`, es decir r → 2r o r → 5r mod 9 (`tejido/trazadores_test.go:80-92`) | sí |
+
+### 9.10c Piso 11 — `tejido/brujula_test.go` (capítulo 06, §7)
+
+| Prueba | Ubicación | Qué verifica (tolerancia) | Pre-reg. |
+|---|---|---|---|
+| `TestMelodyOrderMatters` | `tejido/brujula_test.go:12` | Tocar(1, "AB") = 3 y Tocar(1, "BA") = 4 (exacta) | sí |
+| `TestMelodyIsTheLatticeHolonomy` | `tejido/brujula_test.go:25` | `Recorrer` = `Tocar` para siete palabras (exacta) | — |
+| `TestTwoVorticesOpenEverySheet` | `tejido/brujula_test.go:38` | 6 hojas con A, 9 con A y B, grupo de 54 (exacta) | sí |
+| `TestCompassFindsShortestMelody` | `tejido/brujula_test.go:53` | `Rumbo` llega a cada meta y ninguna palabra más corta lo hace (exacta) | sí |
+| `TestWalkersReachThePrisonOnlyWithTwoVortices` | `tejido/brujula_test.go:88` | L = 21, T = 300: masa en los hilos 0, 3, 6 igual a 0 exacto con A solo y > 0 con A y B | sí (control) |
+
 ### 9.11 Correspondencia entre pruebas y salidas del comando
 
 Las pruebas no ejecutan `cmd/tejido`: verifican las propiedades de la biblioteca con parámetros propios, que
@@ -623,7 +680,9 @@ en general son menores que los del comando (p. ej. L = 6 a 16 en el circuito con
 `tejido/circuito_test.go:26`, `tejido/circuito_test.go:80`, `cmd/tejido/circuito.go:28`,
 `cmd/tejido/circuito.go:44`). Coinciden en parámetros en el piso 2 (p ≤ 3000), el piso 3 (2·10⁵ primos,
 41 campanas en [10, 50]), la regla de dimensión del piso 5, el piso 6 (15³, 12 pliegues, z = 2, 7, 12) y el
-vórtice de base 10 en un 15³. Las salidas impresas, las láminas y los sonidos no tienen prueba automática.
+vórtice de base 10 en un 15³. Los trazadores se prueban en L = 12, 16 y 24 (`tejido/trazadores_test.go:13`,
+`tejido/trazadores_test.go:40`, `tejido/trazadores_test.go:75`), no en el L = 48 de `pisoNubeReal`
+(`cmd/tejido/nubereal.go:27-28`). Las salidas impresas, las láminas y los sonidos no tienen prueba automática.
 
 ## 10. Reproducción
 
@@ -636,42 +695,50 @@ vórtice de base 10 en un 15³. Las salidas impresas, las láminas y los sonidos
 ### 10.2 Comandos
 
 ```bash
-# batería completa (47 pruebas del paquete tejido)
+# batería completa (55 pruebas versionadas del paquete tejido)
 go test ./...
 
 # una prueba o un grupo, con detalle
 go test -run 'TestHodgeIndexOnEveryGoodIsland' -v ./tejido
 go test -run 'Circuit|Flux|Topology|Whiteness|TimeEvolution' -v ./tejido
 
-# el edificio completo: pisos 1 a 10, reescribe todas las láminas y sonidos de docs/
+# el edificio completo: pisos 1 a 11, reescribe todas las láminas y sonidos de docs/
 go run ./cmd/tejido
 
-# un solo piso (sólo 6 a 10)
+# un solo piso (sólo 6 a 11)
 go run ./cmd/tejido -piso 6    # murciélago      -> docs/mapa-murcielago.svg
 go run ./cmd/tejido -piso 7    # nudo y membrana (sólo salida estándar)
 go run ./cmd/tejido -piso 8    # vórtice del Siete (sólo salida estándar)
 go run ./cmd/tejido -piso 9    # circuito        -> docs/circuito-*.svg|png, docs/sonido-*.wav
-go run ./cmd/tejido -piso 10   # placa y nubes   -> docs/placa-*.png, docs/placa-vortice.gif, docs/nubes/*.nube
+go run ./cmd/tejido -piso 10   # placa, nube viva y nube real (once artefactos, §10.4):
+                               #   docs/placa-t072.png, docs/placa-t450.png, docs/placa-vortice.gif,
+                               #   docs/nube-viva.gif, docs/nube-viva-t072.png, docs/nube-viva-t450.png,
+                               #   docs/nube-real.gif, docs/nube-real-t072.png, docs/nube-real-t450.png,
+                               #   docs/nubes/vortice-t{072,450}.nube, docs/nubes/nube-real-t{072,450}.nube
+go run ./cmd/tejido -piso 11   # brújula         -> docs/sonido-brujula.wav, docs/brujula.svg
 ```
 
 Los comandos de reproducción que citan los hallazgos son `go run ./cmd/tejido` (H1, H2, H3, H4;
 `docs/HALLAZGOS.md:83`, `docs/HALLAZGOS.md:137`, `docs/HALLAZGOS.md:202`, `docs/HALLAZGOS.md:257`),
-`-piso 7` y `-piso 8` (H6, `docs/HALLAZGOS.md:348`) y `-piso 9` (H7, `docs/HALLAZGOS.md:423`). H5 no incluye
-línea de reproducción; su piso es el 7.
+`-piso 7` y `-piso 8` (H6, `docs/HALLAZGOS.md:348`), `-piso 9` (H7, `docs/HALLAZGOS.md:423`), `-piso 10`
+(H8, `docs/HALLAZGOS.md:524`) y `-piso 11` (H9, `docs/HALLAZGOS.md:639`). H5 no incluye línea de reproducción; su piso es el 7.
 
 ### 10.3 Tiempos documentados
 
 | Ejecución | Tiempo documentado | Fuente |
 |---|---|---|
-| `go run ./cmd/tejido` completo | «un par de minutos» | `README.md:35` |
+| `go run ./cmd/tejido` completo | «un par de minutos» | `README.md:37` |
 | piso 4 | alrededor de un minuto | `docs/HALLAZGOS.md:137-138` |
 | piso 5 | unos segundos | `docs/HALLAZGOS.md:202` |
 | piso 9 | unos 35 segundos | `docs/HALLAZGOS.md:423` |
-| piso 10, `go test ./...` | no documentado | — |
+| piso 10 | alrededor de un minuto | `docs/HALLAZGOS.md:524` |
+| piso 11 | un segundo | `docs/HALLAZGOS.md:639` |
+| `go test ./...` | no documentado | — |
 
-Observación de redacción, no medición documentada: al escribir este capítulo, `go test -count=1 ./...` pasó
-completo en 31,8 s con go1.27.4 windows/amd64. La documentación del README («un par de minutos») es anterior
-a la incorporación del piso 10.
+Una observación de redacción anterior (31,8 s para `go test -count=1 ./...`) se tomó antes de que existiera
+`tejido/trazadores_test.go`, cuya prueba más cara mueve 2 × 40.000 trazadores durante 640 pasos
+(`tejido/trazadores_test.go:42-48`); queda **obsoleta** y no se reemplaza por una cifra nueva. La cifra del
+README («un par de minutos») es anterior a los sub-pisos 10b y 10c.
 
 ### 10.4 Artefactos
 
@@ -684,9 +751,16 @@ a la incorporación del piso 10.
 | `docs/sonido-reloj.wav` | 9 | `cmd/tejido/circuito.go:96` | sí |
 | `docs/sonido-con-vortice.wav` | 9 | `cmd/tejido/circuito.go:104` | sí |
 | `docs/sonido-sin-vortice.wav` | 9 | `cmd/tejido/circuito.go:104` | sí |
-| `docs/placa-t070.png`, `docs/placa-t450.png` | 10 | `cmd/tejido/placa.go:39` | no (no generados al redactar) |
-| `docs/placa-vortice.gif` | 10 | `cmd/tejido/placa.go:66` | no (no generado al redactar) |
-| `docs/nubes/vortice-t070.nube`, `docs/nubes/vortice-t450.nube` | 10 | `cmd/tejido/placa.go:40` | no (no generados al redactar) |
+| `docs/placa-t072.png`, `docs/placa-t450.png` | 10 | `cmd/tejido/placa.go:38` | sí |
+| `docs/placa-vortice.gif` | 10 | `cmd/tejido/placa.go:65` | sí |
+| `docs/nubes/vortice-t072.nube`, `docs/nubes/vortice-t450.nube` | 10 | `cmd/tejido/placa.go:39` | sí |
+| `docs/nube-viva-t072.png`, `docs/nube-viva-t450.png` | 10b | `cmd/tejido/particulas.go:46` | sí |
+| `docs/nube-viva.gif` | 10b | `cmd/tejido/particulas.go:108` | sí |
+| `docs/nube-real-t072.png`, `docs/nube-real-t450.png` | 10c | `cmd/tejido/nubereal.go:49` | sí |
+| `docs/nube-real.gif` | 10c | `cmd/tejido/nubereal.go:100` | sí |
+| `docs/nubes/nube-real-t072.nube`, `docs/nubes/nube-real-t450.nube` | 10c | `cmd/tejido/nubereal.go:50` | sí |
+| `docs/sonido-brujula.wav` | 11 | `cmd/tejido/brujula.go:56` | sí |
+| `docs/brujula.svg` | 11 | `cmd/tejido/brujula.go:57` | sí |
 
 `docs/index.html` y `docs/HALLAZGOS.md` se escriben a mano; el comando no los genera. `.gitignore` excluye
 `*.exe`, `*.test`, `*.out`, `log_*.txt` y los SVG de la raíz (`/*.svg`), no los de `docs/`.
@@ -709,27 +783,36 @@ a la incorporación del piso 10.
 | Licencia | Apache-2.0 | `.zenodo.json:11`, `CITATION.cff:15` |
 | Tipo | software | `.zenodo.json:4`, `CITATION.cff:10` |
 | Idioma | `spa` | `.zenodo.json:36` |
-| DOI de concepto (todas las versiones) | 10.5281/zenodo.24695692 | `CITATION.cff:19`, `README.md:3`, `README.md:55` |
-| DOI de la versión 1.2.0 | 10.5281/zenodo.24696911 | `README.md:55`, `README.md:59` |
+| DOI de concepto (todas las versiones) | 10.5281/zenodo.24695692 | `CITATION.cff:19`, `README.md:3`, `README.md:57` |
+| DOI de la versión 1.2.0 | 10.5281/zenodo.24696911 | `README.md:57`, `README.md:61` |
 | Repositorio | https://github.com/nicoconvoz/Hiperespacio | `CITATION.cff:16` |
 | Página | https://nicoconvoz.github.io/Hiperespacio/ | `CITATION.cff:17` |
 
 `CITATION.cff` declara el DOI de concepto, que resuelve siempre a la última versión; la cita de una versión
-concreta usa el DOI de versión del README (`README.md:57-60`). La descripción de `.zenodo.json` y el resumen
-de `CITATION.cff` hablan de nueve pisos (`.zenodo.json:3`, `CITATION.cff:7`), consistentes con la versión
-1.2.0 publicada; el piso 10 es posterior.
+concreta usa el DOI de versión del README (`README.md:59-62`, DOI en `README.md:61`).
+
+**Inconsistencia de metadatos pendiente.** El README ya habla de «once pisos» (`README.md:13`) y su tabla
+incluye los pisos 10 y 11 (`README.md:28-29`), mientras `.zenodo.json` y `CITATION.cff` siguen en la versión 1.2.0
+(`.zenodo.json:5`, `CITATION.cff:18`) y describen «nueve pisos» (`.zenodo.json:3`, `CITATION.cff:7`), y el
+bloque de cita del README sigue apuntando a v1.2.0 (`README.md:57`, `README.md:59-62`). Una nueva versión
+publicada con los pisos 10 y 11 debe actualizar versión, fecha, descripción y DOI de versión en los tres archivos.
 
 ## Límites conocidos
 
-1. **Piso 10 sin hallazgo ni publicación.** `pisoPlaca`, `tejido/nube.go` y sus pruebas no están en
-   `docs/HALLAZGOS.md`, ni en la tabla del README, ni en los metadatos de la versión 1.2.0; al redactar no
-   estaban en el control de versiones y sus artefactos no existían en `docs/` (§8).
-2. **Pisos 1 a 5 no son ejecutables por separado.** Cualquier valor de `-piso` fuera de 6..10 ejecuta el
-   edificio completo, sin aviso (`cmd/tejido/main.go:35-51`).
+1. **Pisos 10 y 11 versionados pero no publicados.** Ambos están en el control de versiones (último commit
+   `c8cb8ad`) y en H8 y H9, pero no en los metadatos de la versión 1.2.0 (§11). La observación de una redacción
+   anterior, según la cual `tejido/brujula_test.go` no compilaba por faltar el tipo `Brujula`, quedó resuelta: el
+   tipo existe (`tejido/brujula.go:27-29`) y las cinco pruebas del archivo pasan. Las cifras de este capítulo
+   (55 pruebas, doce archivos) corresponden a `c8cb8ad`.
+2. **Pisos 1 a 5 no son ejecutables por separado.** Cualquier valor de `-piso` fuera de 6..11 ejecuta el
+   edificio completo, sin aviso (`cmd/tejido/main.go:35-54`).
 3. **Errores de escritura ignorados.** `os.WriteFile` en `cmd/tejido/circuito.go:91`,
    `cmd/tejido/circuito.go:93` y `cmd/tejido/circuito.go:146` descarta el error; `pngColor` retorna en silencio
-   si no puede crear el archivo (`cmd/tejido/circuito.go:334-337`); `pisoPlaca` descarta el error de
-   `os.Create` (`cmd/tejido/placa.go:51`). Ejecutado fuera de la raíz del repositorio, el comando imprime las
+   si no puede crear el archivo (`cmd/tejido/circuito.go:334-337`); en el piso 10 se descartan los errores de
+   `os.MkdirAll` (`cmd/tejido/placa.go:40`), `os.Create` (`cmd/tejido/placa.go:50`,
+   `cmd/tejido/particulas.go:98`, `cmd/tejido/nubereal.go:85`) y `os.WriteFile` (`cmd/tejido/placa.go:56`,
+   `cmd/tejido/nubereal.go:91`), y los de `png.Encode` y `gif.EncodeAll`; en el piso 11, el de `os.WriteFile`
+   (`cmd/tejido/brujula.go:57`). Ejecutado fuera de la raíz del repositorio, el comando imprime las
    rutas como si hubiera escrito los archivos. Sólo `pisoMurcielago` condiciona el mensaje al éxito
    (`cmd/tejido/mapa.go:49-51`).
 4. **Normalización de WAV sin guarda.** `escribirWAV` divide por el pico (`cmd/tejido/circuito.go:144`); una
@@ -745,16 +828,28 @@ de `CITATION.cff` hablan de nueve pisos (`.zenodo.json:3`, `CITATION.cff:7`), co
 7. **Constantes de presentación sin medición.** Los coeficientes de luminosidad, halo, recorte de tono,
    décadas de exposición (cinco en el piso 9, cuatro en el 10), el umbral de blancura 0,25 y las notas de
    `sonidoReloj` son elecciones de presentación (`cmd/tejido/circuito.go:85`,
-   `cmd/tejido/circuito.go:218`, `cmd/tejido/circuito.go:401-403`, `cmd/tejido/placa.go:112`,
-   `cmd/tejido/placa.go:127-130`, `cmd/tejido/placa.go:143`, `cmd/tejido/sonido.go:10-12`); sólo las notas
-   están declaradas como tales en el código.
+   `cmd/tejido/circuito.go:218`, `cmd/tejido/circuito.go:401-403`, `cmd/tejido/placa.go:113`,
+   `cmd/tejido/placa.go:128-131`, `cmd/tejido/placa.go:144`, `cmd/tejido/sonido.go:10-12`); lo mismo los σ de
+   desplazamiento 0,7 y 0,6, los núcleos de dibujo y las curvas de tono de 10b y 10c
+   (`cmd/tejido/particulas.go:40`, `cmd/tejido/particulas.go:82`, `cmd/tejido/particulas.go:93`,
+   `cmd/tejido/nubereal.go:34`, `cmd/tejido/nubereal.go:69-72`, `cmd/tejido/nubereal.go:80`), y la envolvente,
+   duración y notas del piso 11 (`cmd/tejido/brujula.go:12-16`, `cmd/tejido/brujula.go:70-79`). Sólo las notas
+   (de `sonidoReloj` y de `notaHoja`) están declaradas como tales en el código.
 8. **Datos duplicados.** Los veinte ceros de ζ están copiados en `cmd/tejido/main.go:25-30` y
    `tejido/weil_test.go:10-15`; la fórmula HSL → RGB, en `cmd/tejido/circuito.go:159-179` y
    `cmd/tejido/circuito.go:342-362`; la pureza circular, en `cmd/tejido/circuito.go:377-397` y
    `tejido/circuito_test.go:108-120` (esta última sin el peso de los hilos de la cárcel en el denominador).
    Un cambio en una copia no se propaga a la otra.
-9. **Tiempos.** Los tiempos de §10.3 son los documentados, sin indicación de máquina; el del piso 10 y el de la
-   batería no están documentados.
-10. **Alcance científico.** El comando publica mediciones de matemática conocida y no demuestra la Hipótesis de
-    Riemann; la positividad del piso 3 está medida en una ventana finita (`README.md:42-51`,
+9. **Tiempos.** Los tiempos de §10.3 son los documentados, sin indicación de máquina; el de la batería no está
+   documentado y la observación previa de 31,8 s es obsoleta.
+10. **Procedencia de cifras de H8.** TV = 0,054 a t = 80 y el control 0,209 coinciden con la configuración de
+    `TestTracersFollowTheEnergy` (L = 24), no con la del comando (L = 48). El valor 0,079 «a t = 450»
+    (`docs/HALLAZGOS.md:576`) no tiene en el código un punto de medición en t = 450: `pisoNubeReal` imprime
+    `DistanciaAEnergia` una sola vez, en el último instante simulado t = 474 (`cmd/tejido/nubereal.go:52`,
+    `cmd/tejido/nubereal.go:109`). No se verificó cómo se obtuvo.
+11. **Trazadores: invariante sólo en el límite.** n = c·e es solución de la ecuación de densidad esperada en
+    tiempo continuo (`tejido/trazadores.go:20-24`); con dt = 0,125, el truncamiento min(1, dt·out/e) y N finito
+    hay error de discretización y de muestreo que ninguna prueba acota por separado.
+12. **Alcance científico.** El comando publica mediciones de matemática conocida y no demuestra la Hipótesis de
+    Riemann; la positividad del piso 3 está medida en una ventana finita (`README.md:44-53`,
     `docs/HALLAZGOS.md:60-64`, `docs/HALLAZGOS.md:75-81`).

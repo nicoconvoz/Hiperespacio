@@ -277,7 +277,7 @@ El resultado de una sola rebanada no tiene prueba automática: sólo lo imprime 
 ### 5.1 `pisoMurcielago`
 
 Invocado con `go run ./cmd/tejido -piso 6` (`cmd/tejido/main.go:36-37`) o dentro del edificio completo
-(`cmd/tejido/main.go:180`). Pasos (`cmd/tejido/mapa.go:13-52`):
+(`cmd/tejido/main.go:183`). Pasos (`cmd/tejido/mapa.go:13-52`):
 
 1. Configuración fija: L = 15, `Toro(15, 3)`, palabra `{VennComunes, CritDisperso, Cantidad: 12}`; la verdad sale de
    `PlieguesVenn` (`cmd/tejido/mapa.go:15-19`).

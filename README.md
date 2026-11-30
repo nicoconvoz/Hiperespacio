@@ -3,7 +3,7 @@
 [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.24695692-1682D4.svg)](https://doi.org/10.5281/zenodo.24695692)
 [![License: Apache 2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
 
-🌐 **[La página del laboratorio](https://nicoconvoz.github.io/Hiperespacio/)** · 📒 **[Los hallazgos, con números](docs/HALLAZGOS.md)**
+🌐 **[La página del laboratorio](https://nicoconvoz.github.io/Hiperespacio/)** · 📒 **[Los hallazgos, con números](docs/HALLAZGOS.md)** · 🛠️ **[Especificación técnica para ingenieros](docs/especificacion/00-indice-y-arquitectura.md)**
 
 Un laboratorio sobre una pregunta: **¿se pueden tejer dimensiones uniendo
 puntos de dimensión 0 en serie y en paralelo?**
@@ -54,11 +54,11 @@ un modelo aleatorio con la misma densidad no lo hace.
 
 ## Citar
 
-DOI de esta versión (v1.2.0): [10.5281/zenodo.24696911](https://doi.org/10.5281/zenodo.24696911) · v1.1.0: [10.5281/zenodo.24696694](https://doi.org/10.5281/zenodo.24696694) · v1.0.0: [10.5281/zenodo.24695693](https://doi.org/10.5281/zenodo.24695693) · DOI del proyecto, todas las versiones: [10.5281/zenodo.24695692](https://doi.org/10.5281/zenodo.24695692)
+DOI de esta versión (v1.3.0): [PENDIENTE130](https://doi.org/PENDIENTE130) · v1.2.0: [10.5281/zenodo.24696911](https://doi.org/10.5281/zenodo.24696911) · v1.1.0: [10.5281/zenodo.24696694](https://doi.org/10.5281/zenodo.24696694) · v1.0.0: [10.5281/zenodo.24695693](https://doi.org/10.5281/zenodo.24695693) · DOI del proyecto, todas las versiones: [10.5281/zenodo.24695692](https://doi.org/10.5281/zenodo.24695692)
 
 ```
-Nicolás Astorga y Resources Open Doors S.A.S., "Hiperespacio", v1.2.0, 2026.
-https://doi.org/10.5281/zenodo.24696911
+Nicolás Astorga y Resources Open Doors S.A.S., "Hiperespacio", v1.3.0, 2026.
+https://doi.org/PENDIENTE130
 ```
 
 ## Donaciones

@@ -4,7 +4,7 @@ title: "Hiperespacio: tejer dimensiones uniendo puntos de dimensión 0"
 abstract: >-
   Un laboratorio en Go puro, sin dependencias, alrededor de una pregunta: ¿se
   pueden tejer dimensiones uniendo puntos de dimensión 0 en serie y en
-  paralelo? Nueve pisos medidos con veredictos pre-registrados y controles. No
+  paralelo? Once pisos medidos con veredictos pre-registrados y controles. No
   demuestra la Hipótesis de Riemann; las predicciones fallidas quedan en el
   registro con su causa.
 type: software
@@ -15,7 +15,7 @@ authors:
 license: Apache-2.0
 repository-code: "https://github.com/nicoconvoz/Hiperespacio"
 url: "https://nicoconvoz.github.io/Hiperespacio/"
-version: "1.2.0"
+version: "1.3.0"
 doi: "10.5281/zenodo.24695692"
 date-released: "2026-11-30"
 keywords:
