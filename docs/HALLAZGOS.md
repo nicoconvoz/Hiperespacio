@@ -422,3 +422,39 @@ aplicó un fundido de 30 ms en los bordes para evitar el chasquido.
 
 **Reproducir:** `go run ./cmd/tejido -piso 9` (unos 35 segundos; escribe las
 láminas y los sonidos en `docs/`).
+
+### H7, segunda parte — multicolor, con blanco: el vórtice iguala el reloj
+
+**El pedido del capitán.** «Tratá de que sea multicolor, con mayor cantidad de
+blanco.»
+
+**La pintura nueva.** La rueda de colores es el reloj del Siete (cara j de
+1-2-4-8-7-5 a 60·j grados). Cada punto se pinta con **todas** sus caras a la
+vez: cada una tira con su energía y el color es su media circular. Una sola
+cara da un color puro; las caras mezcladas parejo se compensan y dan
+**blanco**. La lámina ([circuito-color.png](circuito-color.png)) ahora tiene
+nueve tiempos, hasta t = 450.
+
+**Lo que mostró.** A tiempos largos la energía queda repartida casi exacto en
+sextos entre las seis caras:
+
+| tiempo | 1 | 2 | 4 | 8 | 7 | 5 |
+|---|---|---|---|---|---|---|
+| 200 | 0,307 | 0,189 | 0,128 | 0,059 | 0,127 | 0,191 |
+| 300 | 0,195 | 0,165 | 0,149 | 0,165 | 0,151 | 0,176 |
+| 450 | 0,157 | 0,162 | 0,170 | 0,167 | 0,174 | 0,170 |
+
+(1/6 = 0,167.) **El vórtice iguala el reloj:** con tiempo, ninguna cara manda.
+La pureza media del color baja de 0,997 (t = 10) a 0,354 (t = 450), y los
+lugares casi blancos pasan de 0 % a 32 %. La última fila de la lámina es un
+ópalo: multicolor, salpicado de blanco.
+
+**Lo que es físico y lo que no.** Mover el conector solo gira la rueda en la
+zona entre el conector viejo y el nuevo, así que el tono cambia pero la pureza
+no. **Con un error del Doc, anotado:** la primera prueba falló porque el pulso
+gaussiano tenía una cola que entraba a esa zona, y ahí «hilo 1» era
+físicamente otro hilo en cada circuito. La afirmación correcta es más chica:
+**el blanco no depende de dónde se suelde el conector, siempre que el conector
+no pase por donde se inyecta la señal.** Con un pulso recortado lejos de la
+zona, la pureza coincide punto por punto a 10⁻⁹, y el control confirma que
+los hilos sí eran distintos.

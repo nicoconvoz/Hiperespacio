@@ -46,7 +46,7 @@ func pisoCircuito() {
 	fmt.Println("  un pulso en el hilo 1, a la izquierda del nucleo: energia por cara del reloj (fraccion del total)")
 	fmt.Println("    tiempo     1      2      4      8      7      5   | carcel 3, 6, 9")
 	var fotos [][]float64
-	tiempos := []float64{10, 20, 30, 45, 70, 120}
+	tiempos := []float64{10, 20, 30, 45, 70, 120, 200, 300, 450}
 	paso := 0
 	for _, T := range tiempos {
 		for float64(paso)*dt < T {
@@ -64,6 +64,29 @@ func pisoCircuito() {
 		}
 		fmt.Printf("  |  %.0e %.0e %.0e\n", e[3]/tot, e[6]/tot, e[0]/tot)
 		fotos = append(fotos, s.EnergiaLocal())
+	}
+	fmt.Println("  cuanto blanco hay (no depende de donde se solde el conector, si no pasa por donde se inyecta):")
+	fmt.Println("    tiempo   pureza media del color (1 = una sola cara, 0 = blanco)   lugares casi blancos (pureza < 0,25)")
+	for k, e := range fotos {
+		var pSum, wSum float64
+		blancos, vivos := 0, 0
+		for i := 0; i < L*L; i++ {
+			t := 0.0
+			for r := 0; r < 9; r++ {
+				t += e[i*9+r]
+			}
+			if t < 1e-12 {
+				continue
+			}
+			_, sat := mezcla(e[i*9 : i*9+9])
+			pSum += t * sat
+			wSum += t
+			vivos++
+			if sat < 0.25 {
+				blancos++
+			}
+		}
+		fmt.Printf("    %5.0f    %.3f                                                  %5.1f %%\n", tiempos[k], pSum/wSum, 100*float64(blancos)/float64(vivos))
 	}
 	os.WriteFile("docs/circuito-color.svg", []byte(laminaColor(fotos, tiempos, L, cv)), 0o644)
 	pngColor("docs/circuito-color.png", fotos, L)
@@ -166,7 +189,7 @@ func laminaColor(fotos [][]float64, tiempos []float64, L int, c *tejido.Circuito
 	fmt.Fprintf(&b, `<svg xmlns="http://www.w3.org/2000/svg" width="%.0f" height="%.0f" viewBox="0 0 %.0f %.0f">
 <rect width="100%%" height="100%%" fill="#0b1526"/>
 <text x="%.0f" y="34" font-size="21" text-anchor="middle" font-family="Georgia" fill="#dce8f7">El circuito del Siete: un pulso en el hilo 1 rodea el vortice</text>
-<text x="%.0f" y="56" font-size="12.5" text-anchor="middle" font-family="Georgia" fill="#8fa8c7">color = el hilo que lleva la energia en cada punto (1 2 4 8 7 5, el reloj) · brillo = cuanta energia · linea blanca = el corte, del nucleo a la costura</text>
+<text x="%.0f" y="56" font-size="12.5" text-anchor="middle" font-family="Georgia" fill="#8fa8c7">color = todas las caras mezcladas en la rueda del reloj (1 2 4 8 7 5) · color puro = una sola cara · blanco = el vortice mezclo todas parejo · linea blanca = el corte, del nucleo a la costura</text>
 `, ancho, alto, ancho, alto, ancho/2, ancho/2)
 	for k, e := range fotos {
 		ox := margen + float64(k%cols)*(panel+sep)
@@ -184,12 +207,9 @@ func laminaColor(fotos [][]float64, tiempos []float64, L int, c *tejido.Circuito
 		for y := 0; y < L; y++ {
 			for x := 0; x < L; x++ {
 				i := y*L + x
-				t, mejor, rm := 0.0, -1.0, 0
+				t := 0.0
 				for r := 0; r < 9; r++ {
 					t += e[i*9+r]
-					if e[i*9+r] > mejor {
-						mejor, rm = e[i*9+r], r
-					}
 				}
 				luz := 0.0
 				if t > 0 {
@@ -197,11 +217,8 @@ func laminaColor(fotos [][]float64, tiempos []float64, L int, c *tejido.Circuito
 				}
 				col := "rgb(11,21,38)"
 				if luz > 0 {
-					if h, ok := colorCara(rm); ok {
-						col = hsl(h, 0.85, 0.08+0.5*luz)
-					} else {
-						col = hsl(0, 0, 0.08+0.5*luz)
-					}
+					h, sat := mezcla(e[i*9 : i*9+9])
+					col = hsl(h, 0.9*sat, luzMezcla(luz, sat))
 				}
 				fmt.Fprintf(&b, `<rect x="%.1f" y="%.1f" width="%.1f" height="%.1f" fill="%s"/>`, ox+float64(x)*celda, oy+float64(L-1-y)*celda, celda, celda, col)
 			}
@@ -288,22 +305,15 @@ func pngColor(nombre string, fotos [][]float64, L int) {
 		for y := 0; y < L; y++ {
 			for x := 0; x < L; x++ {
 				i := y*L + x
-				t, mejor, rm := 0.0, -1.0, 0
+				t := 0.0
 				for r := 0; r < 9; r++ {
 					t += e[i*9+r]
-					if e[i*9+r] > mejor {
-						mejor, rm = e[i*9+r], r
-					}
 				}
 				col := color.RGBA{11, 21, 38, 255}
 				if t > 0 {
 					if luz := math.Max(0, 1+math.Log10(t/maxE)/5); luz > 0 {
-						h, ok := colorCara(rm)
-						sat := 0.85
-						if !ok {
-							sat = 0
-						}
-						col = rgbHSL(h, sat, 0.08+0.5*luz)
+						h, sat := mezcla(e[i*9 : i*9+9])
+						col = rgbHSL(h, 0.9*sat, luzMezcla(luz, sat))
 					}
 				}
 				for dy := 0; dy < celda; dy++ {
@@ -347,4 +357,45 @@ func rgbHSL(h, s, l float64) color.RGBA {
 		r, g, b = c, 0, x
 	}
 	return color.RGBA{uint8(255 * (r + m)), uint8(255 * (g + m)), uint8(255 * (b + m)), 255}
+}
+
+// mezcla paints a site by ALL its wires at once. The colour wheel is the
+// Seven clock (face j of 1-2-4-8-7-5 at hue 60*j degrees); each face pulls
+// with its energy, and the result is their circular mean:
+//
+//	z = sum_j w_j e^(i pi j / 3) / sum_j w_j,   hue = arg z,   sat = |z|.
+//
+// One face alone gives a pure colour (sat = 1); faces mixed evenly cancel
+// and give white (sat = 0). Moving the crossed connector only multiplies the
+// wires of a region by a power of 2, which rotates the wheel: the hue turns
+// but |z| does not. So the whiteness of a site does not depend on where the
+// connector is soldered, as long as the connector does not pass through the
+// place where the pulse is injected (tested in tejido/circuito_test.go). The prison wires (3, 6, 9) never hold energy for a
+// pulse born in the ring; if they did they would count as uncoloured weight.
+func mezcla(e []float64) (hue, sat float64) {
+	var zr, zi, tot float64
+	for r, w := range e {
+		if w <= 0 {
+			continue
+		}
+		tot += w
+		if h, ok := colorCara(r); ok {
+			zr += w * math.Cos(h*math.Pi/180)
+			zi += w * math.Sin(h*math.Pi/180)
+		}
+	}
+	if tot == 0 {
+		return 0, 0
+	}
+	hue = math.Atan2(zi, zr) * 180 / math.Pi
+	if hue < 0 {
+		hue += 360
+	}
+	return hue, math.Hypot(zr, zi) / tot
+}
+
+// luzMezcla lights a site: the energy sets how bright, and the more evenly
+// the faces are mixed the closer to white it goes.
+func luzMezcla(luz, sat float64) float64 {
+	return 0.08 + luz*(0.5+0.42*(1-sat))
 }

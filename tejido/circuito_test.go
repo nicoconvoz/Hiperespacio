@@ -103,3 +103,72 @@ func TestTimeEvolutionConservesAndProjects(t *testing.T) {
 		}
 	}
 }
+
+// pureza is the circular mean of a site's six ring wires on the clock wheel.
+func pureza(e []float64) float64 {
+	orden := []int{1, 2, 4, 8, 7, 5}
+	var zr, zi, tot float64
+	for j, r := range orden {
+		tot += e[r]
+		zr += e[r] * math.Cos(float64(j)*math.Pi/3)
+		zi += e[r] * math.Sin(float64(j)*math.Pi/3)
+	}
+	if tot == 0 {
+		return 0
+	}
+	return math.Hypot(zr, zi) / tot
+}
+
+// recortar zeroes the pulse beyond distance R of (x, y): a source with
+// compact support, so that it lies wholly outside a chosen region.
+func recortar(s *Estado, x, y int, R float64) {
+	c := s.c
+	for yy := 0; yy < c.L; yy++ {
+		for xx := 0; xx < c.L; xx++ {
+			dx, dy := float64(arco(c.L, xx, x)), float64(arco(c.L, yy, y))
+			if dx*dx+dy*dy > R*R {
+				for r := 0; r < c.m; r++ {
+					s.V[(yy*c.L+xx)*c.m+r] = 0
+				}
+			}
+		}
+	}
+	s.aceleracion()
+}
+
+// THE WHITE IS PHYSICAL, pre-registered: soldering the crossed connector
+// along a different path rotates the clock wheel in the region between the
+// two paths but leaves the purity of the colour (how white each site is)
+// unchanged, site by site - PROVIDED the injected pulse does not touch that
+// region. (First version: a Gaussian pulse whose infinite tail reached into
+// the region, so "wire 1" there was physically a different wire in each
+// circuit; the purity differed. The claim is narrower than first written.)
+func TestWhitenessDoesNotDependOnTheConnector(t *testing.T) {
+	a := NuevoCircuito(16, 5, 7)
+	b := NuevoCircuito(16, 5, 7)
+	b.filaCorte, b.desvio = 11, true
+	sa, sb := a.Pulso(2, 2, 1, 1.5), b.Pulso(2, 2, 1, 1.5)
+	recortar(sa, 2, 2, 3)
+	recortar(sb, 2, 2, 3) // between the cuts: x 6..15, y 8..11 - untouched
+	for paso := 0; paso < 1200; paso++ {
+		sa.Paso(0.125)
+		sb.Paso(0.125)
+	}
+	ea, eb := sa.EnergiaLocal(), sb.EnergiaLocal()
+	distintos := 0
+	for site := 0; site < 16*16; site++ {
+		pa, pb := pureza(ea[site*9:site*9+9]), pureza(eb[site*9:site*9+9])
+		if math.Abs(pa-pb) > 1e-9 {
+			t.Fatalf("site %d: purity %v vs %v", site, pa, pb)
+		}
+		for r := 0; r < 9; r++ {
+			if math.Abs(ea[site*9+r]-eb[site*9+r]) > 1e-9 {
+				distintos++
+				break
+			}
+		}
+	}
+	if distintos == 0 {
+		t.Errorf("the two connectors gave identical wires everywhere: the control is blind")
+	}
+}
