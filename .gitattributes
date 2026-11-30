@@ -2,3 +2,4 @@
 *.png -delta binary
 *.wav -delta binary
 *.nube -delta binary
+*.mp3 -delta binary

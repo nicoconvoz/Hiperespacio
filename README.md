@@ -3,7 +3,7 @@
 [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.24695692-1682D4.svg)](https://doi.org/10.5281/zenodo.24695692)
 [![License: Apache 2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
 
-🌐 **[La página del laboratorio](https://nicoconvoz.github.io/Hiperespacio/)** · 📒 **[Los hallazgos, con números](docs/HALLAZGOS.md)** · 🛠️ **[Especificación técnica para ingenieros](docs/especificacion/00-indice-y-arquitectura.md)**
+🎧 **[Hiperespacio, el audio (22 min)](docs/hiperespacio.mp3)** · 🌐 **[La página del laboratorio](https://nicoconvoz.github.io/Hiperespacio/)** · 📒 **[Los hallazgos, con números](docs/HALLAZGOS.md)** · 🛠️ **[Especificación técnica para ingenieros](docs/especificacion/00-indice-y-arquitectura.md)**
 
 Un laboratorio sobre una pregunta: **¿se pueden tejer dimensiones uniendo
 puntos de dimensión 0 en serie y en paralelo?**
