@@ -54,6 +54,26 @@ Nicolás Astorga y Resources Open Doors S.A.S., "Hiperespacio", v1.0.0, 2026.
 https://doi.org/PENDIENTE100
 ```
 
+## Donaciones
+
+Hiperespacio se hace para donarlo al mundo, abierto. El código es gratis y lo va a seguir siendo: la licencia Apache 2.0 no se puede retirar, y nadie necesita pagar nada para usarlo, estudiarlo o venderlo.
+
+Lo que se done tiene destino, y lo escribo acá para que quede comprometido:
+
+1. **Ayudar a los que menos tienen.**
+2. **Pagar el laboratorio**, para poder seguir construyendo y midiendo.
+3. **Fundar una escuela**, para que esto se reparta en personas y no solo en repositorios.
+
+Si eso te hace sentido y querés empujar:
+
+| Red | Dirección | Qué mandar |
+|---|---|---|
+| **Bitcoin** (BTC) | `16HuYtsnx9AUcpr6i7z1VkC6atSvK8LGHy` | BTC por la red Bitcoin |
+| **BNB Smart Chain** (BEP20) | `0xe87b4589a53443d8ffed2e9b5a7ef58f261f087c` | **Solo** BTC en BEP20 (BTCB, el contrato que termina en `ead9c`) |
+
+> ⚠️ Mandá cada moneda **solo por su red**. Otro token u otra red se pierden y no se pueden recuperar. Las direcciones son
+> de depósito de Binance y pueden cambiar: antes de un envío grande, confirmá que siguen siendo estas en esta página.
+
 ## Licencia
 
 [Apache 2.0](LICENSE). Copyright 2026 Nicolás Astorga y Resources Open Doors S.A.S. (ver [NOTICE](NOTICE)).
