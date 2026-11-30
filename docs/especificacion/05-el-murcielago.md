@@ -58,7 +58,8 @@ Para todo sitio s de la copia A del organismo,
 
     E(s) = 2 · max(d(s), 1)    siempre que 2·max(d(s), 1) ≤ T,
 
-y E(s) = 0 si F = ∅ (`tejido/murcielago.go:7-11`, `docs/HALLAZGOS.md:216-223`).
+(`tejido/murcielago.go:7-11`, `docs/HALLAZGOS.md:216-223`), y E(s) = 0 si F = ∅, porque entonces `sin` y `con` son
+idénticos y `PrimerEco` devuelve 0 (`tejido/murcielago.go:22-24`, `:33`).
 
 ### 1.2 Argumento
 
@@ -92,8 +93,10 @@ La predicción original, registrada antes de correr, era 2d + 1 y se corrigió a
 
 - Entradas: dos redes con el mismo número de sitios, un sitio de origen `src` ∈ [0, N) y un horizonte T ≥ 1.
 - Salida: el menor t ∈ [1, T] con `ps[t] != pc[t]`, o 0 si no hay ninguno (`tejido/murcielago.go:28-33`).
-- Precondiciones no verificadas por el código: `sin.N() == con.N()` (si `con` es más chica, `Calor(con, src, T)` puede
-  indexar fuera de rango); `src` válido en ambas. La igualdad es bit a bit (`!=` sobre float64,
+- Precondiciones no verificadas por el código: `src` < min(`sin.N()`, `con.N()`) (si no, `Calor` hace pánico en
+  `p[src] = 1`, `tejido/organismo.go:108`); semánticamente `sin` debe ser el mismo cuerpo que `con` sin puentes. El
+  código no exige `sin.N() == con.N()`: cada `Calor` reserva sus propios vectores de tamaño `g.N()`
+  (`tejido/organismo.go:106-107`) y la comparación recorre `ps[t]` y `pc[t]`, ambos de longitud T + 1. La igualdad es bit a bit (`!=` sobre float64,
   `tejido/murcielago.go:29`), sin tolerancia; ese es el diseño, justificado en §1.2 punto 2
   (`tejido/murcielago.go:24-25`).
 
@@ -123,7 +126,9 @@ precisión sin contracción FMA en `avanzar` (supuesto de este documento; no ver
 `{VennComunes, CritDisperso, Cantidad: 5}`, T = 40, y para **cada** uno de los 343 sitios de la copia A compara
 `PrimerEco` con 2·max(d, 1) (`tejido/murcielago_test.go:56`). La distancia de verdad se calcula con `distToro`
 (`tejido/murcielago_test.go:8-25`), y los pliegues de verdad se extraen de la adyacencia del organismo con
-`escondidos` (`tejido/murcielago_test.go:27-39`), independientemente de `PlieguesVenn`. Resultado registrado: la ley
+`escondidos` (`tejido/murcielago_test.go:27-39`): buscan las aristas k — n+k en lugar de usar la lista de
+`PlieguesVenn`, aunque el organismo mismo se construye con ella (`tejido/organismo.go:205-207`); un error en
+`PlieguesVenn` afectaría por igual al organismo y a la verdad. Resultado registrado: la ley
 se cumplió en los 343 lugares sin excepción (H4, `docs/HALLAZGOS.md:225-226`).
 
 ## 3. `Mapa` y `Ecolocar`
@@ -146,7 +151,9 @@ se cumplió en los 343 lugares sin excepción (H4, `docs/HALLAZGOS.md:225-226`).
 `func Ecolocar(base *Red, con *Red, corte int) Mapa` (`tejido/murcielago.go:48`).
 
 - `base` debe ser un toro tridimensional construido por `Toro(L, 3)`: el índice de sitio usa L² · z
-  (`tejido/murcielago.go:54`) y `base.lado` (`tejido/murcielago.go:49`). No se verifica `base.dim == 3`.
+  (`tejido/murcielago.go:54`) y `base.lado` (`tejido/murcielago.go:49`). No se verifica `base.dim == 3`, ni que la
+  base sea un toro: si `base.lado == 0` (por ejemplo una `Red` de `Producto` u otra que no venga de `Toro`), `sitio` y
+  `d` dividen por cero en `x%L` (`tejido/murcielago.go:53`, `:70`) y la función hace pánico.
 - `con` debe ser `OrganismoVenn(base, w)` para alguna palabra w; el silencio se reconstruye internamente
   (`tejido/murcielago.go:50`).
 - `corte` es cualquier entero; se reduce módulo L al indexar.
@@ -202,13 +209,18 @@ hay duplicados: cada celda registra a lo sumo un sitio, de su propia columna.
 ### 3.5 Complejidad
 
 Tiempo: (L² + e)·Θ(T·n), con e ≤ L² ecos extra, T = Θ(L) y n = L³; en total Θ(L⁶) por rebanada. A esto se suma la
-reconstrucción del silencio, Θ(n) (`tejido/murcielago.go:50`), y el silencio se vuelve a simular en cada eco porque
-`PrimerEco` recalcula `Calor(sin, ...)` (`tejido/murcielago.go:27`), lo que duplica el costo frente a cachearlo.
+reconstrucción del silencio, Θ(n) (`tejido/murcielago.go:50`), y el silencio se recalcula en cada eco porque
+`PrimerEco` llama a `Calor(sin, ...)` (`tejido/murcielago.go:27`). Como cada eco usa un `src` distinto, un caché por
+`src` no ahorra; compartir un único silencio entre fuentes por simetría del toro rompería la igualdad bit a bit del
+§1.2 punto 2, porque `avanzar` suma en orden de índice de sitio (`tejido/organismo.go:122-129`) y ese orden, relativo
+a `src`, cambia con `src`.
 Memoria: Θ(n) para el silencio, Θ(n + T) transitoria por eco, Θ(L²) para `D`.
 
 ### 3.6 Determinismo
 
-Sin semillas ni aleatoriedad. El organismo de las pruebas y del programa usa `CritDisperso`, cuyo orden es el hash
+Sin semillas ni aleatoriedad. La fase 1 convierte el eco con división entera `t / 2` (`tejido/murcielago.go:63`), que
+es exacta sólo porque la ley garantiza t par; si la ley fallara (Límite 2), un t impar se truncaría sin aviso.
+El organismo de las pruebas y del programa usa `CritDisperso`, cuyo orden es el hash
 multiplicativo fijo k·2654435761 mod 2³² (`tejido/organismo.go:226-227`) con desempate por índice
 (`tejido/organismo.go:236-239`) y truncamiento a `Cantidad` (`tejido/organismo.go:250-252`).
 
@@ -221,7 +233,8 @@ multiplicativo fijo k·2654435761 mod 2³² (`tejido/organismo.go:226-227`) con 
 
 Salida: una `Mapa` con `Lado` = L, `Escuchas` = suma de las vistas, `Vistas` = las vistas en el orden de `cortes`, y
 `Pliegues` = unión sin repetición de los pliegues de cada vista, en orden de primera aparición
-(`tejido/murcielago.go:113-127`). `D` queda `nil` y `Corte` en 0: el mapa de distancias de cada rebanada está sólo en
+(`tejido/murcielago.go:113-127`). Con `cortes` vacío devuelve la `Mapa` cero (`Lado` = 0, sin vistas). `D` queda
+`nil` y `Corte` en 0: el mapa de distancias de cada rebanada está sólo en
 `Vistas[i].D`.
 
 ### 4.2 Algoritmo
@@ -246,14 +259,16 @@ correctos es correcta.
 `TestBatMapsEveryHiddenFold` (`tejido/murcielago_test.go:67-83`): toro 15³, palabra
 `{VennComunes, CritDisperso, Cantidad: 12}`, `Volar` con cortes {2, 7, 12}; exige igualdad exacta de conjuntos entre
 los pliegues hallados y la verdad de `escondidos` (`tejido/murcielago_test.go:75-82`). La igualdad implica cero
-falsos en la unión y, por lo tanto, en cada vista.
+falsos en la unión y, por lo tanto, en cada vista; pero ninguna prueba examina una vista por separado. El comentario
+de `Volar` ("the tests check both", `tejido/murcielago.go:110-111`) exagera la cobertura: sólo se prueba la unión.
 
 Resultados registrados en H4 (`docs/HALLAZGOS.md:238-244`):
 
 - Una sola rebanada (z = 7): 6 de 12 pliegues, cero falsos. La predicción pre-registrada (12 de 12) falló; los seis
   faltantes estaban eclipsados.
 - Tres rebanadas (z = 2, 7, 12): 12 de 12, en el sitio exacto, cero falsos, con 691 ecos para un cuerpo de 3.375
-  sitios. Por el invariante del §3.4, 691 = 3·225 + 16, es decir 16 ecos extra entre las tres vistas.
+  sitios. La cifra 691 es salida del programa; ninguna prueba ni registro la verifica. La descomposición
+  691 = 3·225 + 16 (16 ecos extra entre las tres vistas) se deduce del invariante del §3.4, no se midió aparte.
 
 El resultado de una sola rebanada no tiene prueba automática: sólo lo imprime el programa (§5).
 
@@ -262,7 +277,7 @@ El resultado de una sola rebanada no tiene prueba automática: sólo lo imprime 
 ### 5.1 `pisoMurcielago`
 
 Invocado con `go run ./cmd/tejido -piso 6` (`cmd/tejido/main.go:36-37`) o dentro del edificio completo
-(`cmd/tejido/main.go:177`). Pasos (`cmd/tejido/mapa.go:13-52`):
+(`cmd/tejido/main.go:180`). Pasos (`cmd/tejido/mapa.go:13-52`):
 
 1. Configuración fija: L = 15, `Toro(15, 3)`, palabra `{VennComunes, CritDisperso, Cantidad: 12}`; la verdad sale de
    `PlieguesVenn` (`cmd/tejido/mapa.go:15-19`).
@@ -296,8 +311,8 @@ formateado como texto (`cmd/tejido/mapa.go:68-74`).
 ### 5.4 Reproducción
 
 `go test ./tejido -run 'TestFirstEchoIsTwiceTheDistance|TestBatMapsEveryHiddenFold'` verifica las dos propiedades.
-`go run ./cmd/tejido -piso 6` imprime las cifras de H4 y reescribe `docs/mapa-murcielago.svg`
-(`docs/HALLAZGOS.md:257`).
+`go run ./cmd/tejido -piso 6` (`cmd/tejido/main.go:33-38`) o el edificio completo `go run ./cmd/tejido`
+(`docs/HALLAZGOS.md:257`) imprimen las cifras de H4 y reescriben `docs/mapa-murcielago.svg`.
 
 ## Límites conocidos
 
@@ -326,8 +341,10 @@ formateado como texto (`cmd/tejido/mapa.go:68-74`).
 5. **Sólo toros tridimensionales.** `Ecolocar` supone `dim = 3` y no lo verifica; la geometría de los casos A a C es
    la de la rebanada planar con vecinos ±x, ±y.
 6. **Costo.** Θ(L⁶) por rebanada, sin corte temprano en `Calor` y recalculando el silencio en cada eco (§2.3, §3.5).
-   Ninguna de las dos optimizaciones cambiaría el resultado.
+   El corte temprano no cambiaría el resultado; compartir el silencio entre fuentes sí podría cambiarlo (§3.5).
 7. **Resultado de una sola rebanada sin prueba.** La cifra 6 de 12 de H4 proviene del programa, no de una prueba
-   automática; tampoco el número de ecos (691).
+   automática; tampoco el número de ecos (691) ni su descomposición en 16 ecos extra, deducida del §3.4.
 8. **Lámina.** Los puntos de "hallado" se dibujan sólo para |h| ≤ 2 (§5.3), y un error de escritura del SVG se ignora
    en silencio.
+9. **Sin protección de entrada en la fase 1.** La división entera `t / 2` (`tejido/murcielago.go:63`) truncaría un
+   eco impar sin aviso; `Ecolocar` con una base que no es toro (`lado == 0`) hace pánico (§3.2).

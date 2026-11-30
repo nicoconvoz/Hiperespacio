@@ -3,11 +3,13 @@
 ## Alcance
 
 Este capítulo especifica el programa de línea de comandos `cmd/tejido` (paquete `main`, archivos
-`cmd/tejido/main.go`, `mapa.go`, `nudo.go`, `vortice.go`, `circuito.go`, `sonido.go` y `placa.go`): su única
-bandera, el despacho por pisos, qué calcula e imprime cada piso, qué archivos escribe en `docs/` y con qué
-formato, y su costo. Especifica además la batería de pruebas completa del paquete `tejido` (47 funciones
-`Test*` en diez archivos `*_test.go`), los metadatos de publicación (`go.mod`, `.zenodo.json`,
-`CITATION.cff`, `README.md`) y el procedimiento de reproducción.
+`cmd/tejido/main.go`, `mapa.go`, `nudo.go`, `vortice.go`, `circuito.go`, `sonido.go`, `placa.go`,
+`particulas.go` y `nubereal.go`: nueve archivos): su única bandera, el despacho por pisos, qué calcula e
+imprime cada piso, qué archivos escribe en `docs/` y con qué formato, y su costo. Especifica además la
+biblioteca de trazadores `tejido/trazadores.go`, que sólo usa el piso 10 (§8.4), la batería de pruebas
+versionada del paquete `tejido` (50 funciones `Test*` en once archivos `*_test.go`, estado del commit
+`db72ee6`), los metadatos de publicación (`go.mod`, `.zenodo.json`, `CITATION.cff`, `README.md`) y el
+procedimiento de reproducción.
 
 No especifica los algoritmos de la biblioteca, que tienen su capítulo propio: F₁ y la superficie E × E
 ([01-f1-y-la-superficie.md](01-f1-y-la-superficie.md)), la positividad de Weil
@@ -18,15 +20,17 @@ No especifica los algoritmos de la biblioteca, que tienen su capítulo propio: F
 ([06-el-vortice-del-siete.md](06-el-vortice-del-siete.md)) y el circuito del Siete con el formato `.nube`
 (capítulo 07). Aquí esas funciones aparecen sólo como llamadas, con los parámetros con que el comando las invoca.
 
-Los resultados numéricos se citan exclusivamente tal como los reporta `docs/HALLAZGOS.md` (hallazgos H1 a H7).
+Los resultados numéricos se citan exclusivamente tal como los reporta `docs/HALLAZGOS.md` (hallazgos H1 a H8).
 Este capítulo no agrega mediciones propias, salvo una observación de tiempo marcada explícitamente como tal.
 
 ## Definiciones y notación
 
 - **Piso.** Cada uno de los diez experimentos que el comando ejecuta en secuencia. Los pisos 1 a 5 están
   escritos en línea dentro de `main` (`cmd/tejido/main.go:52-179`); los pisos 6 a 10 son funciones propias
-  (`pisoMurcielago`, `pisoNudo`, `pisoVortice`, `pisoCircuito`, `pisoPlaca`).
-- **Edificio.** La ejecución completa, pisos 1 a 10 en orden (`cmd/tejido/main.go:52-184`).
+  (`pisoMurcielago`, `pisoNudo`, `pisoVortice`, `pisoCircuito`, `pisoPlaca`; llamadas en
+  `cmd/tejido/main.go:180-184`). El piso 10 tiene tres partes: `pisoPlaca` (10), `pisoParticulas` (10b) y
+  `pisoNubeReal` (10c); las dos últimas las invoca `pisoPlaca` al terminar (`cmd/tejido/placa.go:71-72`).
+- **Edificio.** La ejecución completa, pisos 1 a 10 en orden (`cmd/tejido/main.go:52-185`).
 - **Lámina.** Archivo gráfico (SVG, PNG o GIF) escrito por el comando en `docs/`.
 - **Veredicto pre-registrado.** Condición de aceptación fijada en el comentario de la prueba antes de correrla;
   la prueba la codifica como aserción. Cuando el comentario de la prueba no la declara pre-registrada, la tabla
@@ -42,7 +46,7 @@ Este capítulo no agrega mediciones propias, salvo una observación de tiempo ma
 ## 1. Módulo, dependencias y cadena de herramientas
 
 **Contrato.** El módulo es `github.com/nicoconvoz/Hiperespacio` y declara `go 1.26.5` (`go.mod:1-3`). No
-tiene directivas `require`: sólo usa la biblioteca estándar (`go.mod:1-3`; `README.md:38`). La directiva `go`
+tiene directivas `require`: sólo usa la biblioteca estándar (`go.mod:1-3`; `README.md:39`). La directiva `go`
 exige una cadena de herramientas ≥ 1.26.5; con una anterior, el comando `go` intentará descargar la versión
 requerida según `GOTOOLCHAIN`. El código usa las funciones integradas `min` y `max` (p. ej.
 `cmd/tejido/mapa.go:101`, `tejido/murcielago_test.go:54-56`), que requieren Go ≥ 1.21, condición que la
@@ -65,15 +69,15 @@ directiva ya cubre.
 | 7 | `pisoNudo()` y termina | `cmd/tejido/main.go:39-41` |
 | 8 | `pisoVortice()` y termina | `cmd/tejido/main.go:42-44` |
 | 9 | `pisoCircuito()` y termina | `cmd/tejido/main.go:45-47` |
-| 10 | `pisoPlaca()` y termina | `cmd/tejido/main.go:48-50` |
-| cualquier otro (0, 1–5, negativos, > 10) | el edificio completo, pisos 1 a 10 | `cmd/tejido/main.go:52-184` |
+| 10 | `pisoPlaca()` (que a su vez llama a `pisoParticulas()` y `pisoNubeReal()`) y termina | `cmd/tejido/main.go:48-50`, `cmd/tejido/placa.go:71-72` |
+| cualquier otro (0, 1–5, negativos, > 10) | el edificio completo, pisos 1 a 10 | `cmd/tejido/main.go:52-185` |
 
 **Invariante.** No existe forma de ejecutar aisladamente los pisos 1 a 5: cualquier valor no listado cae en
 el edificio completo, porque el `switch` no tiene rama `default` y el flujo continúa tras él
 (`cmd/tejido/main.go:35-51`). El programa no valida el valor ni informa error.
 
 **Directorio de trabajo.** Todas las rutas de salida son relativas (`"docs/..."`), p. ej.
-`cmd/tejido/circuito.go:91-96`, `cmd/tejido/mapa.go:49`, `cmd/tejido/placa.go:39-41`. El comando debe
+`cmd/tejido/circuito.go:91-96`, `cmd/tejido/mapa.go:49`, `cmd/tejido/placa.go:38-40`. El comando debe
 ejecutarse desde la raíz del repositorio; desde otro directorio las escrituras fallan (ver §10).
 
 **Salida estándar.** Cada piso imprime un encabezado `== N. ... ==` y sus tablas en texto plano, en
@@ -330,55 +334,180 @@ para el piso completo (`docs/HALLAZGOS.md:423-424`).
 hasta t = 450 (`docs/HALLAZGOS.md:441-445`); pureza media de 0,997 a 0,354 y sitios casi blancos de 0 % a 32 %
 (`docs/HALLAZGOS.md:448-450`); cárcel en cero exacto (`docs/HALLAZGOS.md:399-400`).
 
-## 8. Piso 10: `pisoPlaca` (`cmd/tejido/placa.go`)
+## 8. Piso 10: la placa, la nube viva y la nube real (`cmd/tejido/placa.go`, `particulas.go`, `nubereal.go`)
 
-**Estado.** Este piso no tiene hallazgo en `docs/HALLAZGOS.md` (el documento termina en H7,
-`docs/HALLAZGOS.md:426-468`), no figura en la tabla de pisos del README (`README.md:17-27`) y, al redactar
-este capítulo, `cmd/tejido/placa.go`, `tejido/nube.go` y `tejido/nube_test.go` no estaban todavía en el
-control de versiones, igual que el cambio de `main.go` que agrega `case 10` (`cmd/tejido/main.go:48-50`,
-`cmd/tejido/main.go:184`). Los archivos que produce no estaban presentes en `docs/` (el directorio
-`docs/nubes/` existía vacío). Se especifica el código; no hay resultados documentados que citar.
+**Estado.** El piso 10 está versionado (commits `dd0d22b`, «feat(placa): piso 10», y `db72ee6`, que agrega
+`tejido/trazadores.go`, `cmd/tejido/particulas.go` y `cmd/tejido/nubereal.go`), y sus artefactos existen en
+`docs/` y `docs/nubes/` (§10.4). Está documentado en H8 (`docs/HALLAZGOS.md:472-577`, con una segunda parte
+sobre la nube real y los trazadores desde `docs/HALLAZGOS.md:526`) y figura en la tabla de pisos del README
+(`README.md:28`). Los tres sub-pisos comparten el mismo circuito y pulso que el piso 9: L = 48, dt = 0,125,
+`NuevoCircuito(48, 20, 23)`, `Pulso(8, 23, 1, 1.5)` (`cmd/tejido/placa.go:32-34`,
+`cmd/tejido/particulas.go:32-34`, `cmd/tejido/nubereal.go:27-29`), y el mismo calendario de cuadros:
+t = 0, 6, …, 474, es decir 80 cuadros (`cmd/tejido/placa.go:42`, `cmd/tejido/particulas.go:49`,
+`cmd/tejido/nubereal.go:52`). Cada uno vuelve a simular el circuito desde t = 0.
 
-**Algoritmo de `pisoPlaca`** (`cmd/tejido/placa.go:31-72`).
-1. Mismo circuito y pulso que el piso 9: L = 48, dt = 0,125, `NuevoCircuito(48, 20, 23)`,
-   `Pulso(8, 23, 1, 1.5)`; celda de 12 px (`cmd/tejido/placa.go:33-35`).
-2. Para t = 0, 4, …, 476 (120 cuadros; `cmd/tejido/placa.go:43`): avanza hasta t, toma `EnergiaLocal()` y
-   renderiza la placa (`cmd/tejido/placa.go:44-49`).
-3. En t = 70 y t = 450 guarda `docs/placa-t070.png` y `docs/placa-t450.png` (`cmd/tejido/placa.go:39`,
-   `cmd/tejido/placa.go:50-54`), y las nubes `docs/nubes/vortice-t070.nube` y `docs/nubes/vortice-t450.nube`
-   con 4 × 4 partículas por cruce (`cmd/tejido/placa.go:40`, `cmd/tejido/placa.go:55-59`). Crea
-   `docs/nubes` con `os.MkdirAll` (`cmd/tejido/placa.go:41`).
+**Salida estándar.** Tres encabezados: `== 10. LA PLACA REAL Y LA NUBE DE GOTCHING ==`
+(`cmd/tejido/placa.go:31`), `== 10b. LA NUBE VIVA: el vortice formado solo por particulas ==`
+(`cmd/tejido/particulas.go:31`) y `== 10c. LA NUBE REAL: el circuito y las particulas, una sola cosa ==`
+(`cmd/tejido/nubereal.go:26`). Bajo ellos, una línea por nube escrita (`cmd/tejido/placa.go:57`,
+`cmd/tejido/nubereal.go:92`), una línea de resumen por animación (`cmd/tejido/placa.go:70`,
+`cmd/tejido/particulas.go:112`, `cmd/tejido/nubereal.go:105`) y, en 10c, la fracción final de trazadores por
+cara en el orden del reloj y la distancia de variación total a la energía (`cmd/tejido/nubereal.go:104-109`).
+
+### 8.1 `pisoPlaca` (`cmd/tejido/placa.go:30-73`)
+
+1. Celda de 10 px por cruce (`cmd/tejido/placa.go:32`).
+2. Para cada t del calendario: avanza con `Paso(dt)` mientras paso·dt < t, toma `EnergiaLocal()` y renderiza
+   la placa (`cmd/tejido/placa.go:42-48`).
+3. En t = 72 y t = 450 guarda `docs/placa-t072.png` y `docs/placa-t450.png` (`cmd/tejido/placa.go:38`,
+   `cmd/tejido/placa.go:49-53`), y las nubes `docs/nubes/vortice-t072.nube` y `docs/nubes/vortice-t450.nube`
+   con k = 4 partículas por lado de cruce (`cmd/tejido/placa.go:39`, llamada en `cmd/tejido/placa.go:54-58`).
+   Crea `docs/nubes` con `os.MkdirAll` (`cmd/tejido/placa.go:40`).
 4. Cuantiza cada cuadro a la paleta Plan 9 con difusión de error Floyd-Steinberg
-   (`cmd/tejido/placa.go:60-61`); demora de 8 centésimas por cuadro y 200 en el último
-   (`cmd/tejido/placa.go:63-65`); escribe `docs/placa-vortice.gif` (`cmd/tejido/placa.go:66-70`).
+   (`cmd/tejido/placa.go:59-60`); demora de 8 centésimas por cuadro (`cmd/tejido/placa.go:62`) y 200 en el
+   último (`cmd/tejido/placa.go:64`); escribe `docs/placa-vortice.gif` (`cmd/tejido/placa.go:65-69`).
+5. Llama a `pisoParticulas()` y `pisoNubeReal()` (`cmd/tejido/placa.go:71-72`).
 
-**Render de la placa** (`cmd/tejido/placa.go:75-148`). Imagen de 576 × 576 px. Fondo de sustrato y pistas de
-cobre (`cmd/tejido/placa.go:79-86`); el conector cruzado como trazo entre las filas 23 y 24 para x > 20
-(`cmd/tejido/placa.go:88-95`). Exposición automática por cuadro respecto del cruce más brillante, en cuatro
-décadas: b = max(0, 1 + log₁₀(t/t_max)/4) (`cmd/tejido/placa.go:97-112`). Cada LED aporta, en un cuadrado de
-19 × 19 px, k(r²) = 0,25·e^{−r²/18} + 1,6·[r² ≤ 9] y acumula b²·k·(0,25 + c_j) por canal, con
-c = HSL(hue, 0,95·sat, 0,5) (`cmd/tejido/placa.go:116-136`). Curva de tono de recorte suave
-v = 255·(1 − e^{−1,6·a}) (`cmd/tejido/placa.go:143`). El comentario del archivo aclara que la animación es
-estroboscópica: un cuadro cada 4 unidades de tiempo, mientras el circuito real oscila cerca de 1 MHz
-(`cmd/tejido/placa.go:28-30`).
+**Render de la placa: `renderPlaca`** (`cmd/tejido/placa.go:76-149`). Imagen de W × W con W = L·celda =
+480 px (`cmd/tejido/placa.go:77`). Fondo de sustrato y pistas de cobre (`cmd/tejido/placa.go:80-87`); el
+conector cruzado como trazo entre las filas 23 y 24 para x > 20 (`cmd/tejido/placa.go:88-96`). Exposición
+automática por cuadro respecto del cruce más brillante, en cuatro décadas (máximo en
+`cmd/tejido/placa.go:98-105`):
 
-**Nube de partículas** (`cmd/tejido/placa.go:156-213`). Grilla de 192 × 192 celdas; cada cruce con b > 0 es
-un bloque 4 × 4 de color HSL(hue, 0,9·sat, luzMezcla(b, sat)) (`cmd/tejido/placa.go:167-185`); el conector
-como línea de partículas blancas (`cmd/tejido/placa.go:186-191`); el núcleo como anillo blanco de radio 1,5
-cruces muestreado cada 0,01 rad (`cmd/tejido/placa.go:192-200`); huesos: una raíz corta y seis brazos de
-longitud 0,45 a 60° (`cmd/tejido/placa.go:206-211`). La serialización es `NubeVortice.Bytes`, formato `.nube`
-versión 3 con cuatro niveles (`tejido/nube.go:13-17`, `tejido/nube.go:155-195`), especificado en el
+  b = max(0, 1 + log₁₀(t_i/t_max)/4)   (`cmd/tejido/placa.go:113`).
+
+Cada LED aporta, en un cuadrado de 17 × 17 px (halo = 8, `cmd/tejido/placa.go:106`),
+
+  k(r²) = 0,25·e^{−r²/14} + 1,6·[r² ≤ 6]   (`cmd/tejido/placa.go:127-131`)
+
+y acumula b²·k·(0,25 + c_j) por canal, con c = HSL(hue, 0,95·sat, 0,5) (`cmd/tejido/placa.go:117-118`,
+`cmd/tejido/placa.go:121-137`). Curva de tono de recorte suave v = 255·(1 − e^{−1,6·a})
+(`cmd/tejido/placa.go:144`). El comentario del archivo aclara que la animación es estroboscópica: un cuadro
+cada 6 unidades de tiempo, mientras el circuito real oscila cerca de 1 MHz (`cmd/tejido/placa.go:27-29`).
+
+**Nube de campo: `nubeDeCampo`** (`cmd/tejido/placa.go:157-214`). Grilla de L·k × L·k = 192 × 192 celdas; cada
+cruce con b > 0 es un bloque k × k de color HSL(hue, 0,9·sat, luzMezcla(b, sat)) (`cmd/tejido/placa.go:168-186`);
+el conector como línea de partículas blancas (`cmd/tejido/placa.go:187-192`); el núcleo como anillo blanco de
+radio 1,5 cruces muestreado cada 0,01 rad (`cmd/tejido/placa.go:193-201`); huesos: una raíz corta y seis brazos
+de longitud 0,45 a 60° (`cmd/tejido/placa.go:207-212`). La serialización es `NubeVortice.Bytes`, formato
+`.nube` versión 3 con cuatro niveles (`tejido/nube.go:13-17`, `tejido/nube.go:155-195`), especificado en el
 capítulo 07.
 
-**Complejidad.** 3.808 pasos del circuito (476/0,125) más 120 renders de 576² px con 2.304 LEDs × 361 px de
-halo cada uno; el tiempo de este piso no está documentado.
+### 8.2 `pisoParticulas`, piso 10b (`cmd/tejido/particulas.go:30-113`)
+
+**Contrato.** Sin entradas. N = 40.000 partículas, px = 8 píxeles por cruce, imagen de 384 × 384
+(`cmd/tejido/particulas.go:32`, `cmd/tejido/particulas.go:48`).
+
+**Algoritmo.**
+1. Con `rand.New(rand.NewSource(7))` (`cmd/tejido/particulas.go:35`), cada partícula k recibe un número fijo
+   u_k ∈ [0, 1) y un desplazamiento fijo (ox_k, oy_k) = (0,5 + 0,7·Z₁, 0,5 + 0,7·Z₂), Z gaussianas estándar:
+   σ = 0,7 celda (`cmd/tejido/particulas.go:39-41`). Los u se ordenan (`cmd/tejido/particulas.go:42`).
+2. Por cuadro: energía total por sitio t_i = Σ_r e_{9i+r} y su acumulada CDF_i en orden fila por fila
+   (`cmd/tejido/particulas.go:55-64`).
+3. Muestreo de transformada inversa: la partícula k va al sitio i = mín{i : CDF_i ≥ u_k·Σt}, con búsqueda
+   binaria `sort.SearchFloat64s` y recorte a L² − 1 (`cmd/tejido/particulas.go:67-70`). Como u_k es fijo,
+   las partículas fluyen con la energía en lugar de saltar al azar.
+4. Color rgbHSL(h, 0,95·sat, 0,55 + 0,35·(1 − sat)) con (h, sat) = `mezcla` del sitio
+   (`cmd/tejido/particulas.go:71-72`); posición ((x_i + ox_k)·px, (L − 1 − y_i + oy_k)·px)
+   (`cmd/tejido/particulas.go:73-74`); núcleo gaussiano 5 × 5 de peso e^{−r²/1,6}
+   (`cmd/tejido/particulas.go:76-88`); tono v = 255·(1 − e^{−0,9·a}) (`cmd/tejido/particulas.go:93`).
+5. En t = 72 y 450 escribe `docs/nube-viva-t072.png` y `docs/nube-viva-t450.png`
+   (`cmd/tejido/particulas.go:46`, `cmd/tejido/particulas.go:97-101`); al final, `docs/nube-viva.gif`
+   (Plan 9, Floyd-Steinberg, demoras 8 y 200; `cmd/tejido/particulas.go:102-111`).
+
+**Invariante.** La distribución de las partículas por sitio es, por construcción, la cuantización de la
+energía por sitio de cada instante; no hay dinámica de partículas: la población se re-muestrea en cada cuadro.
+
+### 8.3 `pisoNubeReal` y `nubeDeTrazadores`, piso 10c (`cmd/tejido/nubereal.go:25-110`, `:115-150`)
+
+**Contrato.** Sin entradas. N = 60.000 trazadores, px = 8 (`cmd/tejido/nubereal.go:27`).
+
+**Algoritmo.**
+1. `tejido.NuevosTrazadores(c.Pulso(...), 60000, 11)` (`cmd/tejido/nubereal.go:29`; §8.4).
+2. Desplazamiento fijo por trazador (0,5 + 0,6·Z₁, 0,5 + 0,6·Z₂), σ = 0,6 celda, con semilla 5
+   (`cmd/tejido/nubereal.go:30-35`).
+3. Color puro por hilo: HSL(60·j, 0,95, 0,55) para la cara j del reloj y gris (sat 0) para los hilos 0, 3 y 6
+   (`cmd/tejido/nubereal.go:36-45`, `cmd/tejido/circuito.go:150-157`). No se mezcla color por fórmula: el
+   blanco aparece por suma aditiva de trazadores de varios colores.
+4. Por cuadro: avanza con `tr.Paso(dt)` (que mueve los trazadores y luego el circuito) mientras paso·dt < t
+   (`cmd/tejido/nubereal.go:53-56`); dibuja cada trazador con núcleo 3 × 3 de peso 0,55·e^{−r²/1,2}
+   (`cmd/tejido/nubereal.go:58-76`); tono v = 255·(1 − e^{−a}) (`cmd/tejido/nubereal.go:80`).
+5. En t = 72 y 450: `docs/nube-real-t072.png`, `docs/nube-real-t450.png` (`cmd/tejido/nubereal.go:49`,
+   `cmd/tejido/nubereal.go:84-88`) y `docs/nubes/nube-real-t072.nube`, `docs/nubes/nube-real-t450.nube`
+   (`cmd/tejido/nubereal.go:50`, `cmd/tejido/nubereal.go:89-93`). Al final, `docs/nube-real.gif`
+   (`cmd/tejido/nubereal.go:99-103`) y la línea con `PorHilo` y `DistanciaAEnergia`
+   (`cmd/tejido/nubereal.go:104-109`), evaluadas en el último instante simulado, t = 474.
+
+**`nubeDeTrazadores(nodos, ox, oy, L, k, colorHilo)`** (`cmd/tejido/nubereal.go:115-150`). Grilla fina de
+L·k × L·k; cada trazador cae en la celda (⌊(x_s + ox)·k⌋, ⌊(L − 1 − y_s + oy)·k⌋), descartándose los que
+quedan fuera (`cmd/tejido/nubereal.go:119-131`); cada celda ocupada es una partícula con el color medio de sus
+trazadores (`cmd/tejido/nubereal.go:132-138`). Huesos como en `nubeDeCampo` (`cmd/tejido/nubereal.go:139-148`).
+
+### 8.4 Biblioteca de trazadores (`tejido/trazadores.go`)
+
+**Definiciones.** Para el circuito V'' = −Lap V con W = V', sobre los 9L² nodos (sitio·9 + hilo) y sus cuatro
+vecinos `vecinos()` (que ya aplican el giro del conector; `tejido/circuito.go:300-317`):
+
+  e_i  = W_i²/2 + ¼·Σ_j (V_j − V_i)²   (`EnergiaNodo`, `tejido/trazadores.go:27-39`)
+  J_ij = −(V_j − V_i)(W_i + W_j)/2      (`flujo`, `tejido/trazadores.go:42-52`)
+  de_i/dt = −Σ_j J_ij                   (`tejido/trazadores.go:15-18`; H8, `docs/HALLAZGOS.md:540-547`)
+
+`FlujoSaliente` devuelve Σ_j J_ij por nodo (`tejido/trazadores.go:55-62`).
+
+**Tipo** `Trazadores{s, Nodo []int32, rnd, alAzar}` (`tejido/trazadores.go:65-70`); `alAzar` es el modo de
+control (salto a un vecino uniforme, ignorando el flujo), sólo accesible desde el paquete.
+
+**`NuevosTrazadores(s, n, semilla)`** (`tejido/trazadores.go:74-97`). Muestreo de transformada inversa sobre
+la CDF de max(e_i, 0), con `rand.New(rand.NewSource(semilla))` (`tejido/trazadores.go:75`) y búsqueda binaria
+propia (`tejido/trazadores.go:83-95`).
+
+**`Paso(dt)`** (`tejido/trazadores.go:101-132`). Con e y J del instante presente: para cada trazador en i,
+out_i = Σ_q max(J_iq, 0); si out_i = 0 o e_i ≤ 0 no se mueve (`tejido/trazadores.go:113-115`); si no, sale con
+probabilidad p = min(1, dt·out_i/e_i) (`tejido/trazadores.go:116-119`) hacia el vecino q con probabilidad
+max(J_iq, 0)/out_i (o uniforme en modo `alAzar`; `tejido/trazadores.go:120-129`). Después avanza el circuito
+(`tejido/trazadores.go:131`). El salto de hilo ocurre sólo si el enlace cruza el conector, y entonces es
+r → 2r o r → 5r mod 9 (`tejido/circuito.go:75-83`).
+
+**Invariante (densidad).** La densidad esperada cumple dn_i/dt = −n_i·out_i/e_i + Σ_j n_j·max(J_ji, 0)/e_j, de
+la que n = c·e es solución (`tejido/trazadores.go:20-24`). Es una afirmación del límite dt → 0 y del valor
+esperado; el truncamiento min(1, ·) y el muestreo finito la rompen en O(dt) y O(1/√N).
+
+**`PorHilo`** (`tejido/trazadores.go:135-144`): fracción de trazadores por hilo. **`DistanciaAEnergia`**
+(`tejido/trazadores.go:148-166`): distancia de variación total, sumando hilos por sitio, ½·Σ_s |p^E_s − p^T_s|.
+
+**Complejidad.** `Paso`: O(9L²) para e y J más O(N) para los trazadores; memoria O(9L² + N). Con L = 48,
+9L² = 20.736 nodos.
+
+### 8.5 Complejidad y resultado de referencia del piso 10
+
+Tres simulaciones independientes de 474/0,125 = 3.792 pasos del circuito (`pisoPlaca`, `pisoParticulas`,
+`pisoNubeReal`). Renders: 80 de 480² px con hasta 2.304 LEDs × 289 px de halo (`pisoPlaca`); 80 de 384² px
+con 40.000 partículas × 25 px (`pisoParticulas`); 80 de 384² px con 60.000 trazadores × 9 px más 3.792 pasos
+de trazadores (`pisoNubeReal`). Más la cuantización Floyd-Steinberg de 240 cuadros. H8 documenta «alrededor
+de un minuto» para `-piso 10` (`docs/HALLAZGOS.md:524`), sin indicar máquina.
+
+**Resultado de referencia (H8).**
+- Placa: a t = 72 el lóbulo amarillo arriba del conector y el magenta abajo; a t = 450, «el ópalo»
+  (`docs/HALLAZGOS.md:487-489`); un cuadro cada 6 unidades (`docs/HALLAZGOS.md:492`).
+- Nubes del vórtice: el lector de Janax abre ambas con 192 × 192 celdas, 36.864 partículas, 7 huesos y
+  4 niveles (`docs/HALLAZGOS.md:512-514`). Que el vórtice gire dentro de Gotching no se probó
+  (`docs/HALLAZGOS.md:520-522`).
+- Trazadores: TV = 0,054 a t = 80 y por hilo 0,256 contra 0,270 (hilo 1) y 0,272 contra 0,268 (hilo 2);
+  control al azar 0,209 (`docs/HALLAZGOS.md:552-557`). Estas cifras corresponden a la configuración de
+  `TestTracersFollowTheEnergy` (L = 24, 40.000 trazadores, 640 pasos), no a la del comando (§9.11).
+- Nube real: fracciones finales por cara de 0,148 a 0,180 (`docs/HALLAZGOS.md:566-567`); nube `.nube` de
+  192 × 192 celdas con 25.166 partículas, 7 huesos y 4 niveles (`docs/HALLAZGOS.md:569-572`); la distancia a
+  la energía crece de 0,054 (t = 80) a 0,079 (t = 450) (`docs/HALLAZGOS.md:575-577`).
 
 ## 9. La batería de pruebas
 
-**Ejecución.** `go test ./...` (`README.md:34`). Las 47 pruebas son deterministas: las únicas fuentes
-aleatorias de la biblioteca son `rand.NewSource(semilla)` con semilla explícita (`tejido/organismo.go:83`,
-`tejido/organismo.go:144`, `tejido/nudo.go:49`, `tejido/weil.go:61`), y ninguna prueba usa el reloj del
-sistema. Ninguna prueba usa `t.Parallel`, subpruebas, `testing.Short` ni archivos dorados.
+**Ejecución.** `go test ./...` (`README.md:35`). Las 50 pruebas versionadas son deterministas: las únicas
+fuentes aleatorias de la biblioteca son `rand.NewSource(semilla)` con semilla explícita (`tejido/organismo.go:83`,
+`tejido/organismo.go:144`, `tejido/nudo.go:49`, `tejido/weil.go:61`, `tejido/trazadores.go:75`; las pruebas
+de trazadores usan las semillas 3 y 9, `tejido/trazadores_test.go:42-43`, `tejido/trazadores_test.go:76`), y
+ninguna prueba usa el reloj del sistema. El comando siembra además sus propias fuentes: semilla 7 en
+`pisoParticulas` (`cmd/tejido/particulas.go:35`), 11 en `NuevosTrazadores` y 5 en los desplazamientos de
+`pisoNubeReal` (`cmd/tejido/nubereal.go:29-30`). Ninguna prueba usa `t.Parallel`, subpruebas, `testing.Short` ni archivos dorados.
 
 Columna «Pre-reg.»: **sí** si el comentario de la prueba la declara pre-registrada; **instr.** si es una
 prueba de instrumento; **control** si es un control; **—** si es una verificación unitaria.

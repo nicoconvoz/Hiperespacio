@@ -9,7 +9,7 @@ núcleo; su laplaciano real completo; su descomposición exacta en nueve sectore
 solucionador simétrico `AutovaloresSim` (reducción de Householder a tridiagonal más QL implícito); la integración
 temporal por Verlet de velocidades y sus energías. Especifica también el conductor de línea de comandos
 `pisoCircuito` (`cmd/tejido/circuito.go:24-115`), despachado por `-piso 9` (`cmd/tejido/main.go:45-47`) y
-llamado en la corrida completa (`cmd/tejido/main.go:180`), con la pintura por media circular, las láminas SVG/PNG,
+llamado en la corrida completa (`cmd/tejido/main.go:183`), con la pintura por media circular, las láminas SVG/PNG,
 el formato WAV y la sonificación `sonidoReloj` (`cmd/tejido/sonido.go:19-62`). Las pruebas están en
 `tejido/circuito_test.go`. Los resultados medidos que se citan son los de H7 en `docs/HALLAZGOS.md`.
 
@@ -90,7 +90,12 @@ O(1) por llamada.
 ### Pruebas
 
 `TestOnlyTopologyMatters` (`tejido/circuito_test.go:63-74`) y `TestWhitenessDoesNotDependOnTheConnector`
-(`tejido/circuito_test.go:146-173`) ejercitan ambos modos (§4, §8).
+(`tejido/circuito_test.go:146-174`) ejercitan ambos modos (§4, §8). La región R depende de la fila del desvío:
+la prueba de blancura usa F = 11 > yc = 7 (`tejido/circuito_test.go:149`) y `TestOnlyTopologyMatters` usa F = 5 > yc = 3
+(`tejido/circuito_test.go:66`). Con F = yc el tramo por la columna y el de la costura quedan vacíos (`enSubida`
+exige y ≥ yc + 1, `tejido/circuito.go:54`), R es vacía y el tramo por la fila F tuerce exactamente los enlaces
+verticales yc → yc + 1 con x > xc (`tejido/circuito.go:62-65`): el desvío reproduce el corte recto. Ninguna prueba
+ejercita ese caso.
 
 ## 2. El laplaciano completo: `Laplaciano`
 
@@ -107,7 +112,10 @@ repetidos) la matriz es la de un multigrafo.
 
 ### Invariantes
 
-- Simétrica (por §1) y con diagonal 4; Δ = 4·I − A con A la matriz de adyacencia de un grafo 4-regular.
+- Para L ≥ 3: simétrica (por §1), diagonal 4, Δ = 4·I − A con A la matriz de adyacencia de un grafo 4-regular.
+  Para L ≤ 2 es el laplaciano de un multigrafo con lazos posibles: `a[i][i]++` seguido de `a[i][j]--`
+  (`tejido/circuito.go:101-102`) con j = i (con L = 1, todo enlace no torcido) deja la diagonal neta por debajo
+  de 4, y con L = 2 los vecinos repetidos dan multiplicidades en A.
 - Semidefinida positiva con espectro en [0, 8] (Gershgorin y forma cuadrática Σ_enlaces (V_i − V_j)²).
 - Como cada enlace sólo permuta hilos, Δ conmuta con la acción diagonal de la permutación de hilos que «sigue» al
   corte; de ahí la descomposición en sectores (§3).
@@ -240,8 +248,8 @@ O(n log n). Memoria: copia n² + 2n float64.
 
 - `TestSymmetricEigenvaluesKnown` (`tejido/circuito_test.go:10-19`): la matriz tridiagonal 4 × 4 con 2 en la
   diagonal y −1 fuera; autovalores 2 − 2cos(kπ/5), k = 1..4, tolerancia 1e-12.
-- Indirectamente, `TestCircuitSpectrumIsSixFluxesSuperposed` (n = 324 y n = 72) y `TestOnlyTopologyMatters`
-  (n = 576).
+- Indirectamente, `TestCircuitSpectrumIsSixFluxesSuperposed` (n = 324 y n = 72), `TestFluxShiftsTheSpectrum`
+  (`tejido/circuito_test.go:46-59`, 2n = 128 con L = 8, tres sectores) y `TestOnlyTopologyMatters` (n = 576).
 
 ## 5. El estado temporal: `Pulso`, `Paso`, `Voltaje`
 
@@ -268,8 +276,9 @@ O(n log n). Memoria: copia n² + 2n float64.
 
 ### Invariantes
 
-- **Simplecticidad y estabilidad.** El esquema es simpléctico, reversible y de segundo orden
-  (`tejido/circuito.go:359`). Para el sistema lineal V'' = −ΔV es estable si dt·√λ_max < 2; con λ_max ≤ 8 basta
+- **Simplecticidad y estabilidad.** El esquema es simpléctico (`tejido/circuito.go:359`); también es reversible
+  en el tiempo y de segundo orden, como todo Verlet de velocidades (teoría estándar, no lo afirma el código ni lo
+  mide una prueba). Para el sistema lineal V'' = −ΔV es estable si dt·√λ_max < 2; con λ_max ≤ 8 basta
   dt < 2/√8 ≈ 0,707. Los pasos usados (0,05 en la prueba, 0,125 en el conductor) cumplen la condición con margen
   (teoría estándar; la prueba mide sólo la conservación de energía).
 - **Conservación de órbitas.** Δ envía hilos del anillo a hilos del anillo y de la cárcel a la cárcel, porque P
@@ -296,15 +305,23 @@ pruebas usan tolerancias, no igualdad de bits.
 `TestTimeEvolutionConservesAndProjects` (`tejido/circuito_test.go:79-105`): L = 16, núcleo (5, 7), pulso en el
 hilo 1 en (3, 7) con ancho 1,5, 2000 pasos de dt = 0,05 (t = 100). Exige (a) max_t |E(t)/E(0) − 1| ≤ 1e-3
 (`tejido/circuito_test.go:84-93`) y (b) |Σ_r V(u, r) − Σ_r V_plano(u, r)| ≤ 1e-10 en todos los sitios, contra el
-mismo pulso en `NuevoCircuito(16, -1, -1)` (`tejido/circuito_test.go:94-104`).
+mismo pulso en `NuevoCircuito(16, -1, -1)` (`tejido/circuito_test.go:94-104`). Esta prueba usa sólo el corte
+recto.
+
+`TestWhitenessDoesNotDependOnTheConnector` (`tejido/circuito_test.go:146-174`) ejercita también `Pulso`, `Paso` y
+la tabla de vecinos en modo desvío, con dt = 0,125 durante 1200 pasos (§8). Ninguna prueba ejercita `Voltaje`
+(`tejido/circuito.go:348-350`); sólo lo usa el conductor (`cmd/tejido/circuito.go:110`).
 
 ## 6. Energías: `Energia`, `EnergiaPorHilo`, `EnergiaLocal`
 
 ### Contrato y fórmulas
 
 - `Energia() float64` (`tejido/circuito.go:373-379`):
-  E = Σ_i (½W_i² − ½V_i·acc_i) = ½‖W‖² + ½VᵀΔV, energía de capacitores más bobinas en unidades de C₀. Requiere
-  acc consistente con V, lo que `Pulso` y `Paso` garantizan.
+  E = Σ_i (½W_i² − ½V_i·acc_i) = ½‖W‖² + ½VᵀΔV. Es la energía conservada de la ecuación de onda discreta
+  V'' = −ΔV (una forma cuadrática que Verlet casi conserva). No es la energía física ½C₀ΣV² + ½L₀ΣI² de la red,
+  que necesitaría las corrientes de las bobinas, que el código no sigue; el comentario de
+  `tejido/circuito.go:371-372` la nombra así por analogía. Requiere acc consistente con V, lo que `Pulso` y `Paso`
+  garantizan.
 - `EnergiaPorHilo() []float64` (`tejido/circuito.go:329-335`): e_r = Σ_{i: i mod 9 = r} (½W_i² − ½V_i·acc_i),
   r = 0..8. Σ_r e_r = E. Cada e_r puede ser negativo en principio, porque V_i·(ΔV)_i no es positivo término a
   término; `sonidoReloj` recorta a max(0, ·) (`cmd/tejido/sonido.go:32`).
@@ -332,9 +349,11 @@ propia.
 
 ### Contrato
 
-Sin argumentos; imprime en la salida estándar y escribe cinco archivos en `docs/` relativos al directorio de
-trabajo (`cmd/tejido/circuito.go:91-96`, `cmd/tejido/circuito.go:104`). Ignora los errores de escritura de
-`os.WriteFile` (`cmd/tejido/circuito.go:91`, `cmd/tejido/circuito.go:93`).
+Sin argumentos; imprime en la salida estándar y escribe seis archivos en `docs/`, relativos al directorio de
+trabajo: tres láminas (circuito-color.svg, circuito-color.png, circuito-espectro.svg) y tres WAV (sonido-reloj.wav,
+sonido-con-vortice.wav, sonido-sin-vortice.wav) (`cmd/tejido/circuito.go:91-96`, `cmd/tejido/circuito.go:101-114`).
+Ignora todos los errores de E/S: `os.WriteFile` en `cmd/tejido/circuito.go:91`, `:93` y `:146` (`escribirWAV`), y
+`os.Create`/`png.Encode`/`f.Close` en `cmd/tejido/circuito.go:334-339`.
 
 ### Algoritmo
 
@@ -344,10 +363,16 @@ trabajo (`cmd/tejido/circuito.go:91-96`, `cmd/tejido/circuito.go:104`). Ignora l
 2. **Evolución** (`cmd/tejido/circuito.go:43-67`): L = 48, dt = 0,125, núcleo (20, 23), pulso en el hilo 1 en
    (8, 23), ancho 1,5. Avanza hasta cada tiempo de (10, 20, 30, 45, 70, 120, 200, 300, 450)
    (`cmd/tejido/circuito.go:49`) con la condición paso·dt < T (`cmd/tejido/circuito.go:52`); imprime la fracción
-   e_r/Σe por cara del anillo y por los hilos 3, 6, 0; guarda `EnergiaLocal` como foto.
+   e_r/Σe por cara del anillo y por los hilos 3, 6, 0; guarda `EnergiaLocal` como foto. Divide por
+   tot = Σ_r e_r sin comprobar su signo ni que no sea cero (`cmd/tejido/circuito.go:57-65`; lo mismo en
+   `cmd/tejido/sonido.go:27-32`). Como cada e_r puede ser negativo (§6), las fracciones impresas no son fracciones
+   de una medida positiva garantizada.
 3. **Pureza** (`cmd/tejido/circuito.go:68-90`): para cada foto, sobre los sitios con energía total t ≥ 1e-12,
    pureza media ponderada p̄ = Σ t·sat / Σ t y fracción de sitios «casi blancos» con sat < 0,25, donde sat sale de
-   `mezcla` (§8). El umbral 0,25 es criterio de presentación, no medición.
+   `mezcla` (§8). El umbral 0,25 es criterio de presentación, no medición. `mezcla` normaliza por todos los hilos
+   con energía positiva, cárcel incluida, mientras que la prueba de §8 usa `pureza`, que normaliza sólo por el
+   anillo. Si ninguna foto tiene sitios con t ≥ 1e-12, wSum = 0 y vivos = 0, y la impresión de
+   `cmd/tejido/circuito.go:89` da NaN sin protección.
 4. **Láminas** (`cmd/tejido/circuito.go:91-94`): `docs/circuito-color.svg`, `docs/circuito-color.png`,
    `docs/circuito-espectro.svg`.
 5. **Sonificación** `docs/sonido-reloj.wav` (§10) (`cmd/tejido/circuito.go:96`).
@@ -396,7 +421,7 @@ sat es invariante sitio por sitio, siempre que los datos iniciales sean nulos en
 
 ### Pruebas
 
-`TestWhitenessDoesNotDependOnTheConnector` (`tejido/circuito_test.go:146-173`): L = 16, núcleo (5, 7); el
+`TestWhitenessDoesNotDependOnTheConnector` (`tejido/circuito_test.go:146-174`): L = 16, núcleo (5, 7); el
 circuito b con desvío por la fila 11, con lo que R = {6 ≤ x ≤ 15, 8 ≤ y ≤ 11}. Pulso en el hilo 1 en (2, 2),
 ancho 1,5, recortado a cero fuera de radio 3 (`recortar`, `tejido/circuito_test.go:124-137`), de modo que el dato
 inicial es nulo en R. 1200 pasos de dt = 0,125 (t = 150). Exige |pureza_a − pureza_b| ≤ 1e-9 en los 256 sitios y,
@@ -421,6 +446,10 @@ de R) está en `tejido/circuito_test.go:139-145` y en H7, segunda parte.
 - **SVG del espectro** (`cmd/tejido/circuito.go:247-282`): una raya por autovalor en la abscisa
   f₀·√max(λ, 0)/fmax con fmax = f₀·√8 ≈ 4,50 MHz (`cmd/tejido/circuito.go:250`); tonos de anillo para los seis
   primeros sectores y gris para los demás.
+- **Leyenda de `laminaColor`** (`cmd/tejido/circuito.go:235-240`): seis cuadrados de 16 px separados 70 px,
+  centrados, a 40 px del borde inferior, pintados con hsl(60·j, 0,85, 0,5) y rotulados con la cara r de
+  `ordenReloj`. Saturación y luz son fijas y distintas de las de las celdas (0,9·sat y `luzMezcla`), así que la
+  leyenda indica el tono, no el color exacto de una celda pura.
 
 ### Complejidad
 
@@ -490,6 +519,12 @@ Ninguna.
   por la complejidad de §3 y §4, no medida). No se explota la dispersión ni la invariancia de traslación.
 - **Falta de convergencia silenciosa.** Si el QL no desacopla en 60 iteraciones, `AutovaloresSim` sigue sin
   avisar (`tejido/circuito.go:225`).
+- **Constructor y accesos sin validar.** `NuevoCircuito` no comprueba L ≥ 1 (con L = 0, `md` divide por cero), ni
+  0 ≤ xc, yc < L cuando xc ≥ 0 (`tejido/circuito.go:30-32`). `Pulso` y `Voltaje` no comprueban 0 ≤ r < 9: un r
+  fuera de rango produce un pánico por índice o escribe/lee el hilo de otro sitio sin aviso
+  (`tejido/circuito.go:292`, `tejido/circuito.go:349`).
+- **Fracciones del conductor sin protección.** Las divisiones por tot = Σ_r e_r y por wSum no comprueban signo ni
+  cero (`cmd/tejido/circuito.go:57-65`, `cmd/tejido/circuito.go:89`, `cmd/tejido/sonido.go:27-32`).
 - **Precondición de desvío no verificada.** `enSubida` asume yc + 1 ≤ filaCorte ≤ L − 1 sin reducción modular
   (`tejido/circuito.go:54`); los campos `filaCorte` y `desvio` no son exportados, así que sólo los fijan las
   pruebas.

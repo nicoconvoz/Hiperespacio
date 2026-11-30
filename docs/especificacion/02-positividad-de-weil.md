@@ -11,7 +11,7 @@ campanas gaussianas pares, calculada por la fórmula explícita **usando sólo p
 del polo y el lugar arquimediano (digamma compleja); el juez que la recalcula sumando sobre ceros conocidos de ζ; el
 control del cuarteto fugado; el señuelo de Cramér; y el diagonalizador simétrico por rotaciones de Jacobi
 (`AutovaloresN`). Todo está en `tejido/weil.go:1-256` y sus pruebas en `tejido/weil_test.go:1-85`; el programa que
-imprime las mediciones de H1 está en `cmd/tejido/main.go:79-116`.
+imprime las mediciones de H1 está en `cmd/tejido/main.go:82-119`.
 
 No cubre los pisos 1 y 2 de H1 (conteos sobre F₁ y la superficie E × E, `tejido/f1.go`, `tejido/superficie.go`; la
 función homónima `Gram(p int)` de `tejido/superficie.go:77` es otra cosa y se documenta allí), ni los hallazgos H2 a H7.
@@ -49,7 +49,8 @@ Esos temas están en los capítulos hermanos de este directorio, enumerados en e
 - `type Weil struct { logn, peso []float64 }` (`tejido/weil.go:29-32`). Para cada potencia de primo n ≤ tope guarda
   `logn = log n` y `peso = Λ(n)/√n`. Los dos cortes tienen la misma longitud y se recorren en paralelo.
 - `NuevaWeil(tope int) *Weil` (`tejido/weil.go:35-55`). Precondición: `tope ≥ 2` para obtener algún término
-  (con `tope < 2` devuelve una estructura vacía y el lado de los primos vale 0). Salida: todas las potencias pᵏ ≤ tope,
+  (con `tope` ∈ {−1, 0, 1} devuelve una estructura vacía y el lado de los primos vale 0; con `tope ≤ −2` entra en
+  pánico, porque `make([]bool, tope+1)` recibe una longitud negativa, `tejido/weil.go:37`). Salida: todas las potencias pᵏ ≤ tope,
   ordenadas por primo p creciente y, dentro de cada p, por k creciente (no por n).
 
 ### Algoritmo
@@ -58,7 +59,9 @@ Esos temas están en los capítulos hermanos de este directorio, enumerados en e
 2. Para cada primo p, con lp = log p, se recorre n = p, p², p³, … ≤ tope y se agrega (log n, lp/√n)
    (`tejido/weil.go:45-48`).
 3. Guardia contra desbordamiento: si n > ⌊tope/p⌋ el siguiente producto excedería `tope` y se corta antes de
-   multiplicar (`tejido/weil.go:49-51`).
+   multiplicar (`tejido/weil.go:49-51`). La guardia protege sólo las potencias, no la criba: `p*p`
+   (`tejido/weil.go:42`) se calcula para todo primo p ≤ tope y desborda `int` cuando p > ~3 × 10⁹ con `int` de 64 bits
+   (p > 46340 si `int` fuera de 32 bits).
 
 ### Invariantes
 
@@ -85,7 +88,8 @@ primos y sin su orden.
 ### Algoritmo
 
 1. Generador `rand.New(rand.NewSource(semilla))` (`tejido/weil.go:61`).
-2. n = 2 se incluye siempre, con peso log 2/√2 (`tejido/weil.go:62`).
+2. n = 2 se incluye siempre, con peso log 2/√2 (`tejido/weil.go:62`), aun cuando `tope < 2`. Es una asimetría con
+   `NuevaWeil`, que con `tope < 2` devuelve una estructura vacía.
 3. Para cada n en 3..tope se extrae un `Float64()` y n se declara «primo» si la extracción es < 1/log n; entonces se
    agrega (log n, log n/√n) (`tejido/weil.go:63-69`).
 
@@ -104,9 +108,9 @@ Tiempo O(tope); memoria O(tope/log tope) esperada.
 
 ### Pruebas
 
-**Ninguna prueba automática.** El control se ejecuta sólo en `cmd/tejido/main.go:107-116`: semillas 1..20,
+**Ninguna prueba automática.** El control se ejecuta sólo en `cmd/tejido/main.go:110-119`: semillas 1..20,
 `tope = 200000`, la misma familia de 41 campanas, y un sorteo cuenta como ruptura si su menor autovalor es menor que
-−1000·ruido (`cmd/tejido/main.go:112`). Resultado registrado en H1: 20 de 20 sorteos rompen la positividad, el peor hasta
+−1000·ruido (`cmd/tejido/main.go:115`). Resultado registrado en H1: 20 de 20 sorteos rompen la positividad, el peor hasta
 −2,03 (`docs/HALLAZGOS.md:56-58`).
 
 ## 3. Familia de campanas: `Centros`, `gauss`, `producto`, `bump`
@@ -136,7 +140,8 @@ Es exactamente `gauss{exp(−(a−b)²/(4s²)), (a+b)/2}` (`tejido/weil.go:89`),
 
 - El conjunto de los cuatro pares (C, c) es simétrico bajo c → −c con el mismo C (el par (a, b) → (−a, −b)). De ahí que
   h_jk sea par y de coeficientes reales, lo que justifica las simplificaciones del §4.
-- 0 < C ≤ 1 en cada término.
+- 0 ≤ C ≤ 1 en cada término (C > 0 en aritmética exacta; en float64 se anula por underflow cuando
+  (a−b)²/(4s²) > ~745, por ejemplo con centros lejanos y s pequeño).
 
 ### Pruebas
 
@@ -166,7 +171,8 @@ Nunca lee ceros de ζ.
       g(u) = (s/(2√π))·e^(−s²u²/4)·Σ C·cos(c·u) (`tejido/weil.go:123-130`).
    3. **Integral arquimediana.** Como h(r)·Re ψ(1/4 + ir/2) es par en r,
       (1/2π) ∫_ℝ = (1/π) ∫_0^∞ ≈ (dr/π)·[½·f(r_0) + Σ_{i≥1} f(r_i)], regla del trapecio truncada en R, con peso ½ sólo
-      en r = 0 (`tejido/weil.go:131-145`).
+      en r = 0 (`tejido/weil.go:131-145`). El último nodo es r_{nr−1} = (nr−1)·dr = ⌊R/dr⌋·dr ≤ R y lleva peso 1, no ½:
+      la regla no cierra exactamente en R. El error es despreciable por el decaimiento gaussiano en R, pero existe.
    4. **Suma de primos.** P = Σ_i peso_i · g(logn_i) (`tejido/weil.go:146-149`).
    5. **Ensamblado.** W_jk = polo − g(0)·log π + arq − 2P, y se escribe en (j, k) y (k, j)
       (`tejido/weil.go:150-151`).
@@ -193,14 +199,17 @@ Nunca lee ceros de ζ.
 
 Sean N = `len(centros)`, P = número de potencias de primo ≤ tope y nr = ⌊R/dr⌋ + 1. Tiempo
 O(nr·T_ψ + N²·(nr + P)), con T_ψ el costo de una digamma (§7) y constantes ×4 por los cuatro términos; se calculan
-N(N+1)/2 entradas. Memoria O(N² + nr). Para la familia de las pruebas (N = 41, R = 62, nr = 12401) domina el término
-N²·nr.
+N(N+1)/2 entradas. Memoria O(N² + nr). Por entrada, la suma de primos hace P iteraciones con cuatro cosenos y una
+exponencial cada una (`gu`, `tejido/weil.go:124-130`, `146-149`) y la integral arquimediana nr iteraciones con cuatro
+exponenciales (`tejido/weil.go:133-144`). Para la familia de las pruebas (N = 41, R = 62, nr = 12401, P = 18120
+potencias de primo ≤ 200000; P obtenido ejecutando una copia del código, no registrado en H1) domina el término N²·P
+(suma de primos), seguido de cerca por N²·nr.
 
 ### Pruebas
 
 - `TestPrimeSideMatchesZeroSide` (`tejido/weil_test.go:31-41`): para campanas aisladas en 14,13, 25 y 40, s = 1,
   `tope = 200000`, |W^primos − W^ceros| ≤ 10⁻⁶ en la entrada (0, 0).
-- `TestWeilFormFromPrimesIsPositive` (`tejido/weil_test.go:64-74`), §8.
+- `TestWeilFormFromPrimesIsPositive` (`tejido/weil_test.go:64-74`), §9.
 
 ## 5. El juez y el control fugado: `GramCeros`, `GramCerosConFuga`, `gramSobre`
 
@@ -226,7 +235,9 @@ Im u ≠ 0. Ésta es la firma de un cero fuera de la recta en la forma de Weil.
 
 - La matriz se calcula entera (no se explota la simetría), pero es simétrica porque el sumando lo es.
 - El juez sólo es exacto en la medida en que la lista `ceros` contenga todos los γ que pesan en las campanas: con s = 1,
-  un cero a distancia Δ de todo centro contribuye ≈ e^(−Δ²/2).
+  un cero a distancias Δ_j, Δ_k de los centros t_j, t_k aporta ≈ 2·e^(−(Δ_j²+Δ_k²)/2) a W_jk (≈ 2·e^(−Δ²) en la
+  diagonal), porque cada campana vale ≈ e^(−Δ²/(2s²)) (`tejido/weil.go:157-161`) y el sumando es 2·φ_j(γ)·φ_k(γ)
+  (`tejido/weil.go:187`).
 
 ### Datos del juez
 
@@ -241,16 +252,16 @@ Tiempo O(N²·(Z + 4)) con Z = `len(ceros)`; memoria O(N²).
 ### Pruebas
 
 - `TestPrimeSideMatchesZeroSide` (`tejido/weil_test.go:31-41`).
-- `TestEscapedZeroBreaksTheForm` (`tejido/weil_test.go:79-85`), §8.
+- `TestEscapedZeroBreaksTheForm` (`tejido/weil_test.go:79-85`), §9.
 
 ## 6. Ruido del instrumento
 
 `ruido(w, b)` (`tejido/weil_test.go:45-54`) es la máxima diferencia entrada a entrada entre `w.Gram(b, 1)` y
-`GramCeros(b, 1, cerosJuez)`. Es la escala contra la que se juzgan todos los umbrales del §8, de modo que éstos son
-relativos al instrumento y no absolutos. La misma cantidad se imprime en `cmd/tejido/main.go:91-99`.
+`GramCeros(b, 1, cerosJuez)`. Es la escala contra la que se juzgan todos los umbrales del §9, de modo que éstos son
+relativos al instrumento y no absolutos. La misma cantidad se calcula en `cmd/tejido/main.go:94-101` y se imprime en `cmd/tejido/main.go:102`.
 
 Valores registrados en H1 (`docs/HALLAZGOS.md:50-51`): peor diferencia 2,6 × 10⁻¹⁰ por campana aislada (seis centros
-en `cmd/tejido/main.go:82`) y 8,0 × 10⁻¹⁰ en la matriz entera de 41 × 41.
+en `cmd/tejido/main.go:85`) y 8,0 × 10⁻¹⁰ en la matriz entera de 41 × 41.
 
 ## 7. Digamma compleja: `Digamma`
 
@@ -275,7 +286,8 @@ principal de `cmplx.Log`, válida porque Re z > 0 tras la recurrencia.
 
 ### Complejidad
 
-Como mucho ⌈12 − |z|⌉ + 1 pasos de recurrencia más una serie de cinco términos: O(1). En `Gram`, |1/4 + ir/2| ≥ 12 para
+Como mucho ⌈12 − Re z⌉ pasos de recurrencia (≤ 12 para Re z = 1/4), porque |z + k| ≥ Re z + k, más una serie de
+cinco términos: O(1). Una cota en función de |z| sería falsa: con z = 0,25 + 10i, |z| ≈ 10,003, y el bucle hace 7 pasos. En `Gram`, |1/4 + ir/2| ≥ 12 para
 r ≳ 24, así que la recurrencia sólo actúa en la parte baja de la tabla.
 
 ### Pruebas
@@ -296,7 +308,8 @@ una copia (`tejido/weil.go:214-217`). No devuelve autovectores.
 1. Hasta 200 barridos (`tejido/weil.go:218`).
 2. Al inicio de cada barrido, off = Σ_{i<j} a_ij²; si off < 10⁻⁴⁰ se termina (`tejido/weil.go:219-227`).
 3. Para cada par (p, q), p < q, en orden de filas (`tejido/weil.go:228-229`), si a_pq ≠ 0 (`tejido/weil.go:230-232`):
-   θ = (a_qq − a_pp)/(2a_pq), t = sgn(θ)/(|θ| + √(θ² + 1)) (con sgn(0) = +1 por `math.Copysign`), c = 1/√(t² + 1),
+   θ = (a_qq − a_pp)/(2a_pq), t = sgn(θ)/(|θ| + √(θ² + 1)) (con sgn(±0) = ±1 según el bit de signo de θ, por `math.Copysign`; cuando a_pp = a_qq, θ = ±0, t = ±1 y cualquiera de
+   los dos signos anula a_pq), c = 1/√(t² + 1),
    s = t·c (`tejido/weil.go:233-236`). Es la elección de la raíz menor, |t| ≤ 1, que da la rotación estable.
 4. Se aplica la rotación por columnas y luego por filas, A ← Jᵀ A J (`tejido/weil.go:237-246`).
 5. Los autovalores son la diagonal final, ordenada (`tejido/weil.go:250-255`).
@@ -312,7 +325,8 @@ una copia (`tejido/weil.go:214-217`). No devuelve autovectores.
 - Si no se alcanza en 200 barridos, la función devuelve la diagonal sin aviso.
 - Comprobación hecha al redactar este capítulo (copia instrumentada del código en un directorio temporal, fuera del
   repositorio y fuera de las pruebas): con la matriz de primos de 41 × 41 de las pruebas el criterio se alcanza en
-  menos de diez barridos y el menor autovalor coincide con el que registra H1.
+  menos de diez barridos y el menor autovalor coincide con el que registra H1. Esta comprobación **no es reproducible
+  con el código del repositorio**: no hay instrumentación ni prueba que cuente barridos.
 
 ### Complejidad
 
@@ -320,7 +334,8 @@ O(N³) tiempo por barrido (N(N−1)/2 rotaciones de costo O(N)); memoria O(N²).
 
 ### Pruebas
 
-Sin prueba unitaria directa; se ejercita en `TestWeilFormFromPrimesIsPositive` y `TestEscapedZeroBreaksTheForm`.
+Sin prueba unitaria directa; se ejercita en `TestWeilFormFromPrimesIsPositive` (`tejido/weil_test.go:70`) y
+`TestEscapedZeroBreaksTheForm` (`tejido/weil_test.go:82`), que no verifican sus autovalores contra una referencia.
 
 ## 9. Propiedades pre-registradas y sus pruebas
 
@@ -342,9 +357,15 @@ El control fugado usa δ = 0,4 y altura 30 (`tejido/weil_test.go:81`). El umbral
 Resultados registrados en H1 (`docs/HALLAZGOS.md:50-58`): menor autovalor desde los primos −6,0 × 10⁻¹⁴ (cero dentro del
 ruido); con el cuarteto fugado, −0,413; con primos de Cramér, 20 de 20 sorteos rompen la positividad (peor −2,03).
 
+El programa imprime además, como referencia, el menor y el mayor autovalor de la forma calculada desde los **ceros**
+(`cmd/tejido/main.go:104`, `106`). H1 no registra esos valores, por lo que este capítulo no los cita.
+
 Reproducción: `go test ./tejido -run 'Digamma|PrimeSide|WeilForm|EscapedZero'` para las propiedades, y
-`go run ./cmd/tejido` (sección 3 de su salida, `cmd/tejido/main.go:79-116`) para los números de H1. Las cuatro pruebas
-pasan en el estado actual del repositorio.
+`go run ./cmd/tejido` (sección 3 de su salida, `cmd/tejido/main.go:82-119`) para los números de H1. Las cuatro pruebas
+pasan en una copia limpia del código; el tiempo observado fue de unos 19 s, de los cuales unos 8,5 s corresponden a
+`TestWeilFormFromPrimesIsPositive` (observación de una ejecución, no medición registrada en H1). Si el árbol de trabajo
+contiene archivos `_test.go` transitorios ajenos a este capítulo que no compilan, la orden falla antes de correr estas
+pruebas.
 
 ### Antecedente: el instrumento ciego
 
@@ -361,14 +382,17 @@ de −1,5 × 10⁻²³, un residuo de redondeo (`docs/HALLAZGOS.md:66-73`, `teji
 2. **Juez limitado a veinte ceros con nueve decimales.** Para centros cercanos a 77 o mayores el juez omite ceros que
    pesan. El origen del ruido medido (≈10⁻¹⁰) no está identificado; una explicación plausible, **no verificada**, es la
    precisión de nueve decimales de los γ del juez.
-3. **El control de Cramér no tiene prueba automática.** Sólo existe en `cmd/tejido/main.go:107-116`; su resultado
+3. **El control de Cramér no tiene prueba automática.** Sólo existe en `cmd/tejido/main.go:110-119`; su resultado
    depende además del generador de `math/rand`.
-4. **Parámetros numéricos absolutos en `Gram`.** dr = 0,005 y el corte 12s no se adaptan a s; para s ≪ 1 la integral
-   arquimediana pierde precisión sin aviso. R se calcula con máx(0, máx t_j), pensado para centros no negativos.
+4. **Parámetros numéricos absolutos en `Gram`.** dr = 0,005 es absoluto y no se adapta a s (`tejido/weil.go:102`);
+   el corte R = máx(0, máx t_j) + 12s sí escala con s (`tejido/weil.go:97-101`). Para s ≪ 1 la integral arquimediana
+   pierde precisión sin aviso. R se calcula con máx(0, máx t_j), pensado para centros no negativos.
 5. **Precondiciones no comprobadas.** `Centros` con n = 1 devuelve NaN; `Digamma` con Re z ≤ 0 puede pasar por un polo;
    `AutovaloresN` no verifica simetría y su tolerancia es absoluta, de modo que con entradas de gran módulo puede agotar
    los 200 barridos y devolver la diagonal sin aviso.
 6. **Sin pruebas unitarias directas** de `NuevaWeil` (conteo de potencias de primo), `Centros`, `producto` ni
-   `AutovaloresN`; se validan sólo de forma indirecta por la concordancia primos–ceros.
+   `AutovaloresN`; se validan sólo de forma indirecta: `NuevaWeil`, `Centros` y `producto` por la concordancia
+   primos–ceros; `AutovaloresN` sólo porque se usa en las pruebas de positividad y de fuga, que no verifican sus
+   autovalores. Tampoco hay pruebas de los casos borde de `NuevaWeil` (pánico con `tope ≤ −2`, desbordamiento de `p*p`).
 7. **Costo.** `Gram` es O(N²·(nr + P)) y recalcula por cada par una suma completa de primos e integral; no hay
    factorización (por ejemplo, tabular g en los log n por término) ni paralelismo.

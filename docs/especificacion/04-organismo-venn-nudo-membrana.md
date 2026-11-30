@@ -15,7 +15,7 @@ positividad de Weil ([02-positividad-de-weil.md](02-positividad-de-weil.md)), la
 exponenciales (capítulo 03), el murciélago que reconstruye pliegues por eco (capítulo 05, que reutiliza
 `Calor` y `OrganismoVenn`, `tejido/murcielago.go:27`, `tejido/murcielago.go:50`), ni el vórtice y el circuito
 del Siete, que tienen su propio `avanzar` (`tejido/vortice.go:150`). La impresión de tablas la hace
-`cmd/tejido` (`cmd/tejido/main.go:151-178`, `cmd/tejido/nudo.go:11-37`) y no se especifica aquí.
+`cmd/tejido` (`cmd/tejido/main.go:152-179`, `cmd/tejido/nudo.go:11-40`) y no se especifica aquí.
 
 ## Definiciones y notación
 
@@ -63,8 +63,10 @@ del Siete, que tienen su propio `avanzar` (`tejido/vortice.go:150`). La impresi�
 
 ### Complejidad
 
-`unir`: O(deg(a)) por la búsqueda lineal. Memoria de una `Red`: 4 bytes por entrada de adyacencia (2|E|
-entradas `int32`) más una cabecera de slice por sitio.
+`unir`: O(deg(a)) por la búsqueda lineal. Memoria de una `Red`: al menos 4 bytes por entrada de adyacencia
+(2|E| entradas `int32`) más una cabecera de slice por sitio. Es una cota inferior: como `append` hace crecer la
+capacidad, una lista construida con `unir` puede reservar más de 4·deg bytes; `copiar` sí compacta las listas
+(`append([]int32(nil), a...)`, `tejido/organismo.go:98`).
 
 ## 2. Constructores: `Toro`, `Producto`, `ConPuentes`
 
@@ -97,7 +99,7 @@ v' ∈ ady_H[v] (`tejido/organismo.go:66-76`).
 
 **Invariante.** deg_{G□H}(u, v) = deg_G(u) + deg_H(v). El producto de dos redes regulares es regular; por
 ejemplo T(41, 3) □ T(6, 1) es 8-regular (6 + 2), hecho que usa la prueba de Kaluza-Klein
-(`tejido/organismo_test.go:105-106`).
+(`tejido/organismo_test.go:106`).
 
 **Complejidad.** O(|V_G|·|V_H|·(deg_G + deg_H)·deg_max) tiempo por la deduplicación de `unir`; memoria
 proporcional a las aristas del producto.
@@ -161,8 +163,12 @@ d = 1, 2, 3 y t = 0..30, el resultado con el oráculo espectral exacto `oraculoT
 
 P(t) = (1/n) · Σ_{k ∈ (ℤ/L)^d} λ_kᵗ,  λ_k = 1/2 + (1/(2d)) · Σ_j cos(2π·k_j / L).
 
-Tolerancia: 10⁻¹² absoluta (`tejido/organismo_test.go:36`). El oráculo vale para L ≥ 3 (con L = 2 la red es
-d-regular y la fórmula supone grado 2d); la prueba usa L = 6. Este es el juez del instrumento citado en H3.
+Tolerancia: 10⁻¹² absoluta (`tejido/organismo_test.go:36`). El oráculo vale para todo L ≥ 2. Con L = 2 el grado
+baja a d (`tejido/organismo.go:53-55`; `unir` descarta el duplicado, `tejido/organismo.go:34-38`) y cada
+dirección aporta un solo vecino; los dos efectos se compensan: P = I/2 + A/(2d) y los autovalores de A en el
+hipercubo son Σ_j cos(π·k_j) = Σ_j cos(2π·k_j/2), de modo que la fórmula sigue siendo exacta. Sólo falla con
+L = 1 (sitios aislados: el oráculo da λ = 1, pero `avanzar` pierde la mitad de la masa en cada paso). La prueba
+usa L = 6. Este es el juez del instrumento citado en H3.
 
 ### 3.3 `DimEspectral(p, n, t1, t2)` (`tejido/organismo.go:135-138`)
 
@@ -211,7 +217,8 @@ ventana [20, 40], 8 fuentes, semilla 3; con `ConPuentes(base, b, 7)` para b ∈ 
 {744, 1.489, 2.979}, exige que la dimensión crezca estrictamente en cada paso
 (`tejido/organismo_test.go:132-137`). Se pre-registra sólo la dirección; la magnitud la reporta H3: 0 puentes
 3,06 · 744 3,23 · 1.489 3,36 · 2.979 3,67 · 5.958 4,24 · 29.791 8,24. El umbral original «+1 con n/20 puentes»
-midió +0,30 y se retiró (`tejido/organismo_test.go:124-127`, H3).
+midió +0,30 y se retiró (`tejido/organismo_test.go:124-127`, H3). Los valores para n/5 = 5.958 y n = 29.791
+salen de la corrida de `cmd/tejido` (`cmd/tejido/main.go:167`), no de la batería de pruebas, que no los exige.
 
 ## 4. La palabra Venn
 
@@ -260,7 +267,10 @@ modo que ambas regiones son vacías (`tejido/organismo.go:189-193`).
   cardinalidad y que cada sitio esté a distancia exactamente 6.
 - Determinismo total: no hay azar; el resultado depende sólo de la base y de la palabra.
 
-**Complejidad.** Tiempo O(n log n · d): `valor` se recalcula en cada comparación y `distCentro` cuesta O(d).
+**Complejidad.** Tiempo O(n log n · d + n log² n): `sort.SliceStable` (`tejido/organismo.go:231`) hace
+O(n log n) llamadas a la comparación, cada una de costo O(d) porque `valor` se recalcula y `distCentro` cuesta
+O(d), y O(n log² n) intercambios (así lo documenta la biblioteca estándar de Go para el orden estable). El
+filtro de rango vuelve a evaluar `valor` sobre las n claves (`tejido/organismo.go:244`) y agrega O(n·d).
 Memoria O(n).
 
 ### 4.3 `Centro` y `distCentro` (`tejido/organismo.go:257-281`)
@@ -302,7 +312,8 @@ dos copias de la base (A en 0..n−1, B en n..2n−1) más una arista k — n+k 
 - `TestVennWithoutSharedRegionNeverTouches` (`tejido/organismo_test.go:61-71`): T(11, 3); con
   `Regiones = VennSoloA | VennSoloB`, la fuga desde el sitio 0 en 50 pasos debe ser exactamente 0
   (comparación `!= 0`, `tejido/organismo_test.go:64`); con `VennComunes` y `Cantidad = 20`, debe ser > 0.
-  H3 reporta la fuga «0 exacto».
+  H3 reporta 0 exacto en la corrida de `cmd/tejido` sobre T(15, 3) (`cmd/tejido/main.go:171-173`); la prueba
+  lo exige sobre T(11, 3).
 - `TestVennAllPairsIsTheProduct` (`tejido/organismo_test.go:74-84`): T(7, 3); el organismo con todos los pares
   y `Producto(base, Toro(2, 1))` tienen el mismo núcleo de calor desde 0 en t = 0..40, a 10⁻¹².
 - `TestVennCriterionDecidesWhereSpaceFolds` (`tejido/organismo_test.go:89-100`): T(15, 3), 30 pliegues, 10
@@ -322,7 +333,8 @@ Distancia L1 con vuelta entre dos sitios de un toro, coordenada por coordenada:
 
 **Contrato.** Copia la base y agrega exactamente `puentes` aristas nuevas con ambos extremos en la bola
 B = {v : dist(v, centro) ≤ radio}. Precondiciones implícitas: base toroidal (`lado`, `dim` válidos); B no
-vacía; `puentes` ≤ C(|B|, 2) menos las aristas ya presentes dentro de B, o el bucle no termina.
+vacía (si B queda vacía, por ejemplo con radio < 0, y `puentes` > 0, `rand.Intn(0)` entra en pánico,
+`tejido/nudo.go:51`); `puentes` ≤ C(|B|, 2) menos las aristas ya presentes dentro de B, o el bucle no termina.
 
 **Algoritmo.**
 1. r = `copiar(base)`; enumera B recorriendo todos los sitios (`tejido/nudo.go:42-48`).
@@ -350,7 +362,8 @@ Precondición numérica: excesos positivos.
 
 **Prueba.** `TestKnotRaisesLocalDimension` (`tejido/nudo_test.go:12-24`): T(21, 3), nudo en el centro, radio 3,
 300 enlaces, semilla 11, ventana [3, 8]. Exige d_loc(centro) > d_loc(sitio 0) y |d_loc(sitio 0) − 3| ≤ 0,3.
-Tabla medida (H5), dimensión local según la distancia al centro:
+Tabla medida (H5), dimensión local en el sitio centro + d·ê_x (`cmd/tejido/nudo.go:18-24`); los sitios se
+desplazan d pasos sobre el eje x, no se promedia sobre la cáscara de distancia d:
 
 | enlaces | d = 0 | d = 2 | d = 4 | d = 6 | d = 10 |
 |---|---|---|---|---|---|
@@ -359,8 +372,12 @@ Tabla medida (H5), dimensión local según la distancia al centro:
 | 300 | 3,80 | 3,87 | 3,12 | 2,89 | 2,89 |
 | 600 | 4,12 | 4,13 | 3,16 | 2,89 | 2,89 |
 
-El valor 2,89 de la base en esta ventana corta (y no 3) es efecto de la discreción de la red a pocos pasos; es
-el mismo en todas las filas, de ahí la tolerancia de 0,3 en la prueba.
+El valor 2,89 de la base en esta ventana corta (y no 3) es efecto de la discreción de la red a pocos pasos y es
+el mismo en todas las filas. Como observación, queda dentro de la tolerancia de 0,3 de la prueba; ni el código
+ni H5 presentan ese valor como origen de la tolerancia (el comentario de la prueba sólo dice «stays at 3 within
+0.3», `tejido/nudo_test.go:11`). Además, la prueba mide «lejos» en el sitio 0 (`tejido/nudo_test.go:17`), a
+distancia de toro 30 del centro, mientras que la tabla de H5 mide sitios desplazados a lo largo del eje x
+(d = 0..10): la tabla no contiene el punto que verifica la prueba.
 
 ## 6. La membrana (piso 7)
 
@@ -397,7 +414,8 @@ transfiere por cada arista p/(2·7) (`tejido/organismo.go:126`): la probabilidad
 a 10⁻¹² en ambos (`tejido/nudo_test.go:55-57`); menos masa dentro de A con membrana
 (`tejido/nudo_test.go:58-60`); masa positiva en B (`tejido/nudo_test.go:61-63`).
 
-Mediciones (H5), caminante nacido a distancia 9:
+Mediciones (H5), caminante nacido a distancia 9. Es una selección: `cmd/tejido` imprime también las filas de
+40 y 100 pasos (`cmd/tejido/nudo.go:34`), que H5 no reproduce:
 
 | pasos | adentro, sin membrana | adentro, con membrana | en B | control 146 dispersos: adentro / en B |
 |---|---|---|---|---|
@@ -416,11 +434,15 @@ decimales. El control lo arma `cmd/tejido` (`cmd/tejido/nudo.go:31`), no la bate
   paradigma de la membrana, sin ninguna afirmación física probada (H5).
 - **Ventanas y tamaño finito.** `DimEspectral` sólo es válida en redes regulares; en redes irregulares hay que
   usar `DimEspectralMedia` o `DimLocal`. Ninguna de las tres comprueba que el exceso sea positivo: fuera de
-  la ventana útil (cerca de la saturación) devuelven −Inf, +Inf o NaN sin aviso. Las ventanas de las pruebas
+  la ventana útil (cerca de la saturación) devuelven −Inf, +Inf o NaN sin aviso. Tampoco validan t1 ≥ 1: con
+  t1 = 0 el denominador contiene ln(0) = −Inf. Las ventanas de las pruebas
   se eligieron con la fórmula del tiempo de mezcla; fuera de ellas, la medición está dominada por la discreción
   de la red (ventanas cortas, por ejemplo el 2,89 de H5) o por la saturación (ventanas largas).
 - **Sitios aislados.** `avanzar` no conserva la masa si un sitio con masa no tiene vecinos: la mitad que debería
-  repartirse se pierde. No ocurre en los toros con L ≥ 2 ni en los organismos construidos sobre ellos.
+  repartirse se pierde. Con aritmética IEEE calcula m = p/(2·0) = +Inf (`tejido/organismo.go:126`); no se
+  propaga porque la lista de vecinos está vacía. Ocurre en `Toro(1, d)` (cada sitio se une consigo mismo y
+  `unir` lo descarta, `tejido/organismo.go:31-33`) y en el caso degenerado `Toro(L, 0)`, que produce un único
+  sitio aislado (n = 1). No ocurre en los toros con L ≥ 2 y d ≥ 1 ni en los organismos construidos sobre ellos.
 - **Bucles sin cota.** `ConPuentes` y `Nudo` repiten sorteos hasta lograr la cantidad pedida; si se pide más que
   el número de pares libres, no terminan. No hay validación de argumentos.
 - **Comentario inexacto.** `ConPuentes` declara puentes «between far-apart pieces» (`tejido/organismo.go:80`)

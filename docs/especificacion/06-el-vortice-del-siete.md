@@ -45,7 +45,9 @@ función `arco` de este archivo (`tejido/circuito.go:290-291`) pero tiene su pro
   (`tejido/vortice.go:118-124`, `tejido/vortice.go:177`).
 - **Ramas.** Para un estado de cárcel r: n₀ = r (o m si r = 0); n se duplica mientras n < b; el resultado son
   las dos cifras de n en base b, reducidas módulo m: ramas(r) = (⌊n / b⌋ mod m, (n mod b) mod m)
-  (`tejido/vortice.go:137-146`). En base 10: ramas(3) = ramas(6) = (1, 2) por 12, ramas(0) = (1, 8) por 18.
+  (`tejido/vortice.go:137-146`). Como n₀ < b y el bucle termina en el primer n ≥ b, n ∈ [b, 2b), de modo que
+  ⌊n / b⌋ = 1 y la primera rama es siempre la unidad 1 (`tejido/vortice.go:142-145`). En base 10:
+  ramas(3) = ramas(6) = (1, 2) por 12, ramas(0) = (1, 8) por 18.
 - **Arco mínimo.** arco(L; p₁, …, p_k) es la longitud del menor arco de la circunferencia ℤ/L que cubre los
   puntos: L menos el mayor hueco entre puntos consecutivos ordenados, contando el hueco de vuelta
   (`tejido/vortice.go:81-98`).
@@ -54,8 +56,10 @@ función `arco` de este archivo (`tejido/circuito.go:290-291`) pero tiene su pro
 
 **Contrato.** `NuevoVortice(L, base, xc, yc int) *Vortice` (`tejido/vortice.go:30-39`). Entradas: lado L del
 toro, base b, núcleo (xc, yc). Salida: el vórtice con m = b − 1 e inv2 calculado. Precondiciones (no
-verificadas por el código): b par para que exista inv2; L ≥ 2; 0 ≤ xc < L − 1 y 0 ≤ yc < L − 1 si hay núcleo,
-para que el núcleo y el antivórtice sean plaquetas distintas y el corte no sea vacío.
+verificadas por el código): b par para que exista inv2; L ≥ 2; si hay núcleo, 0 ≤ xc < L − 1 (para que el
+corte no sea vacío, pues `enCorte` exige x > xc, `tejido/vortice.go:49`, y para que núcleo ≠ antivórtice, que
+está en x = L − 1, `tejido/vortice.go:105`) y 0 ≤ yc < L (yc = L − 1 es válido: el corte cruza la costura en y
+y `md` lo resuelve, `tejido/vortice.go:41`).
 
 **Algoritmo.** Recorre r = 1..m−1 y guarda el r con 2r mod m = 1 (`tejido/vortice.go:33-37`). Si m es par
 no hay tal r e inv2 queda en 0 (ver «Límites conocidos»).
@@ -79,8 +83,10 @@ del antivórtice (`tejido/vortice_test.go:27-29`).
   inv2·r mod m. En otro caso devuelve r.
 - `Holonomia(x0, y0, x1, y1, r) int` (`tejido/vortice.go:65-78`): transporta r alrededor del rectángulo de
   esquinas (x0, y0), (x1, y1) en sentido antihorario y devuelve el estado final. Precondición: x1 ≥ x0,
-  y1 ≥ y0 (con diferencias negativas los bucles no se ejecutan y el lazo no se cierra). Las coordenadas
-  pueden exceder L; se reducen dentro de `enCorte`.
+  y1 ≥ y0 para obtener un rectángulo. Como los tramos opuestos usan la misma cantidad
+  (`tejido/vortice.go:73-76`), con x1 < x0 o y1 < y0 se saltean ambos tramos de ese eje: el camino queda en un
+  segmento de ida y vuelta (o en ningún movimiento) y `Holonomia` devuelve r sin cambios. No hay error, pero el
+  resultado no tiene sentido. Las coordenadas pueden exceder L; se reducen dentro de `enCorte`.
 
 **Algoritmo de `Holonomia`.** Cuatro tramos: x1 − x0 pasos en +x, y1 − y0 en +y, x1 − x0 en −x, y1 − y0 en −y
 (`tejido/vortice.go:73-76`), aplicando `paso` antes de mover (`tejido/vortice.go:68-70`). Como los enlaces en
@@ -169,13 +175,19 @@ out[0] = 0 por construcción.
   redondeo de coma flotante.
 - Positividad y ceros exactos: q se pone en 0.0 y sólo recibe sumandos no negativos; una entrada a la que no
   llega ningún camino de longitud ≤ t queda exactamente en 0.0, sin redondeo.
-- Eco corrido: un camino cerrado en (x, y, z) termina con reloj distinto de r0 sólo si su holonomía es ≠ 1,
-  es decir, si rodea con número de vueltas neto no nulo un defecto (o, ver «Límites conocidos», si da la vuelta
-  al toro en y por x > xc). Como el caminante es perezoso, a tiempo t llegan los caminos de longitud ≤ t. Por
+- Eco corrido: un camino cerrado en (x, y, z) termina con reloj distinto de r0 sólo si su holonomía 2^(n₁−n₂) es ≠ 1,
+  lo que requiere n₁ − n₂ ≢ 0 (mod ord_m(2)), donde n₁ y n₂ son los números de vueltas alrededor del núcleo y
+  del antivórtice (`tejido/vortice.go:55-58`). En particular exige rodear algún defecto (o, ver «Límites
+  conocidos», dar la vuelta al toro en y por x > xc), condición necesaria pero no suficiente: rodear ambos
+  defectos una vez da 1 (`tejido/vortice_test.go:30-32`). Como el caminante es perezoso, a tiempo t llegan los caminos de longitud ≤ t. Por
   lo tanto out[t] = 0 exacto para t < `LazoMinimo` y out[`LazoMinimo`] > 0 (con L suficientemente grande).
-- Holonomía en z: los pasos en ±z nunca tuercen el reloj (`paso` sólo mira dy, `tejido/vortice.go:166`).
+- Holonomía en z: los pasos en ±z nunca tuercen el reloj (`avanzar` no pasa d[2] a `paso`, `tejido/vortice.go:166`, y en `paso` sólo dy = ±1 tuerce,
+  `tejido/vortice.go:55-58`).
 
 **Complejidad.** `avanzar`: O(7·L³·m) por paso en la parte de transporte, más O(L·4·m) con ramas abiertas.
+Además, con ramas abiertas `avanzar` llama a `v.ramas(r)` dentro del bucle de apertura y asigna un slice
+nuevo de dos enteros por cada (z, sitio del ojo, r de cárcel) con masa (`tejido/vortice.go:188`); ese costo de
+asignación no está en la cota anterior.
 Memoria: dos búferes de L³·m `float64`; con L = 15, m = 9 son 30 375 entradas, unos 243 KB por búfer.
 `Retorno`: O(T·L³·m) tiempo, O(L³·m + T) memoria.
 
@@ -216,7 +228,8 @@ O(log m) por entrada en `medir`, de modo que el término exacto es O(T·L³·m·
 **Pruebas.** `TestEnteringTheVortexFromTheThirdDimension` (`tejido/vortice_test.go:67-88`): base 10, nacimiento
 en (7, 2, 7) con r0 = 3, horizonte 3d. Verifica anillo = 0 exacto para s < d (`tejido/vortice_test.go:72-76`),
 anillo(d+1) > 0 (`tejido/vortice_test.go:77-79`), cárcel no creciente con tolerancia 10⁻¹⁵
-(`tejido/vortice_test.go:81-83`) y |total − 1| ≤ 10⁻¹² en cada paso (`tejido/vortice_test.go:84-86`). La
+(`tejido/vortice_test.go:81-83`) y |total − 1| ≤ 10⁻¹² en cada paso s ≥ 1 (`tejido/vortice_test.go:84-86`;
+el bucle empieza en s = 1, `tejido/vortice_test.go:80`, así que total[0] no se verifica). La
 prueba no afirma anillo(d) > 0; ese dato («recibe masa en el paso 5, justo al llegar») lo reporta H6, junto
 con d = 5, 23 % de la masa en el anillo a 200 pasos y masa total 1.
 
@@ -236,8 +249,9 @@ número es
   Vortices(m) = φ(m) / ord_m(2).
 
 Vale 1 exactamente cuando 2 es raíz primitiva módulo m (el «reloj completo»). Un caminante nacido en una
-unidad r0 alcanza exactamente la órbita r0·⟨2⟩, de tamaño ord_m(2), siempre que T alcance para rodear el
-núcleo ord_m(2) − 1 veces.
+unidad r0 alcanza exactamente la órbita r0·⟨2⟩, de tamaño ord_m(2), siempre que T permita lazos de número de
+vueltas neto hasta ⌊ord_m(2)/2⌋ en cada sentido (rodear el antivórtice o el núcleo en sentido horario da inv2;
+condición suficiente: ord_m(2) − 1 vueltas alrededor del núcleo).
 
 **Algoritmo.**
 - `CarasVisitadas`: cuenta las unidades (`tejido/vortice.go:261-265`); en cada t marca los estados r = i mod m
@@ -251,7 +265,8 @@ núcleo ord_m(2) − 1 veces.
 Vortices · ord_m(2) = φ(m).
 
 **Complejidad.** `Vortices`: O(m log m) tiempo (Euclides por estado), O(m) memoria. `CarasVisitadas`:
-O(T'·L³·m) con T' ≤ T el paso de parada; memoria O(L³·m).
+O((T'+1)·L³·m) con T' ≤ T el paso de parada: en la iteración final (t = T, o cuando n alcanza las unidades)
+igual se ejecuta un `avanzar` cuyo resultado se descarta (`tejido/vortice.go:275-276`); memoria O(L³·m).
 
 **Pruebas.** `TestTheBaseDecidesHowManyVortices` (`tejido/vortice_test.go:94-105`), con T = 400 y r0 = 1:
 base 10 → 6 caras, 1 vórtice; base 8 → 3 caras ({1, 2, 4}), 2 vórtices; base 12 → 10 caras, 1 vórtice;
@@ -279,26 +294,37 @@ base 10, núcleo (7, 7):
 
 ## Límites conocidos
 
-- **Base impar no soportada.** Si m es par, inv2 queda en 0 (`tejido/vortice.go:33-37`) y cruzar el corte hacia
-  abajo multiplica el reloj por 0 (`tejido/vortice.go:57-58`): el transporte deja de ser invertible y la masa
-  colapsa al estado 0. No hay validación; el comentario de `NuevoVortice` sólo lo indica
-  (`tejido/vortice.go:28-29`).
+- **Base impar no soportada.** Si m es par, inv2 queda en 0 (`tejido/vortice.go:33-37`); cruzar el corte en −y
+  lleva el reloj a 0 (`tejido/vortice.go:57-58`) y cruzar en +y lo multiplica por 2, que no es unidad mod m
+  (`tejido/vortice.go:55-56`): el transporte deja de preservar mcd(r, m), el anillo deja de ser invariante y
+  la puerta de un solo sentido y la parada temprana de `CarasVisitadas` (`tejido/vortice.go:266-268`) pierden
+  su fundamento. `Vortices` recorre s ← 2s mod m (`tejido/vortice.go:291`) y sale de las unidades: marca
+  estados no unidad y su resultado deja de ser φ(m)/ord_m(2), que ni siquiera está definido. No hay
+  validación; el comentario de `NuevoVortice` sólo lo indica (`tejido/vortice.go:28-29`).
 - **`LazoMinimo` ignora los lazos que dan la vuelta al toro.** Con la convención del corte, todo lazo que
   rodea el toro en la dirección y por una columna x > xc cruza el corte una vez y tiene holonomía 2. Su
   longitud es al menos L, por lo que `LazoMinimo` es la longitud correcta del primer eco corrido sólo cuando
   `LazoMinimo` ≤ L. En el caso probado (10 ≤ 15) se cumple; para toros pequeños no está garantizado.
 - **Ubicación fija del antivórtice.** `LazoMinimo` supone el antivórtice en la plaqueta x = L − 1
   (`tejido/vortice.go:105`), lo cual depende de que el corte llegue hasta la costura; requiere xc < L − 1.
-- **`Entrar` sin núcleo.** Con xc < 0, `avanzar(..., true)` igual aplica la apertura en los «sitios del ojo»
-  (−1, −1), (0, −1), … reducidos módulo L (`tejido/vortice.go:177`, `tejido/vortice.go:113-115`), lo que no
-  tiene sentido físico. Precondición no validada.
+- **Métodos sin núcleo.** Con xc < 0, `avanzar(..., true)` igual aplica la apertura en (xc, yc), (xc+1, yc),
+  (xc, yc+1), (xc+1, yc+1) reducidos módulo L; con xc = −1, por ejemplo, (L−1, yc), (0, yc), …
+  (`tejido/vortice.go:177`, `tejido/vortice.go:113-115`), lo que no tiene sentido físico. Del mismo modo,
+  `LazoMinimo` usa px = xc negativo y un «antivórtice» en L − 1 que no existe (`tejido/vortice.go:105`),
+  `DistanciaAlOjo` mide a esos mismos sitios (`tejido/vortice.go:218`) y `CarasVisitadas` suelta al caminante
+  en (xc+1, yc+1) (`tejido/vortice.go:258`): todos devuelven números finitos sin sentido. Precondición no
+  validada.
+- **`idx` no valida r.** `idx` reduce x, y, z pero no r (`tejido/vortice.go:114`). Un r0 fuera de [0, m) en
+  `Retorno`, `Entrar` o `CarasVisitadas` cae en el índice de otro sitio o provoca un pánico por índice fuera
+  de rango.
 - **Orden de la apertura en otras bases.** Si ramas(r) contiene un estado de cárcel h > r, esa masa se vuelve a
-  abrir en el mismo paso, porque el bucle en r es ascendente (`tejido/vortice.go:178-190`); si h < r, espera al
+  abrir en el mismo paso, porque el bucle en r es ascendente (`tejido/vortice.go:178-191`); si h < r, espera al
   paso siguiente. En base 10 no ocurre (las ramas de 0, 3 y 6 son unidades). Para otras bases la monotonía de
   la cárcel no está garantizada ni probada: `Entrar` sólo se prueba en base 10.
 - **`CarasVisitadas` con r0 en la cárcel.** La parada temprana asume r0 unidad; con r0 de cárcel nunca alcanza
-  el número de unidades y recorre los T pasos completos (`tejido/vortice.go:268`). El valor devuelto sigue
-  siendo correcto (el tamaño de la órbita de r0), pero el costo es el máximo.
+  el número de unidades y recorre los T pasos completos (`tejido/vortice.go:268`). El valor devuelto es el
+  número de estados de la órbita r0·⟨2⟩ alcanzados en T pasos (igual al tamaño de la órbita si T alcanza),
+  pero se recorren siempre los T pasos.
 - **Prueba de entrada más débil que la medición.** La prueba exige masa en el anillo en el paso d + 1, no en el
   paso d (`tejido/vortice_test.go:77`); el dato «masa en el paso 5» de H6 no está fijado por una prueba
   automática. Tampoco lo están las vueltas sucesivas, la distancia 5 ni el 23 % a 200 pasos.

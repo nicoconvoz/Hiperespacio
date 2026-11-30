@@ -10,7 +10,7 @@ puntos de dimensión 0 en serie y en paralelo?**
 
 La idea parte del «sótano» del Laboratorio Diosyunalma (Hallazgo 165): la
 dimensión 0 como el cuerpo de un elemento, F₁, donde la nada y el algo se
-funden. Hiperespacio la lleva diez pisos más arriba y mide cada uno.
+funden. Hiperespacio la lleva once pisos más arriba y mide cada uno.
 
 ## Los pisos
 
@@ -26,6 +26,7 @@ funden. Hiperespacio la lleva diez pisos más arriba y mide cada uno.
 | **8. El vórtice del Siete** | el reloj del teorema del Siete como fibra escondida, con un núcleo y su antivórtice | holonomía, eco con el reloj corrido, entrada por el ojo | una vuelta = **1 → 2 → 4 → 8 → 7 → 5 → 1**; se oye sin tocarlo; se entra desde la 3ra dimensión por una puerta de un solo sentido; la base decide cuántos vórtices hay |
 | **9. El circuito del Siete** | una red LC real de cables de 9 hilos con un conector cruzado r → 2r | espectro por dos caminos, simulación en el tiempo, color y sonido | **son seis vórtices de Aharonov-Bohm superpuestos**; el vórtice levanta un tono mínimo; las caras se encienden en el orden del reloj y el espacio se parte en lóbulos de color |
 | **10. La placa real y la nube** | el circuito armado con un LED en cada cruce, y el mismo campo como nube de partículas de Gotching | una cámara lenta de la placa; nubes `.nube` v3 con huesos y niveles | el vórtice **se ve**: lóbulo amarillo y magenta, después el ópalo; las nubes las lee el propio lector de Janax |
+| **11. La brújula hiperespacial** | dos vórtices que no conmutan (r → 2r y r → r+1) sobre las 9 hojas del circuito | holonomía por álgebra y por lazos reales, búsqueda de la melodía más corta, partículas reales | **el orden de las vueltas cambia el destino**; con los dos vórtices se alcanzan las 9 hojas (54 movimientos) y la brújula da la melodía más corta a cada una |
 
 El detalle, con números y controles, está en [docs/HALLAZGOS.md](docs/HALLAZGOS.md).
 

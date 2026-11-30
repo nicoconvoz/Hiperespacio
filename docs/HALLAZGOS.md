@@ -575,3 +575,65 @@ partículas, 7 huesos, 4 niveles.
 cambian. El salto es estocástico con un paso finito de tiempo; la distancia a la
 energía crece de 0,054 (t = 80) a 0,079 (t = 450) a medida que la energía se
 reparte por más nodos y el ruido de muestreo pesa más.
+
+---
+
+## H9 — La brújula hiperespacial: la melodía que lleva a cada hoja
+
+**La idea del capitán.** «Hay algo escondido: es una melodía. La melodía de
+los colores hace que los pasos lleguen a lugares inexplorados. Creamos una
+brújula hiperespacial.»
+
+**El marco.** Los 9 hilos del circuito son 9 hojas del mismo plano,
+superpuestas sin tocarse: mismo lugar, distinto hilo. Rodear un vórtice te
+lleva a otra hoja. Con un solo vórtice solo importa cuántas vueltas; con dos
+vórtices cuyos giros no conmutan, **importa el orden**, y la secuencia de
+vueltas (la melodía) decide a qué hoja llegás. En el oficio, la melodía es una
+palabra del grupo de holonomía, y las hojas son las capas de un espacio
+recubridor.
+
+**Los dos vórtices** (`tejido/brujula.go`): A, el Siete (r → 2r mod 9), y B
+(r → r + 1 mod 9). Los cortes salen de cada núcleo hacia lados opuestos, para
+que no se pisen.
+
+**Veredictos pre-registrados, todos cumplidos:**
+- **El orden importa:** A y después B lleva el 1 al 3; B y después A, al 4.
+- **La melodía es la geometría:** tocar las letras en el álgebra da lo mismo que
+  llevar el reloj por lazos reales de la red que rodean cada núcleo (siete
+  palabras probadas, con vueltas en los dos sentidos).
+- **Se abren los lugares inexplorados:** solo con el Siete se alcanzan las 6
+  hojas del anillo; con los dos vórtices, las 9, la cárcel incluida, sin ramas.
+  Los dos giros generan 54 movimientos: el grupo afín de Z/9 (9 traslaciones
+  por 6 unidades).
+- **La brújula:** para cada hoja de destino devuelve la melodía más corta, y se
+  comprobó que ninguna más corta llega.
+- **El control con partículas reales:** caminantes nacidos en el hilo 1 sobre el
+  plano de 9 hilos. Solo con el Siete, los hilos de la cárcel tienen masa
+  **cero exacto**; con los dos vórtices, reciben masa.
+
+**La tabla de la brújula** (desde la hoja 1; A y B rodean en sentido
+antihorario, a y b al revés):
+
+| destino | melodía | camino |
+|---|---|---|
+| 2 | A | 1 → 2 |
+| 3 | AB | 1 → 2 → 3 |
+| 4 | AA | 1 → 2 → 4 |
+| 5 | a | 1 → 5 |
+| 6 | aB | 1 → 5 → 6 |
+| 7 | aa | 1 → 5 → 7 |
+| 8 | bb | 1 → 9 → 8 |
+| 9 | b | 1 → 9 |
+
+Las hojas 3, 6 y 9, la cárcel que con el Siete solo era inalcanzable, tienen
+ahora su camino. Cada destino tiene su canción
+([sonido-brujula.wav](sonido-brujula.wav): una nota por hoja del camino; las
+notas son elección de gusto) y el mapa está en la rosa de los vientos
+([brujula.svg](brujula.svg)).
+
+**Lo honesto.** Las «hojas» son capas internas del circuito (qué hilo), no
+lugares nuevos del espacio físico: la brújula dice cómo llegar a otra capa
+desde el mismo punto. Es la primera vez en el laboratorio que el orden de las
+vueltas cambia el destino.
+
+**Reproducir:** `go run ./cmd/tejido -piso 11` (un segundo).

@@ -17,9 +17,10 @@ en `tejido/cadena_test.go`:
 
 El modelo motivador (la nota al pie 3 del anuncio de Alpöge) y su relación con este juguete se describen en
 `docs/HALLAZGOS.md:89-94` (H2); este capítulo no reproduce ni evalúa esa prueba. No cubre los pisos 1 y 2
-(`01-f1-y-la-superficie.md`), el piso 3 (forma de Weil sobre ℤ, capítulo `02-*.md`) ni los pisos posteriores
-(organismo, murciélago, nudo, vórtice, circuito), que se tratan en los capítulos hermanos listados en
-`00-indice-y-arquitectura.md`. El programa `cmd/tejido` se menciona sólo como consumidor (`cmd/tejido/main.go:118-147`).
+(`01-f1-y-la-superficie.md`), el piso 3 (forma de Weil sobre ℤ, `02-positividad-de-weil.md`) ni los pisos
+posteriores, que se tratan en los capítulos hermanos `04-organismo-venn-nudo-membrana.md`, `05-el-murcielago.md`,
+`06-el-vortice-del-siete.md` y `07-el-circuito-del-siete.md`. El programa `cmd/tejido` se menciona sólo como
+consumidor (`cmd/tejido/main.go:121-150`); su especificación completa está en `08-el-comando-y-la-reproduccion.md`.
 
 Todas las rutas son relativas a la raíz del repositorio (módulo `github.com/nicoconvoz/Hiperespacio`, `go.mod:1`).
 
@@ -65,8 +66,11 @@ S_k(h) = Σ_{x₁,…,x_k} Π_{i=1}^{k−1} e_p(h·x_i·x_{i+1}) = **1**ᵀ · M
 - k impar (k − 1 = 2m): S_k(h) = p^m·**1**ᵀJ^m**1** = p^m·p = p^((k+1)/2).
 - k par (k − 1 = 2m + 1): S_k(h) = p^m·**1**ᵀJ^m·M·**1** = p^m·**1**ᵀM**1** = p^m·p = p^(k/2).
 
-Por lo tanto, para p primo y h ≢ 0, **S_k(h) = p^⌈k/2⌉, real y positivo, independiente de h**. La batería de pruebas
-verifica el módulo |S_k(h)| (§2.4), no la fase; la fase positiva queda verificada indirectamente por ε = +1 (§4.4).
+Por lo tanto, para p primo y h ≢ 0, **S_k(h) = p^⌈k/2⌉, real y positivo, independiente de h**. La fase y el valor
+complejo se verifican contra fuerza bruta sólo en p ∈ {5, 7}, k ≤ 4 (V1, §2.4); V2 verifica el módulo |S_k(h)| en
+p ∈ {11, 101}, k ≤ 9, y en ese rango la fase positiva no la fija ninguna aserción. ε = +1 (medición del programa,
+p = 31, k par, §4.4) es consistente con S_k(h) = p^(k/2) > 0, pero se mide con el conteo (`ContarCerosCaja`), no con
+`SumaCadena`, y sólo constata que Σ_h S_k(h) es positivo.
 
 **Lectura por rango.** Equivalentemente, la matriz de Gram de Q_k es ½·A(P_k), con A(P_k) la matriz de adyacencia
 del camino de k vértices, cuyo determinante es 0 para k impar y (−1)^(k/2) para k par. Para p impar, Q_k tiene rango
@@ -91,7 +95,9 @@ Por ortogonalidad, para L = p:
 
 p·N(p, k, p) = Σ_{h=0}^{p−1} S_k(h) = p^k + (p − 1)·p^⌈k/2⌉,
 
-de modo que para k par ε = +1 exactamente (derivación; ver §4.4 para lo que la prueba fija).
+de modo que para k par ε = +1 exactamente (derivación; ver §4.4 para lo que la prueba fija). Para k impar la misma
+identidad da p·N = p^k + (p − 1)·p^((k+1)/2); ni la batería ni el programa lo verifican, porque ambos recorren sólo
+k par (`tejido/cadena_test.go:102`, `cmd/tejido/main.go:130`).
 
 Para una caja [0, L)^k con 1 ≤ L ≤ p, sea P la proyección diagonal sobre [0, L). Entonces
 S_B(h) := Σ_{x∈[0,L)^k} e_p(h·Q_k(x)) = **1**_Lᵀ·(M·P)^(k−2)·M·**1**_L para k ≥ 2, y con ‖P‖ ≤ 1, ‖M‖ = √p,
@@ -136,6 +142,8 @@ un argumento float64.
   - k ≥ 1. Con k = 1 el bucle no itera y devuelve p, que es correcto (Q_1 ≡ 0). Con k ≤ 0 también devuelve p, que no
     corresponde a ninguna suma definida (ver "Límites conocidos").
 - Con h ≡ 0 (mod p), M es la matriz de unos y el resultado es p^k (sin cancelación).
+- Sin prueba: los casos k = 1, h ≥ p y h ≡ 0 (mod p) se deducen de la lectura del código; ninguna prueba los ejercita
+  (las pruebas usan k ≥ 2 y 1 ≤ h ≤ p − 1).
 
 ### 2.3 Algoritmo
 
@@ -152,21 +160,30 @@ vértices con el último fijado en b.
 **Complejidad.** Tiempo Θ(k·p²) multiplicaciones complejas (doble bucle p × p por paso, `tejido/cadena.go:38-42`).
 Memoria viva Θ(p) (dos vectores y la tabla de raíces); se asigna un vector nuevo por paso
 (`tejido/cadena.go:37`), por lo que el total asignado es Θ(k·p) y lo recoge el recolector. No se usa la estructura de
-DFT de M (que permitiría Θ(k·p log p)) ni la identidad M² = p·J (que daría el valor cerrado en Θ(p)).
+DFT de M (que permitiría Θ(k·p log p)) ni la identidad M² = p·J, que da el valor cerrado p^⌈k/2⌉ sin recorrer la
+cadena (O(log k) multiplicaciones).
 
 **Determinismo.** No hay aleatoriedad. El orden de las sumas es fijo, así que el resultado es reproducible en una misma
 plataforma; entre arquitecturas puede variar en los últimos bits si el compilador fusiona multiplicación y suma (FMA).
 
-**Error numérico.** Cada paso acumula p productos de módulo ≤ |v|; el error relativo crece como O(k·p·u) con
-u ≈ 1,1·10⁻¹⁶ como cota pesimista. En el rango probado (p ≤ 101, k ≤ 9) la prueba exige error relativo ≤ 10⁻⁹ en
+**Error numérico.** Cada paso acumula p productos de módulo ≤ |v|. La estimación O(k·p·u) del error relativo, con
+u ≈ 1,1·10⁻¹⁶, es criterio, no medición ni derivación: los vectores intermedios contienen ceros obtenidos por
+cancelación (M·**1** = p·e₀), cuyo error absoluto se propaga a los pasos siguientes, y este capítulo no deriva esa
+propagación. En el rango probado (p ≤ 101, k ≤ 9) la prueba exige error relativo ≤ 10⁻⁹ en
 el módulo y pasa (§2.4).
 
 ### 2.4 Pruebas
 
 | Propiedad | Prueba | Rango y tolerancia |
 |---|---|---|
-| Transferencia = fuerza bruta | `TestChainTransferMatchesBruteForce` (`tejido/cadena_test.go:48-63`), aserción en `tejido/cadena_test.go:52-55` | p ∈ {5, 7}, k = 2 … 4, h = 1 … p − 1; error absoluto ≤ 10⁻⁸ contra `bruteSuma` con `camino`. |
-| \|S_k(h)\| = p^(k/2) (k par), p^((k+1)/2) (k impar) | `TestEveryLinkCancelsSqrtP` (`tejido/cadena_test.go:67-83`) | p ∈ {11, 101}, k = 2 … 9, h ∈ {1, 2, p − 1}; error relativo ≤ 10⁻⁹ (`tejido/cadena_test.go:77`). Pre-registrada. |
+| Transferencia = fuerza bruta (valor complejo, incluida la fase) | `TestChainTransferMatchesBruteForce`, etiqueta V1 (`tejido/cadena_test.go:47-63`), aserción en `tejido/cadena_test.go:52-55` | p ∈ {5, 7}, k = 2 … 4, h = 1 … p − 1; \|got − want\| ≤ 10⁻⁸ sobre el complejo (`tejido/cadena_test.go:53`) contra `bruteSuma` con `camino`. |
+| \|S_k(h)\| = p^(k/2) (k par), p^((k+1)/2) (k impar) | `TestEveryLinkCancelsSqrtP`, etiqueta V2 (`tejido/cadena_test.go:65-83`) | p ∈ {11, 101}, k = 2 … 9, h ∈ {1, 2, p − 1}; error relativo ≤ 10⁻⁹ en el módulo (`tejido/cadena_test.go:77`); la fase no se comprueba. Pre-registrada. |
+
+Las etiquetas V1 … V4 y CONTROL de los comentarios de la batería (`tejido/cadena_test.go:47`, `:65`, `:85`, `:98`,
+`:113`) son propias de la batería; H2 enuncia sus veredictos pre-registrados sin esas etiquetas
+(`docs/HALLAZGOS.md:112-114`), y la correspondencia la establece este capítulo por contenido. Sólo V2, CONTROL y V4
+están marcadas como pre-registradas en el comentario; V1 (`tejido/cadena_test.go:47`) y V3
+(`tejido/cadena_test.go:98`) no.
 
 El oráculo de fuerza bruta `bruteSuma` (`tejido/cadena_test.go:10-29`) recorre F_p^k con un contador mixto
 (`tejido/cadena_test.go:16-24`), reduce h·Q(x) a [0, p) con `((h*forma(x))%p + p) % p` (`tejido/cadena_test.go:14`) y
@@ -175,7 +192,7 @@ referencia son `camino` (`tejido/cadena_test.go:31-37`) y `estrella` (`tejido/ca
 
 **Resultado medido citado.** Con p = 101 y h = 1, |S| camino / p^k vale 9,9·10⁻³ (k = 2, 3), 9,8·10⁻⁵ (k = 4, 5),
 9,7·10⁻⁷ (k = 6, 7) y 9,6·10⁻⁹ (k = 8, 9) (H2, `docs/HALLAZGOS.md:103-110`), producido por
-`cmd/tejido/main.go:118-125`. Los veredictos pre-registrados se dan por cumplidos a 10⁻⁹ en p = 11 y 101, k = 2 … 9
+`cmd/tejido/main.go:122-128`. Los veredictos pre-registrados se dan por cumplidos a 10⁻⁹ en p = 11 y 101, k = 2 … 9
 (H2, `docs/HALLAZGOS.md:112-114`).
 
 ---
@@ -187,6 +204,7 @@ referencia son `camino` (`tejido/cadena_test.go:31-37`) y `estrella` (`tejido/ca
 `func SumaEstrella(p, k, h int) complex128` (`tejido/cadena.go:54`). Devuelve T_k(h). Mismas precondiciones sobre p y h
 que `SumaCadena` (§2.2), por el mismo índice `(h*x1%p*y)%p` (`tejido/cadena.go:60`). k ≥ 1: con k = 1 la potencia
 es `cmplx.Pow(inner, 0)`, que vale 1 para todo `inner` (incluido 0), y el resultado es p, correcto para R_1 ≡ 0.
+Ni k = 1 ni h ≥ p ni h ≡ 0 (mod p) tienen prueba.
 
 ### 3.2 Algoritmo
 
@@ -208,7 +226,10 @@ resume en una potencia, no en una cadena de productos.
 | Propiedad | Prueba | Rango y tolerancia |
 |---|---|---|
 | Fórmula de potencia = fuerza bruta | `TestChainTransferMatchesBruteForce`, aserción en `tejido/cadena_test.go:56-59` | p ∈ {5, 7}, k = 2 … 4, h = 1 … p − 1; error absoluto ≤ 10⁻⁸ contra `bruteSuma` con `estrella`. |
-| \|T_k(1)\| = p^(k−1) (control) | `TestStarCancelsOnlyOnce` (`tejido/cadena_test.go:87-96`) | p = 101, k = 2 … 9, h = 1; error relativo ≤ 10⁻⁹ (`tejido/cadena_test.go:92`). Pre-registrada. |
+| \|T_k(1)\| = p^(k−1) (control) | `TestStarCancelsOnlyOnce`, etiqueta CONTROL (`tejido/cadena_test.go:85-96`) | p = 101, k = 2 … 9, sólo h = 1; error relativo ≤ 10⁻⁹ en el módulo (`tejido/cadena_test.go:92`). Pre-registrada. |
+
+La independencia de h de T_k(h) sólo se comprueba en V1 (p ≤ 7, k ≤ 4); en p = 101 la afirmación "T_k(h) = p^(k−1)
+para todo h ≢ 0" no tiene cobertura más allá de h = 1.
 
 **Resultado medido citado.** |S| estrella / p^k = 9,9·10⁻³ para todo k = 2 … 9 con p = 101 (H2,
 `docs/HALLAZGOS.md:105-110`; "cancela una vez y nunca más", `docs/HALLAZGOS.md:113-114`).
@@ -224,7 +245,7 @@ con Q_k(x) ≡ 0 (mod p). No usa sumas exponenciales ni números de punto flotan
 (`tejido/cadena.go:67-69`).
 
 Precondiciones (no verificadas): p ≥ 1, L ≥ 0, k ≥ 1. L puede superar p (la caja se toma en los enteros y se reduce
-mod p). El conteo cabe en int64 mientras L^k < 2⁶³; los índices s + a·b deben caber en `int`.
+mod p); este caso, L = 0 y k = 1 no tienen prueba (la batería usa 1 ≤ L ≤ p y k ≥ 2). El conteo cabe en int64 mientras L^k < 2⁶³; los índices s + a·b deben caber en `int`.
 
 ### 4.2 Algoritmo (programación dinámica sobre la cadena)
 
@@ -242,7 +263,8 @@ de grupo ℤ[ℤ/p] en lugar de caracteres.
 
 **Complejidad.** Tiempo O(k·L²·p) en el peor caso (para cada paso, L·p celdas origen por L destinos; el salto de
 celdas nulas en `tejido/cadena.go:83-85` sólo poda), coincidente con lo que declara H2 (`docs/HALLAZGOS.md:137-138`).
-Memoria Θ(L·p) enteros de 64 bits por tabla, dos tablas vivas a la vez. Exacto y determinista.
+Memoria Θ(L·p) enteros de 64 bits por tabla, dos tablas vivas a la vez; como cada paso asigna una tabla nueva de
+L × p (`tejido/cadena.go:77-80`), el total asignado es Θ(k·L·p) y lo recoge el recolector. Exacto y determinista.
 
 ### 4.3 Uso como verificador del término de error
 
@@ -252,16 +274,18 @@ Con L = p, p·N − p^k = (p − 1)·p^⌈k/2⌉ (§1.3). Con L < p, el error p�
 
 | Propiedad | Prueba | Rango y tolerancia |
 |---|---|---|
-| "Sólo el signo": p·N = p^k + ε·(p − 1)·p^(k/2), \|ε\| = 1 | `TestZeroCountIsMainTermPlusSign` (`tejido/cadena_test.go:100-111`) | p ∈ {11, 31}, k ∈ {2, 4, 6, 8}, L = p; \| \|ε\| − 1 \| ≤ 10⁻⁹ (`tejido/cadena_test.go:106`). ε se calcula en float64 (`tejido/cadena_test.go:104-105`). |
-| Cota de la cadena en cajas | `TestBoxCountObeysChainBound` (`tejido/cadena_test.go:115-127`) | p = 101, k = 2 … 7, L ∈ {5, 10, 20, 40, 101}; error ≤ cota·(1 + 10⁻¹²) (`tejido/cadena_test.go:122`). Pre-registrada. |
+| "Sólo el signo": p·N = p^k + ε·(p − 1)·p^(k/2), \|ε\| = 1 | `TestZeroCountIsMainTermPlusSign`, etiqueta V3 (`tejido/cadena_test.go:98-111`) | p ∈ {11, 31}, k ∈ {2, 4, 6, 8}, L = p; \| \|ε\| − 1 \| ≤ 10⁻⁹ (`tejido/cadena_test.go:106`). ε se calcula en float64 (`tejido/cadena_test.go:104-105`). No marcada como pre-registrada. |
+| Cota de la cadena en cajas | `TestBoxCountObeysChainBound`, etiqueta V4 (`tejido/cadena_test.go:113-127`) | p = 101, k = 2 … 7, L ∈ {5, 10, 20, 40, 101}; error ≤ cota·(1 + 10⁻¹²) (`tejido/cadena_test.go:122`). Pre-registrada. |
 
 Observación: la prueba del signo fija |ε| = 1, no el signo. El valor ε = +1 exacto (p = 31, k = 2 … 8) es un resultado
-medido de H2 (`docs/HALLAZGOS.md:117-119`), producido por `cmd/tejido/main.go:126-131`, y coincide con la derivación
+medido de H2 (`docs/HALLAZGOS.md:117-119`), producido por `cmd/tejido/main.go:129-134`, y coincide con la derivación
 de §1.3.
 
-**Resultados medidos citados.** La cota de la cadena se cumple en todos los casos probados; en p = 1009 el error
-relativo |p·N/L^k − 1| baja con L y con k, por ejemplo con L = 128 vale 6,9 para k = 3 y 1,6·10⁻⁴ para k = 6, con la
-misma escalera par/impar (H2, `docs/HALLAZGOS.md:120-125`; tabla producida por `cmd/tejido/main.go:132-142`). La
+**Resultados medidos citados.** La cota de la cadena se cumple en todos los casos de `TestBoxCountObeysChainBound`
+(p = 101). El programa recorre además p = 1009 con L ∈ {16, 32, 64, 128} y k = 3 … 7 (`cmd/tejido/main.go:138-140`),
+pero sólo imprime el error relativo |p·N/L^k − 1|, sin comprobar la cota: en esa tabla no hay aserción. El error
+relativo baja con L y con k, por ejemplo con L = 128 vale 6,9 para k = 3 y 1,6·10⁻⁴ para k = 6, con la misma escalera
+par/impar (H2, `docs/HALLAZGOS.md:120-125`; tabla producida por `cmd/tejido/main.go:135-145`). La
 corrida completa del piso 4 tarda alrededor de un minuto (`docs/HALLAZGOS.md:137-138`).
 
 ---
@@ -295,14 +319,14 @@ k ≥ 2, θ(k) > ½ y θ(k) → ½ cuando k → ∞.
 
 Historia registrada: la primera versión de esta prueba exigía 0,5 ± 10⁻³ en k = 1001 y falló, porque el valor exacto es
 0,5 + 1/1000; se reemplazó por la identidad exacta (H2, `docs/HALLAZGOS.md:133-135`). El programa imprime θ para
-k ∈ {3, 5, 10, 100, 1000} (`cmd/tejido/main.go:143-147`).
+k ∈ {3, 5, 10, 100, 1000} (`cmd/tejido/main.go:146-150`).
 
 ---
 
 ## 6. Reproducción
 
 - Pruebas: `go test ./tejido -run 'Chain|Link|Star|ZeroCount|BoxCount|Threshold'`.
-- Tablas de H2: `go run ./cmd/tejido`, sección "4. LA CADENA" (`cmd/tejido/main.go:118-147`).
+- Tablas de H2: `go run ./cmd/tejido`, sección "4. LA CADENA" (`cmd/tejido/main.go:121-150`).
 
 Todo es determinista: no hay semillas ni sorteos en este piso.
 
@@ -315,14 +339,20 @@ Todo es determinista: no hay semillas ni sorteos en este piso.
    suma (o el conteo) que corresponde a ℤ/p.
 2. **h negativo provoca pánico** en `SumaCadena` y `SumaEstrella` (índice negativo, `tejido/cadena.go:40`,
    `tejido/cadena.go:60`). Los llamadores deben pasar h ≥ 0.
-3. **k ≤ 0 no está tratado.** `SumaCadena` y `SumaEstrella` devuelven p (la estrella, además, evalúa potencias con
-   exponente negativo); `ContarCerosCaja` devuelve L; `ExponenteUmbral(1)` devuelve +Inf. Ninguno de esos valores tiene
-   sentido para k ≤ 0.
-4. **La fase no se prueba.** Las pruebas verifican |S_k(h)| y |T_k(h)|, no que S_k(h) = p^⌈k/2⌉ sea real positivo; y
-   la prueba del signo exige |ε| = 1, no ε = +1. El valor ε = +1 sólo consta como medición de H2 (p = 31) y como
+3. **k ≤ 0 no está tratado.** Para k ≤ 0, `SumaCadena` devuelve p. `SumaEstrella` devuelve basura numérica de
+   magnitud enorme, potencialmente ±Inf: cada x₁ ≠ 0 aporta (ruido de redondeo de `inner`)^(k−1) con exponente
+   negativo (`tejido/cadena.go:62`), y si `inner` diera exactamente 0 la potencia sería Inf. `ContarCerosCaja` devuelve
+   L. `ExponenteUmbral` devuelve (k + 1)/(2(k − 1)) ≤ 0, por ejemplo −0,5 con k = 0, sin pánico ni señal de error, un
+   valor que pasaría por un umbral válido. Aparte, `ExponenteUmbral(1)` devuelve +Inf (división por 0.0). Ninguno de
+   estos casos tiene prueba.
+4. **La fase sólo se prueba en el rango chico.** El valor complejo (fase incluida) de S_k(h) y T_k(h) se verifica contra
+   fuerza bruta en p ∈ {5, 7}, k ≤ 4 (V1). V2 y la prueba de la estrella sólo verifican el módulo en p = 11, 101,
+   k ≤ 9; en ese rango la fase queda sin prueba, y el valor cerrado p^⌈k/2⌉ no se compara nunca como complejo. La
+   prueba del signo exige |ε| = 1, no ε = +1; el valor ε = +1 sólo consta como medición de H2 (p = 31) y como
    derivación de este capítulo.
 5. **Rango probado limitado.** Primos 5, 7, 11, 31, 101 en pruebas y 1009 en el programa; k ≤ 9 para las sumas y
-   k ≤ 8 para los conteos. Fuera de ese rango el error numérico de `SumaCadena` crece como O(k·p·u) y no se midió.
+   k ≤ 8 para los conteos. Fuera de ese rango el error numérico de `SumaCadena` no se midió; la estimación O(k·p·u) de §2.3 es
+   criterio, no medición.
 6. **Costo no optimizado.** `SumaCadena` es Θ(k·p²) aunque M sea una DFT; `ContarCerosCaja` es O(k·L²·p) y su memoria
    Θ(L·p) por tabla limita p y L grandes (H2 registra alrededor de un minuto para el piso completo).
 7. **Cota sólo como condición suficiente.** `ExponenteUmbral` reemplaza p − 1 por p; el umbral real es ligeramente
