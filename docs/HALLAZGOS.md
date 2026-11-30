@@ -458,3 +458,11 @@ físicamente otro hilo en cada circuito. La afirmación correcta es más chica:
 no pase por donde se inyecta la señal.** Con un pulso recortado lejos de la
 zona, la pureza coincide punto por punto a 10⁻⁹, y el control confirma que
 los hilos sí eran distintos.
+
+**El sonido del reloj igualándose** ([sonido-reloj.wav](sonido-reloj.wav)).
+Una nota por cara (1 Do, 2 Re, 4 Mi, 8 Sol, 7 La, 5 Do agudo; las notas son
+elección de gusto, no medición), cada una con amplitud igual a la raíz de la
+fracción de energía medida en su cara, de t = 0 a t = 450 comprimido en 9
+segundos. Se oye una nota sola, después Re y Do agudo, después Mi y La, al
+final Sol, y termina en un acorde parejo. Es una sonificación de los datos
+medidos, no el voltaje del circuito.

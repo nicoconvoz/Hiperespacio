@@ -93,6 +93,8 @@ func pisoCircuito() {
 	os.WriteFile("docs/circuito-espectro.svg", []byte(laminaEspectro(espectros, nombres)), 0o644)
 	fmt.Println("  laminas: docs/circuito-color.svg (y .png), docs/circuito-espectro.svg")
 
+	sonidoReloj("docs/sonido-reloj.wav")
+
 	// ---- the sound ----
 	// 1 time unit = 1 ms, so the circuit's band (up to 0.45 cycles per unit)
 	// lands below 450 Hz; one sample per step of dt = 0.125 gives 8000 Hz.
