@@ -346,3 +346,79 @@ ve de cerca, que se oye desde lejos, con una puerta de un solo sentido desde
 la tercera dimensión, y cuya cantidad de remolinos la decide la base.
 
 **Reproducir:** `go run ./cmd/tejido -piso 7` y `go run ./cmd/tejido -piso 8`.
+
+---
+
+## H7 — El circuito del Siete: qué nace, de qué color y con qué forma
+
+**La idea del capitán.** «¿Cómo podemos crear un circuito que genere el
+vórtice? Simulá todo, lo más exacto que puedas, y veamos qué nace, qué color y
+qué forma hay en él.»
+
+**El circuito.** Una red LC real: un plano periódico de cruces unidos por
+cables de 9 hilos (las caras del reloj del Siete). Cada tramo de hilo es una
+bobina L₀ = 10 µH y cada punta un capacitor C₀ = 1 nF a tierra; la frecuencia
+natural es 1/(2π√(L₀C₀)) = 1,5915 MHz. Sobre el corte el cable va cruzado: el
+hilo r entra al hilo 2r. Nada más está torcido. Circuito ideal, sin pérdidas,
+en el plano (en 3D la dirección del núcleo solo suma un término separado).
+
+**La sorpresa de la matemática.** Como el corte solo permuta hilos, el
+circuito se desarma **exacto** en 9 circuitos simples: el plano atravesado por
+un flujo de Aharonov-Bohm de 0, 1/6, 2/6, 3/6, 4/6 y 5/6 de vuelta (el anillo
+1-2-4-8-7-5), 0 y ½ (la cárcel 3-6) y 0 (el 9). **El vórtice del Siete son
+seis vórtices superpuestos.**
+
+**Controles, todos cumplidos:**
+- El espectro del circuito entero y la unión de los 9 sectores coinciden
+  **valor por valor** a 10⁻⁹: dos caminos independientes.
+- El flujo **corre las frecuencias** aunque ningún tramo esté torcido, y el
+  flujo k/6 suena idéntico a (6 − k)/6 (inversión del tiempo).
+- **Solo importa la topología:** mover el corte por otro camino con las mismas
+  puntas deja todas las frecuencias iguales.
+- En el tiempo, la energía se conserva (integrador simpléctico) y **la suma de
+  los 9 hilos repite exacto al circuito sin vórtice**: es su sombra plana.
+
+**Lo que nació, 1 — un tono mínimo.** Sin vórtice, el circuito tiene una
+resonancia en 0 (una carga pareja que no oscila). Con flujo, **ese piso se
+levanta**: la frecuencia más baja pasa a 0,083 MHz (flujo 1/6), 0,150 (2/6) y
+0,182 (½). El vórtice le impone al circuito una nota mínima: no deja que la
+carga se reparta pareja alrededor suyo. Y el cuádruple 0,4155 MHz del plano se
+abre en cuatro rayas distintas. (Es independiente de dónde esté el conector.)
+
+**Lo que nació, 2 — el color, en el orden del reloj.** Un pulso en el hilo 1
+a la izquierda del núcleo. Fracción de la energía por cara:
+
+| tiempo | 1 | 2 | 4 | 8 | 7 | 5 | cárcel |
+|---|---|---|---|---|---|---|---|
+| 10 | 0,996 | 0,002 | 0 | 0 | 0 | 0,002 | 0 exacto |
+| 45 | 0,954 | 0,026 | 0,0001 | 0 | 0 | 0,021 | 0 exacto |
+| 70 | 0,677 | 0,163 | 0,002 | 0 | 0,002 | 0,156 | 0 exacto |
+| 120 | 0,486 | 0,222 | 0,038 | 0,001 | 0,037 | 0,215 | 0 exacto |
+
+Las caras se encienden **por distancia en el reloj**: primero el 1; después el
+2 y el 5 (una vuelta en cada sentido); después el 4 y el 7; al final el 8. La
+cárcel queda en cero exacto: la puerta desde el anillo no existe.
+
+**Lo que nació, 3 — la forma.** En la lámina
+([circuito-color.png](circuito-color.png)), cada punto lleva el color del hilo
+que más energía tiene (1 rojo, 2 amarillo, 4 verde, 8 celeste, 7 azul,
+5 magenta). Un anillo rojo se expande; al rozar el núcleo nacen bordes
+amarillos arriba del corte y magenta abajo; a t = 70 **el vórtice parte el
+espacio en dos lóbulos de color**, amarillo arriba y magenta abajo; a t = 120
+aparecen islas verdes y azules, la segunda vuelta del reloj.
+
+**Lo honesto sobre el color.** Qué color tiene cada punto depende de dónde
+está soldado el conector cruzado: moverlo cambia los lóbulos de lugar (es la
+libertad de gauge). Lo que no depende de eso es el espectro, el tono mínimo,
+el orden en que se encienden las caras y que una vuelta lleve el 1 al 2. En un
+circuito de verdad, con el conector en un lugar fijo, los colores sí se
+pueden medir hilo por hilo.
+
+**El sonido.** Tres segundos de lo que oye un punto del hilo 1, con vórtice
+([sonido-con-vortice.wav](sonido-con-vortice.wav)) y sin vórtice
+([sonido-sin-vortice.wav](sonido-sin-vortice.wav)). Escala: 1 unidad de tiempo
+del circuito = 1 ms, así la banda del circuito cae debajo de 450 Hz. Solo se
+aplicó un fundido de 30 ms en los bordes para evitar el chasquido.
+
+**Reproducir:** `go run ./cmd/tejido -piso 9` (unos 35 segundos; escribe las
+láminas y los sonidos en `docs/`).

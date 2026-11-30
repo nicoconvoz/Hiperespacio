@@ -1,14 +1,14 @@
 // Command tejido weaves the captain's flash - "join dimension-0 points in
 // series and parallel" - on three floors, each measured:
 //
-//	1. THE BASEMENT (F1): parallel adds counts, series multiplies them. Points
-//	   alone never weave dimension; a thread (the line, count q) is needed.
-//	2. THE FABRIC THAT EXISTS: E x E over every good island p <= 3000. The
-//	   crossing matrix of fibres, diagonal and Frobenius graph has exactly one
-//	   positive direction (Hodge index), and Hasse follows.
-//	3. THE SHADOW OF THE MISSING FABRIC: Weil's positivity form for zeta, built
-//	   from the primes alone on Gaussian bumps, judged against known zeros,
-//	   with two controls - an escaped quartet and Cramer decoy primes.
+//  1. THE BASEMENT (F1): parallel adds counts, series multiplies them. Points
+//     alone never weave dimension; a thread (the line, count q) is needed.
+//  2. THE FABRIC THAT EXISTS: E x E over every good island p <= 3000. The
+//     crossing matrix of fibres, diagonal and Frobenius graph has exactly one
+//     positive direction (Hodge index), and Hasse follows.
+//  3. THE SHADOW OF THE MISSING FABRIC: Weil's positivity form for zeta, built
+//     from the primes alone on Gaussian bumps, judged against known zeros,
+//     with two controls - an escaped quartet and Cramer decoy primes.
 //
 // Reproduce: go run ./cmd/tejido      (one floor: go run ./cmd/tejido -piso 8)
 package main
@@ -30,7 +30,7 @@ var ceros = []float64{
 }
 
 func main() {
-	piso := flag.Int("piso", 0, "corre solo ese piso (6, 7 u 8); 0 = todo el edificio")
+	piso := flag.Int("piso", 0, "corre solo ese piso (6 a 9); 0 = todo el edificio")
 	flag.Parse()
 	switch *piso {
 	case 6:
@@ -41,6 +41,9 @@ func main() {
 		return
 	case 8:
 		pisoVortice()
+		return
+	case 9:
+		pisoCircuito()
 		return
 	}
 	fmt.Println("== 1. EL SOTANO: serie y paralelo sobre F1 ==")
@@ -174,4 +177,5 @@ func main() {
 	pisoMurcielago()
 	pisoNudo()
 	pisoVortice()
+	pisoCircuito()
 }
