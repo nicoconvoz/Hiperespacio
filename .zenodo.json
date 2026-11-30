@@ -1,0 +1,32 @@
+{
+  "title": "Hiperespacio: tejer dimensiones uniendo puntos de dimensión 0",
+  "description": "<p>Hiperespacio is a small laboratory, written in pure Go with no dependencies, around one question: can dimensions be woven by joining dimension-0 points in series and in parallel? Six floors, each measured with pre-registered verdicts and controls: the field with one element (points alone never weave dimension), Weil's surface E x E over 427 finite fields (Hodge index), Weil positivity for zeta built from the primes alone (with escaped-zero and Cramér controls), the path quadric as a chain of transfer matrices (a toy of the central trick of Alpöge's announced proof), a three-dimensional organism whose spectral dimension is measured and whose folds are chosen by a Venn word, and a bat that maps hidden folds by echo. It publishes measurements of known mathematics organised around an original idea; it does not prove the Riemann Hypothesis. Failed predictions are kept in the record with their cause. Documentation is in Spanish.</p><p>Hiperespacio es un laboratorio chico, en Go puro y sin dependencias, alrededor de una pregunta: ¿se pueden tejer dimensiones uniendo puntos de dimensión 0 en serie y en paralelo? Seis pisos medidos, con veredictos pre-registrados y controles. No demuestra la Hipótesis de Riemann.</p>",
+  "upload_type": "software",
+  "version": "1.0.0",
+  "creators": [
+    {
+      "name": "Astorga, Nicolás"
+    }
+  ],
+  "license": "Apache-2.0",
+  "keywords": [
+    "field with one element",
+    "Weil conjectures",
+    "Hodge index",
+    "Weil positivity",
+    "explicit formula",
+    "Riemann hypothesis",
+    "path quadric",
+    "Gauss sums",
+    "transfer matrix",
+    "spectral dimension",
+    "Kaluza-Klein",
+    "small-world networks",
+    "Venn diagram",
+    "echolocation",
+    "pre-registration",
+    "reproducible research"
+  ],
+  "language": "spa",
+  "notes": "Contacto: ingenieriaaplicada@opendoors.com.ar"
+}

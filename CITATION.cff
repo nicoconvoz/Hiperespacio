@@ -1,0 +1,27 @@
+cff-version: 1.2.0
+message: "Si usás este laboratorio, citalo así."
+title: "Hiperespacio: tejer dimensiones uniendo puntos de dimensión 0"
+abstract: >-
+  Un laboratorio en Go puro, sin dependencias, alrededor de una pregunta: ¿se
+  pueden tejer dimensiones uniendo puntos de dimensión 0 en serie y en
+  paralelo? Seis pisos medidos con veredictos pre-registrados y controles. No
+  demuestra la Hipótesis de Riemann; las predicciones fallidas quedan en el
+  registro con su causa.
+type: software
+authors:
+  - family-names: Astorga
+    given-names: "Nicolás"
+  - name: "Resources Open Doors S.A.S."
+license: Apache-2.0
+repository-code: "https://github.com/nicoconvoz/Hiperespacio"
+url: "https://nicoconvoz.github.io/Hiperespacio/"
+version: "1.0.0"
+date-released: "2026-11-30"
+keywords:
+  - field-with-one-element
+  - weil-conjectures
+  - riemann-hypothesis
+  - spectral-dimension
+  - echolocation
+  - reproducible-research
+  - go

@@ -1,5 +1,10 @@
 # Hiperespacio
 
+[![DOI](https://img.shields.io/badge/DOI-PENDIENTE100-1682D4.svg)](https://doi.org/PENDIENTE100)
+[![License: Apache 2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
+
+🌐 **[La página del laboratorio](https://nicoconvoz.github.io/Hiperespacio/)** · 📒 **[Los hallazgos, con números](docs/HALLAZGOS.md)**
+
 Un laboratorio sobre una pregunta: **¿se pueden tejer dimensiones uniendo
 puntos de dimensión 0 en serie y en paralelo?**
 
@@ -41,6 +46,13 @@ piso está medida en una ventana finita, y en esa ventana ya se sabe que los
 ceros están sobre la recta crítica: lo que el experimento muestra es que los
 primos verdaderos, sin mirar ningún cero, reproducen esa positividad, y que
 un modelo aleatorio con la misma densidad no lo hace.
+
+## Citar
+
+```
+Nicolás Astorga y Resources Open Doors S.A.S., "Hiperespacio", v1.0.0, 2026.
+https://doi.org/PENDIENTE100
+```
 
 ## Licencia
 

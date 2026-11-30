@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hiperespacio — tejer dimensiones uniendo puntos de dimensión 0</title>
+<meta name="description" content="Un laboratorio en Go puro: seis pisos medidos, del cuerpo de un elemento al murciélago que oye los pliegues de un organismo.">
+<style>
+  :root { --fondo:#0b1526; --tinta:#dce8f7; --tenue:#8fa8c7; --oro:#ffd166; --verde:#7fd7a8; --azul:#7fb2ff; --linea:#1d3a63; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--fondo); color:var(--tinta); font-family:Georgia,serif; line-height:1.65; }
+  main { max-width:880px; margin:0 auto; padding:48px 22px 64px; }
+  h1 { color:var(--oro); font-size:34px; margin:0 0 6px; font-weight:normal; }
+  h2 { color:var(--oro); font-size:22px; font-weight:normal; margin:44px 0 10px; border-bottom:1px solid var(--linea); padding-bottom:6px; }
+  .sub { color:var(--tenue); font-size:18px; margin:0 0 22px; }
+  a { color:var(--azul); }
+  code { font-family:Consolas,monospace; color:var(--verde); font-size:14px; }
+  pre { background:#081020; border:1px solid var(--linea); border-radius:10px; padding:14px 18px; overflow-x:auto; }
+  .chips a { display:inline-block; margin:0 8px 8px 0; padding:6px 14px; border:1px solid var(--linea); border-radius:999px; text-decoration:none; font-size:15px; }
+  .piso { border:1px solid var(--linea); border-radius:12px; padding:16px 20px; margin:14px 0; }
+  .piso h3 { margin:0 0 6px; font-weight:normal; color:var(--verde); font-size:18px; }
+  .piso p { margin:6px 0; }
+  .dato { color:var(--oro); }
+  figure { margin:22px 0; }
+  figure img { width:100%; border:1px solid var(--linea); border-radius:10px; background:#0b1526; }
+  figcaption { color:var(--tenue); font-size:14px; margin-top:6px; }
+  .aviso { border-left:3px solid var(--oro); padding:8px 16px; color:var(--tenue); }
+  footer { color:var(--tenue); font-size:14px; margin-top:48px; border-top:1px solid var(--linea); padding-top:14px; }
+</style>
+</head>
+<body>
+<main>
+<h1>Hiperespacio</h1>
+<p class="sub">¿Se pueden tejer dimensiones uniendo puntos de dimensión 0 en serie y en paralelo?</p>
+
+<div class="chips">
+  <a href="https://github.com/nicoconvoz/Hiperespacio">Código en GitHub</a>
+  <a href="https://github.com/nicoconvoz/Hiperespacio/blob/main/docs/HALLAZGOS.md">Los hallazgos, con números</a>
+  <a href="https://doi.org/PENDIENTE100">DOI: PENDIENTE100</a>
+</div>
+
+<p>La idea parte del «sótano» del Laboratorio Diosyunalma: la dimensión 0 como el cuerpo de un
+elemento, F₁, donde la nada y el algo se funden. Hiperespacio la lleva seis pisos más arriba y
+mide cada uno, con veredictos escritos antes de correr y controles que pueden fallar. Cuando una
+predicción falló, quedó en el registro con su causa.</p>
+
+<h2>Los pisos</h2>
+
+<div class="piso"><h3>1 · El sótano (F₁)</h3>
+<p>Paralelo suma conteos, serie los multiplica. <span class="dato">Los puntos solos nunca tejen dimensión:</span> veinte rondas de tejido dan tres millones de puntos y dimensión 0. Hace falta un hilo, la recta.</p></div>
+
+<div class="piso"><h3>2 · La tela que existe</h3>
+<p>La superficie E × E de Weil sobre cada cuerpo finito: <span class="dato">427 de 427 islas</span> con una sola dirección positiva (índice de Hodge), de donde sale la cota de Hasse.</p></div>
+
+<div class="piso"><h3>3 · La sombra de la tela para ℤ</h3>
+<p>La positividad de Weil armada <span class="dato">solo con primos</span>, sin mirar ningún cero: coincide con los ceros a 8 × 10⁻¹⁰. Un cero fugado la hunde a −0,41 y primos falsos de Cramér la rompen en 20 de 20 sorteos.</p></div>
+
+<div class="piso"><h3>4 · La cadena</h3>
+<p>La cuádrica camino como producto de matrices de transferencia, modelo de juguete del truco central del anuncio de Alpöge (noviembre de 2026). <span class="dato">La serie cancela √p por eslabón; el paralelo, una sola vez.</span> El umbral es p^(½ + 1/(k−1)): el ½ aparece al final de la cadena.</p></div>
+
+<div class="piso"><h3>5 · El organismo</h3>
+<p>Un cubo tridimensional con capas superpuestas y puentes elegidos por la palabra Venn de Janax. La dimensión no se declara: la mide un caminante. <span class="dato">Una cuarta dirección compacta se ve de cerca y desaparece de lejos.</span> Sin región común, las capas no se tocan nunca: fuga cero exacto.</p></div>
+
+<div class="piso"><h3>6 · El murciélago</h3>
+<p>El murciélago de los primos vuela dentro del organismo y oye sus pliegues escondidos: el primer eco vuelve en exactamente 2·máx(d, 1). Desde una altura ve 6 de 12 (eclipse); <span class="dato">volando a tres alturas, 12 de 12 en su lugar y cero falsos.</span></p></div>
+
+<figure>
+  <img src="mapa-murcielago.svg" alt="Mapa de los pliegues del organismo oído por eco desde tres alturas">
+  <figcaption>El mapa del murciélago: distancia al pliegue más cercano medida por el primer eco, desde tres alturas. Anillo: pliegue real, con su altura. Punto: pliegue hallado.</figcaption>
+</figure>
+
+<h2>Correr</h2>
+<pre><code>git clone https://github.com/nicoconvoz/Hiperespacio
+cd Hiperespacio
+go test ./...          # los tests de todos los pisos
+go run ./cmd/tejido    # el experimento completo, en un par de minutos</code></pre>
+<p>Sin dependencias: solo la biblioteca estándar de Go.</p>
+
+<h2>Qué afirma y qué no</h2>
+<p class="aviso">Hiperespacio publica mediciones de matemática conocida organizadas alrededor de una
+idea original. <b>No demuestra la Hipótesis de Riemann</b> ni verifica la prueba anunciada por
+Alpöge. Las dimensiones del organismo son las que percibe un caminante en una red, no dimensiones
+físicas nuevas.</p>
+
+<h2>Citar</h2>
+<pre><code>Nicolás Astorga y Resources Open Doors S.A.S., "Hiperespacio", v1.0.0, 2026.
+https://doi.org/PENDIENTE100</code></pre>
+
+<footer>
+  Licencia <a href="https://github.com/nicoconvoz/Hiperespacio/blob/main/LICENSE">Apache 2.0</a> ·
+  Copyright 2026 Nicolás Astorga y Resources Open Doors S.A.S. ·
+  Contacto: <a href="mailto:ingenieriaaplicada@opendoors.com.ar">ingenieriaaplicada@opendoors.com.ar</a>
+</footer>
+</main>
+</body>
+</html>
