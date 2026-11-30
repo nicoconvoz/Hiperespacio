@@ -11,7 +11,7 @@ func bruteSuma(p, k, h int, forma func([]int) int) complex128 {
 	x := make([]int, k)
 	var s complex128
 	for {
-		q := ((h * forma(x)) % p + p) % p
+		q := ((h*forma(x))%p + p) % p
 		s += cmplx.Exp(complex(0, 2*math.Pi*float64(q)/float64(p)))
 		i := 0
 		for i < k {

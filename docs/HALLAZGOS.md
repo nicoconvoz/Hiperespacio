@@ -200,3 +200,58 @@ organismo del capitán, **la dimensión depende de la escala y de los pliegues**
 y que la palabra Venn es un lenguaje suficiente para decidir dónde se dobla.
 
 **Reproducir:** `go run ./cmd/tejido` (el piso 5 tarda unos segundos).
+
+---
+
+## H4 — El murciélago: el mapa de los pliegues, oído por eco
+
+**La idea del capitán.** Su murciélago de los números primos (Diosyunalma,
+Hallazgo 157) oye el espectro de zeta y reconstruye los primos sin mirar la
+recta. Ahora, con los pisos armados, el murciélago vuela dentro del organismo
+del piso 5 y traza el mapa de lo que ve, solo por eco.
+
+**A qué se parece en el oficio.** «¿Se puede oír la forma de un tambor?» (Kac,
+1966); sonar y multilateración; tomografía por tiempos de arribo.
+
+**El eco exacto.** El clic es un caminante perezoso nacido en el murciélago.
+El murciélago compara lo que vuelve en el organismo con pliegues contra su
+propio silencio (el mismo cuerpo sin pliegues). El caminante avanza un salto
+por paso, y un pliegue cambia la caminata donde la masa **sale** del sitio
+plegado, o sea en sus vecinos, un salto más cerca. Por eso el primer eco no
+nulo llega en exactamente **t = 2·máx(d, 1)**, con d los saltos al pliegue más
+cercano. Antes de eso, las dos cuentas hacen las mismas operaciones de punto
+flotante y la diferencia es cero exacto.
+
+- **Veredicto:** la ley se cumplió en los 343 lugares de un organismo de 7³,
+  sin una excepción.
+- **Un error del Doc, anotado.** La predicción original era 2d + 1. Se corrigió
+  antes de correr, al ver que el cambio nace en los vecinos del pliegue; por
+  la misma razón d = 0 y d = 1 suenan igual, y esa ambigüedad la resuelve la
+  forma del cono en el mapa.
+
+**El mapa.** Escuchando desde cada lugar de una rebanada, cada pliegue a
+altura h dibuja un cono de distancias con el pie en su columna. La forma del
+pie dice la altura: una cruz de cinco unos es un pliegue en la rebanada; un uno
+solo, a altura 1; un mínimo h ≥ 2, a altura h, y un eco extra desde arriba
+decide si es arriba o abajo.
+
+- **Desde una sola altura (z = 7): 6 de 12 pliegues, cero falsos.** Falló la
+  predicción pre-registrada (12 de 12). Los seis que faltaban estaban lejos de
+  la rebanada, y en su columna otro pliegue más cercano contestaba primero: un
+  **eclipse**. Desde un solo lugar cada eco cuenta solo lo más cercano.
+- **La regla general, no un parche: el murciélago vuela.** Escuchando desde
+  tres alturas (z = 2, 7, 12) y juntando lo visto: **12 de 12, en el lugar
+  exacto, cero falsos**, con 691 ecos para un cuerpo de 3.375 lugares.
+
+La lámina está en [mapa-murcielago.svg](mapa-murcielago.svg): las tres
+rebanadas escuchadas, cada pliegue real como un anillo con su altura y cada
+pliegue hallado como un punto.
+
+**Lectura honesta.** El murciélago necesita su silencio de referencia (el
+cuerpo sin pliegues) para saber qué es eco: en el mundo real eso equivale a
+conocer el organismo de base y buscar solo lo que cambió. Lo que muestra el
+experimento es que, con esa referencia, la geometría escondida se reconstruye
+exacta y barata, y que la sombra de un pliegue cercano se vence cambiando de
+punto de vista, no afinando el instrumento.
+
+**Reproducir:** `go run ./cmd/tejido` (escribe la lámina en `docs/`).

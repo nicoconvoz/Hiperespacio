@@ -198,8 +198,18 @@ func OrganismoVenn(base *Red, w PalabraVenn) *Red {
 			}
 		}
 	}
+	for _, k := range PlieguesVenn(base, w) {
+		r.unir(k, n+k)
+	}
+	return r
+}
+
+// PlieguesVenn lists the shared sites the Venn word delivers with their pair,
+// in delivery order: the folds of the organism.
+func PlieguesVenn(base *Red, w PalabraVenn) []int {
+	n := base.N()
 	if w.Regiones&VennComunes == 0 {
-		return r
+		return nil
 	}
 	claves := make([]int, n)
 	for i := range claves {
@@ -227,10 +237,7 @@ func OrganismoVenn(base *Red, w PalabraVenn) *Red {
 	if w.Cantidad > 0 && w.Cantidad < n {
 		claves = claves[:w.Cantidad]
 	}
-	for _, k := range claves {
-		r.unir(k, n+k)
-	}
-	return r
+	return claves
 }
 
 // Centro is the piece at (L/2, ..., L/2) of a torus base.

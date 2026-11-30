@@ -5,7 +5,7 @@ puntos de dimensión 0 en serie y en paralelo?**
 
 La idea parte del «sótano» del Laboratorio Diosyunalma (Hallazgo 165): la
 dimensión 0 como el cuerpo de un elemento, F₁, donde la nada y el algo se
-funden. Hiperespacio la lleva cinco pisos más arriba y mide cada uno.
+funden. Hiperespacio la lleva seis pisos más arriba y mide cada uno.
 
 ## Los pisos
 
@@ -16,6 +16,7 @@ funden. Hiperespacio la lleva cinco pisos más arriba y mide cada uno.
 | **3. La sombra de la tela para ℤ** | la forma de positividad de Weil, armada **solo con primos** | menor autovalor sobre 41 campanas gaussianas | positiva dentro del ruido (8 × 10⁻¹⁰); un cero fugado la hunde a −0,41; primos falsos de Cramér la rompen en 20 de 20 sorteos |
 | **4. La cadena** | la cuádrica camino x₁x₂ + x₂x₃ + ··· (serie) contra la estrella x₁(x₂ + ··· + xₖ) (paralelo), sobre F_p | la suma exponencial como producto de matrices de transferencia | **la serie cancela √p por eslabón, el paralelo una sola vez**; el umbral de las cajas es p^(½ + 1/(k−1)), que tiende a ½ |
 | **5. El organismo** | un cubo tridimensional con capas superpuestas y puentes, decididos por la palabra Venn de Janax | dimensión espectral con un caminante al azar | 1, 2 y 3 medidos; **una cuarta dirección compacta se ve de cerca y desaparece de lejos**; capas sin región común: fuga 0 exacto; la palabra Venn decide quién cruza |
+| **6. El murciélago** | el organismo con 12 pliegues escondidos | el primer eco de un caminante contra su propio silencio | el eco vuelve en exactamente 2·máx(d, 1); desde una altura ve 6 de 12 (eclipse); **volando a tres alturas, 12 de 12 en el lugar exacto y cero falsos** |
 
 El detalle, con números y controles, está en [docs/HALLAZGOS.md](docs/HALLAZGOS.md).
 

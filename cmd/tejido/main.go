@@ -157,4 +157,5 @@ func main() {
 	fmt.Println("  30 puentes, fuga a la otra capa en 10 pasos:   desde el centro    desde lejos")
 	fmt.Printf("    criterio cercania al centro              %.3e         %.3e\n", tejido.FugaACapa(cerca, b15.N(), c, 10), tejido.FugaACapa(cerca, b15.N(), 0, 10))
 	fmt.Printf("    criterio disperso                        %.3e         %.3e\n", tejido.FugaACapa(disp, b15.N(), c, 10), tejido.FugaACapa(disp, b15.N(), 0, 10))
+	pisoMurcielago()
 }
