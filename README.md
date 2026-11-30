@@ -1,0 +1,45 @@
+# Hiperespacio
+
+Un laboratorio sobre una pregunta: **¿se pueden tejer dimensiones uniendo
+puntos de dimensión 0 en serie y en paralelo?**
+
+La idea parte del «sótano» del Laboratorio Diosyunalma (Hallazgo 165): la
+dimensión 0 como el cuerpo de un elemento, F₁, donde la nada y el algo se
+funden. Hiperespacio la lleva tres pisos más arriba y mide cada uno.
+
+## Los tres pisos
+
+| Piso | Qué se teje | Qué se mide | Resultado |
+|---|---|---|---|
+| **1. El sótano (F₁)** | puntos en serie y en paralelo | conteos sobre F_q y su límite q → 1 | paralelo suma, serie multiplica; **los puntos solos nunca tejen dimensión**, hace falta un hilo (la recta) |
+| **2. La tela que existe** | la superficie E × E sobre cada F_p | índice de Hodge de fibras, diagonal y gráfico de Frobenius | **427 de 427 islas** con una sola dirección positiva; de ahí sale la cota de Hasse |
+| **3. La sombra de la tela para ℤ** | la forma de positividad de Weil, armada **solo con primos** | menor autovalor sobre 41 campanas gaussianas | positiva dentro del ruido (8 × 10⁻¹⁰); un cero fugado la hunde a −0,41; primos falsos de Cramér la rompen en 20 de 20 sorteos |
+
+El detalle, con números y controles, está en [docs/HALLAZGOS.md](docs/HALLAZGOS.md).
+
+## Correr
+
+```bash
+go test ./...          # los tests de los tres pisos
+go run ./cmd/tejido    # el experimento completo, en segundos
+```
+
+Sin dependencias: solo la biblioteca estándar de Go.
+
+## Qué afirma y qué no
+
+Hiperespacio publica **mediciones de matemática conocida** (F₁, la prueba de
+Weil para curvas, la positividad de Weil) organizadas alrededor de una idea
+original. **No demuestra la Hipótesis de Riemann.** La positividad del tercer
+piso está medida en una ventana finita, y en esa ventana ya se sabe que los
+ceros están sobre la recta crítica: lo que el experimento muestra es que los
+primos verdaderos, sin mirar ningún cero, reproducen esa positividad, y que
+un modelo aleatorio con la misma densidad no lo hace.
+
+## Licencia
+
+[Apache 2.0](LICENSE). Copyright 2026 Nicolás Astorga y Resources Open Doors S.A.S. (ver [NOTICE](NOTICE)).
+
+## Contacto
+
+[ingenieriaaplicada@opendoors.com.ar](mailto:ingenieriaaplicada@opendoors.com.ar)

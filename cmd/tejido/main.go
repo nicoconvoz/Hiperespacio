@@ -1,0 +1,100 @@
+// Command tejido weaves the captain's flash - "join dimension-0 points in
+// series and parallel" - on three floors, each measured:
+//
+//	1. THE BASEMENT (F1): parallel adds counts, series multiplies them. Points
+//	   alone never weave dimension; a thread (the line, count q) is needed.
+//	2. THE FABRIC THAT EXISTS: E x E over every good island p <= 3000. The
+//	   crossing matrix of fibres, diagonal and Frobenius graph has exactly one
+//	   positive direction (Hodge index), and Hasse follows.
+//	3. THE SHADOW OF THE MISSING FABRIC: Weil's positivity form for zeta, built
+//	   from the primes alone on Gaussian bumps, judged against known zeros,
+//	   with two controls - an escaped quartet and Cramer decoy primes.
+//
+// Reproduce: go run ./cmd/tejido
+package main
+
+import (
+	"fmt"
+	"math"
+
+	"github.com/nicoconvoz/Hiperespacio/tejido"
+)
+
+var ceros = []float64{
+	14.134725142, 21.022039639, 25.010857580, 30.424876126, 32.935061588,
+	37.586178159, 40.918719012, 43.327073281, 48.005150881, 49.773832478,
+	52.970321478, 56.446247697, 59.347044003, 60.831778525, 65.112544048,
+	67.079810529, 69.546401711, 72.067157674, 75.704690699, 77.144840069,
+}
+
+func main() {
+	fmt.Println("== 1. EL SOTANO: serie y paralelo sobre F1 ==")
+	x := tejido.Punto()
+	for i := 0; i < 20; i++ {
+		x = tejido.Serie(tejido.Paralelo(x, tejido.Punto()), tejido.Paralelo(tejido.Punto(), tejido.Punto()))
+	}
+	fmt.Printf("veinte tejidos de puntos: %.0f puntos, dimension %d\n", x.Contar(1), x.Dimension())
+	fmt.Printf("con un hilo (la recta):   dimension %d\n", tejido.Serie(x, tejido.Recta()).Dimension())
+	fmt.Printf("[5]_q! en q=4, 2, 1:      %.0f  %.0f  %.0f\n",
+		tejido.FactorialQ(5).Contar(4), tejido.FactorialQ(5).Contar(2), tejido.FactorialQ(5).Contar(1))
+
+	fmt.Println("\n== 2. LA TELA QUE EXISTE: E x E ==")
+	islas, uno, peor := 0, 0, 0.0
+	for _, p := range tejido.PrimosBuenos(3000) {
+		islas++
+		ev := tejido.Autovalores(tejido.Gram(p))
+		pos := 0
+		for _, e := range ev {
+			if e > 1e-9 {
+				pos++
+			}
+		}
+		if pos == 1 {
+			uno++
+		}
+		a := float64(p + 1 - tejido.PuntosCurva(p))
+		peor = math.Max(peor, a*a/(4*float64(p)))
+	}
+	fmt.Printf("islas %d, con una sola direccion positiva: %d\n", islas, uno)
+	fmt.Printf("la isla mas tensa usa a^2/4p = %.4f de la tela (Hasse: < 1)\n", peor)
+
+	fmt.Println("\n== 3. LA SOMBRA DE LA TELA PARA Z: la forma de Weil ==")
+	w := tejido.NuevaWeil(200000)
+	peorDif := 0.0
+	for _, c := range []float64{14.13, 21, 25, 30.42, 40, 50} {
+		b := []float64{c}
+		pr := w.Gram(b, 1)[0][0]
+		ce := tejido.GramCeros(b, 1, ceros)[0][0]
+		peorDif = math.Max(peorDif, math.Abs(pr-ce))
+		fmt.Printf("  bump en %6.2f: primos %.9f  ceros %.9f\n", c, pr, ce)
+	}
+	fmt.Printf("juez del instrumento: peor diferencia %.1e\n", peorDif)
+
+	b := tejido.Centros(10, 50, 41)
+	gp, gc := w.Gram(b, 1), tejido.GramCeros(b, 1, ceros)
+	ruido := 0.0
+	for i := range gp {
+		for j := range gp {
+			ruido = math.Max(ruido, math.Abs(gp[i][j]-gc[i][j]))
+		}
+	}
+	fmt.Printf("41 campanas cada 1.0 en [10, 50]; ruido del instrumento %.1e\n", ruido)
+	evP := tejido.AutovaloresN(gp)
+	evC := tejido.AutovaloresN(tejido.GramCeros(b, 1, ceros))
+	fmt.Printf("forma desde los PRIMOS: menor autovalor %+.3e, mayor %+.3e\n", evP[0], evP[len(evP)-1])
+	fmt.Printf("forma desde los CEROS:  menor autovalor %+.3e, mayor %+.3e\n", evC[0], evC[len(evC)-1])
+	evF := tejido.AutovaloresN(tejido.GramCerosConFuga(b, 1, ceros, 0.4, 30))
+	fmt.Printf("control 1, un cuarteto fugado (0.5+-0.4, altura 30): menor %+.3e\n", evF[0])
+
+	negs, peorC := 0, 0.0
+	for semilla := int64(1); semilla <= 20; semilla++ {
+		d := tejido.NuevaWeilCramer(200000, semilla)
+		ev := tejido.AutovaloresN(d.Gram(b, 1))[0]
+		peorC = math.Min(peorC, ev)
+		if ev < -1000*ruido {
+			negs++
+		}
+	}
+	fmt.Printf("control 2, primos falsos de Cramer: %d de 20 sorteos rompen la positividad (peor %+.3e)\n", negs, peorC)
+}
+

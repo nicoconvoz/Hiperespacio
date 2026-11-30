@@ -1,0 +1,6 @@
+# salidas de corridas y builds
+*.exe
+*.test
+*.out
+log_*.txt
+/*.svg
