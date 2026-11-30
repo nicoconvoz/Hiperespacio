@@ -466,3 +466,59 @@ fracción de energía medida en su cara, de t = 0 a t = 450 comprimido en 9
 segundos. Se oye una nota sola, después Re y Do agudo, después Mi y La, al
 final Sol, y termina en un acorde parejo. Es una sonificación de los datos
 medidos, no el voltaje del circuito.
+
+---
+
+## H8 — La placa real y la nube de Gotching: el vórtice, visible
+
+**Los pedidos del capitán.** «Quiero ver la simulación como se vería en la vida
+real: volvelo real.» Y: «que entre en mi sistema nube de Gotching y se
+materialice en partículas».
+
+**La placa** ([placa-vortice.gif](placa-vortice.gif), fotos fijas
+[t = 72](placa-t072.png) y [t = 450](placa-t450.png)). Es lo que se vería si el
+circuito del piso 9 se armara con un LED RGB en cada uno de sus 48 × 48 cruces:
+el color de cada LED es la mezcla de las caras del reloj en sus nueve hilos, y
+su brillo sigue la energía que pasa por ahí. La imagen imita una cámara: cada
+LED es un disco con halo, la luz se suma, y los muy encendidos se saturan a
+blanco, como en cualquier foto de LEDs. Se ven la plaqueta, las pistas de cobre
+y el conector cruzado.
+
+- A t = 72 la placa muestra el lóbulo amarillo arriba del conector y el
+  magenta abajo; a t = 450, el ópalo: LEDs de todos los colores del reloj, muchos
+  casi blancos.
+- **Lo honesto sobre la escala:** el circuito real (10 µH, 1 nF) oscila cerca de
+  un megahertz y el ojo vería un brillo quieto. La animación es una **cámara
+  lenta estroboscópica**, un cuadro cada 6 unidades de tiempo del circuito. La
+  exposición es automática cuadro a cuadro, como la de un teléfono: muestra
+  dónde está la energía relativa al cruce más brillante de cada instante.
+
+**La nube** ([docs/nubes/](nubes/)). El mismo campo, escrito como nube de
+partículas `.nube` versión 3, el formato de Gotching que también es la pantalla
+de Janax. El escritor (`tejido/nube.go`) sigue al exportador de Gotching
+(`herramientas/bichos/cmd/exportarnube`) en cada detalle: partículas en el
+centro exacto de su celda contadas en medios pasos, cuatro niveles que
+duplican el paso y promedian el color, y huesos calibrados como en `calibrar`
+y `territorio` (brazo, alcance, territorio y masa). El vórtice cuelga de siete
+huesos: una raíz corta en el núcleo y seis brazos a 60°, uno por cara del
+reloj. El conector se dibuja como un trazo de partículas blancas y el núcleo
+como un anillo (una curva) de partículas, a la manera de los vectores de
+partículas de Janax.
+
+- **Controles.** Un lector independiente escrito desde `NubeViva.cs` lee de
+  vuelta cada partícula en su celda exacta con su color exacto, cada campo de
+  cada hueso, y ningún byte sobrante; los niveles duplican el paso y
+  promedian; las masas de los huesos suman las partículas del nivel fino. Y el
+  lector de Janax (`razar/cuerpo/ver_pantalla.py`), que no comparte código con
+  el escritor, abre las dos nubes: 192 × 192 celdas, 36.864 partículas, 7
+  huesos, 4 niveles.
+- **Un error del Doc, anotado.** La primera prueba de niveles suponía que el
+  primer bloque grueso junta las columnas 0 y 1. Gotching corta los bloques sobre
+  la X centrada, y con 6 columnas la columna 0 y la 1 caen en bloques distintos:
+  el escritor estaba bien y la prueba mal. Ahora la prueba calcula el bloque con
+  la misma regla.
+- **Lo que no se probó:** que el vórtice gire dentro del juego. Gotching anima
+  los huesos según su propia lógica (pensada para la marcha de los bichos); la
+  nube es válida byte por byte, pero no se cargó todavía en Godot.
+
+**Reproducir:** `go run ./cmd/tejido -piso 10` (alrededor de un minuto).

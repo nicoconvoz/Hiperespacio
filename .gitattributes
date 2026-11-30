@@ -1,0 +1,4 @@
+*.gif -delta binary
+*.png -delta binary
+*.wav -delta binary
+*.nube -delta binary

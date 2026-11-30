@@ -30,7 +30,7 @@ var ceros = []float64{
 }
 
 func main() {
-	piso := flag.Int("piso", 0, "corre solo ese piso (6 a 9); 0 = todo el edificio")
+	piso := flag.Int("piso", 0, "corre solo ese piso (6 a 10); 0 = todo el edificio")
 	flag.Parse()
 	switch *piso {
 	case 6:
@@ -44,6 +44,9 @@ func main() {
 		return
 	case 9:
 		pisoCircuito()
+		return
+	case 10:
+		pisoPlaca()
 		return
 	}
 	fmt.Println("== 1. EL SOTANO: serie y paralelo sobre F1 ==")
@@ -178,4 +181,5 @@ func main() {
 	pisoNudo()
 	pisoVortice()
 	pisoCircuito()
+	pisoPlaca()
 }
