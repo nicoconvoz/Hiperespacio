@@ -12,8 +12,9 @@ Este capítulo especifica los dos primeros pisos del paquete `tejido`:
 
 No cubre el piso 3 (la forma de Weil sobre ℤ, `tejido/weil.go`), ni los pisos posteriores (cadena, organismo, circuito,
 etc.), ni los autovaloradores de dimensión arbitraria `AutovaloresN` (`tejido/weil.go:210-212`) y `AutovaloresSim`
-(`tejido/circuito.go:158-160`); esos se tratan en los capítulos hermanos listados en `00-indice-y-arquitectura.md`. El
-programa de línea de comandos que imprime estos resultados (`cmd/tejido/main.go:49-77`) se menciona sólo como consumidor.
+(`tejido/circuito.go:158-160`); esos se tratan en los capítulos hermanos de `docs/especificacion/` (`02-*.md` a
+`08-*.md`). El programa de línea de comandos que imprime estos resultados (`cmd/tejido/main.go:52-80`) se menciona sólo
+como consumidor.
 
 Todas las rutas son relativas a la raíz del repositorio (módulo `github.com/nicoconvoz/Hiperespacio`, `go.mod`).
 
@@ -137,7 +138,9 @@ total Θ(n⁴). Memoria Θ(n²).
 - `(o Objeto) Dimension() int` (`tejido/f1.go:81-82`): devuelve len(coef) − 1.
 
 **Algoritmo de `Contar`.** Horner de mayor a menor grado: s ← s·q + c_k (`tejido/f1.go:74-77`), seguido de
-s ← round(s·10⁹)/10⁹ (`tejido/f1.go:78`). El redondeo existe para que las pruebas puedan comparar con `==`.
+s ← round(s·10⁹)/10⁹ (`tejido/f1.go:78`). La fuente no documenta el propósito del redondeo (el comentario de
+`tejido/f1.go:72` sólo dice que evalúa el conteo en q); presumiblemente permite comparaciones exactas con `==` en las
+pruebas (inferencia de este capítulo, no documentada en la fuente).
 
 **Tolerancia numérica.** Para coeficientes enteros y q entero, Horner es exacto en `float64` mientras todos los
 valores intermedios sean menores que 2⁵³ ≈ 9,007·10¹⁵. El redondeo a 10⁻⁹ es inocuo en ese régimen, pero para
@@ -159,11 +162,13 @@ dan grado 0, y bajo I3 Serie suma grados.
 x_n = 3·2ⁿ − 2; para n = 20, x₂₀ = 3.145.726.
 
 **Pruebas.** `TestPointsAloneNeverWeaveDimension` (`tejido/f1_test.go:68-84`): dimensión 0 tras 20 rondas y dimensión 1
-tras `Serie(x, Recta())`. El veredicto se fijó antes de correr (comentario en `tejido/f1_test.go:68-72`).
+tras `Serie(x, Recta())`. El veredicto se fijó antes de correr (comentario en `tejido/f1_test.go:68-72`). La prueba
+verifica sólo la dimensión (`tejido/f1_test.go:78-83`); el conteo x₂₀ = 3.145.726 no se comprueba en ninguna prueba:
+sólo lo calcula e imprime el programa de línea de comandos con `x.Contar(1)` (`cmd/tejido/main.go:57`).
 
 **Resultado medido (H1, piso 1, `docs/HALLAZGOS.md:16-27`).** [5]_q! vale 3.043.425 en q = 4, 9.765 en q = 2 y 120 en
 q = 1; veinte rondas de tejido de puntos dan 3.145.726 puntos y dimensión 0; con un hilo, dimensión 1. Lo imprime
-`cmd/tejido/main.go:49-57`.
+`cmd/tejido/main.go:52-60` (encabezado en la línea 52, bucle de tejido en 53-56, impresiones en 57-60).
 
 **Determinismo.** Todo el piso 1 es aritmética determinista; no hay semillas ni aleatoriedad.
 
@@ -184,10 +189,11 @@ documentadas en `tejido/superficie.go:16-22`, son:
   G   [  p    1    N    0 ]
 ```
 
-Justificación de cada entrada (según el comentario de la fuente):
+Justificación de cada entrada. El comentario de la fuente sólo afirma "genus 1, so self-crossings vanish" y enumera
+los valores (`tejido/superficie.go:16-22`); las fórmulas de autointersección son justificación propia de este capítulo:
 
-- Autointersecciones nulas: para una curva de género g, D·D = 2 − 2g = 0; las fibras tienen autointersección 0; G·G =
-  deg(π)·(2 − 2g) = 0 (`tejido/superficie.go:18`).
+- Autointersecciones nulas (valores en `tejido/superficie.go:18`): para una curva de género g, D·D = 2 − 2g = 0; las
+  fibras tienen autointersección 0; G·G = deg(π)·(2 − 2g) = 0 (fórmulas de este capítulo, no del comentario).
 - f1·f2 = f1·D = f2·D = 1 (`tejido/superficie.go:19`).
 - f1·G = p: los puntos (x, o) con πx = o; la única raíz es x = o, con multiplicidad deg π = p
   (`tejido/superficie.go:20`).
@@ -196,8 +202,9 @@ Justificación de cada entrada (según el comentario de la fuente):
 
 **Índice de Hodge.** En una superficie proyectiva lisa, la forma de intersección sobre el grupo de Néron-Severi tiene
 exactamente una dirección positiva. Restringida al plano generado por D y G ortogonalmente a las fibras da
-m² + a·m·n + p·n² ≥ 0 para todos m, n enteros, cuyo discriminante obliga a² ≤ 4p; como p es primo y a entero, a² ≠ 4p,
-luego a² < 4p (cota de Hasse) (`tejido/superficie.go:24-26`).
+m² + a·m·n + p·n² ≥ 0 para todos m, n enteros (`tejido/superficie.go:24-26`, que sólo agrega que eso es la cota de
+Hasse). El paso siguiente es de este capítulo: el discriminante obliga a² ≤ 4p; como p es primo y a entero, a² ≠ 4p,
+luego a² < 4p (cota de Hasse).
 
 **Identidad algebraica (derivación de este capítulo, no presente en el código).** Desarrollando el determinante de la
 matriz anterior y sustituyendo N = p + 1 − a:
@@ -207,10 +214,15 @@ det Gram(p, N) = N² − 2Np − 2N + p² − 2p + 1 = a² − 4p
 ```
 
 (verificado simbólicamente con SymPy al redactar este capítulo). Por lo tanto la matriz es no singular para todo primo
-p, y el signo del determinante distingue los dos regímenes: det < 0 (Hasse cumplida) es compatible con signatura
-(1, 3); det > 0 (Hasse violada) obliga a un número par de autovalores negativos, que en los casos probados resulta en
-dos positivos. Esto explica por qué el control de §2.6 detecta la ruptura. El código no usa esta identidad: decide por
-conteo de autovalores.
+p. Además la diagonal es nula (`tejido/superficie.go:81-86`), de modo que tr Gram = 0 = λ₁ + λ₂ + λ₃ + λ₄: no puede haber
+cuatro autovalores del mismo signo. Con det = a² − 4p ≠ 0, la traza nula y el signo del determinante fijan la signatura:
+
+- det < 0 (Hasse cumplida): número impar de autovalores negativos, es decir signatura (1, 3) o (3, 1);
+- det > 0 (Hasse violada): número par de negativos, distinto de 0 y de 4 por la traza nula, es decir exactamente
+  (2, 2), en todos los casos y no sólo en los probados.
+
+La prueba del índice de Hodge (exactamente un autovalor > 10⁻⁹) excluye además (3, 1). Esto explica por qué el control
+de §2.6 detecta la ruptura. El código no usa esta identidad: decide por conteo de autovalores.
 
 ### 2.2 `PuntosCurva(p)`: conteo de #E(F_p)
 
@@ -270,10 +282,12 @@ por valor (arreglo), por lo que no se modifica.
 
 1. Hasta 100 barridos (`tejido/superficie.go:93`). En cada uno calcula off = Σ_{i<j} a_ij²
    (`tejido/superficie.go:94-99`) y termina si off < 10⁻³⁰ (`tejido/superficie.go:100-102`).
-2. Para cada par (p, q), p < q, con a_pq ≠ 0 (`tejido/superficie.go:103-107`):
+2. Para cada par (p, q), p < q, con a_pq ≠ 0 (`tejido/superficie.go:103-107`). Los pares con a_pq exactamente 0 se
+   saltan (`tejido/superficie.go:105-107`), lo que además evita la división por cero en θ:
    - θ = (a_qq − a_pp) / (2·a_pq) (`tejido/superficie.go:108`);
-   - t = sgn(θ) / (|θ| + √(θ² + 1)), la raíz menor de t² + 2θt − 1 = 0 (`tejido/superficie.go:109`); con θ = 0,
-     `math.Copysign(1, 0)` = +1, rotación de 45°;
+   - t = sgn(θ) / (|θ| + √(θ² + 1)), la raíz de menor valor absoluto (|t| ≤ 1) de t² + 2θt − 1 = 0, cuyas raíces son
+     −θ ± √(θ² + 1) (`tejido/superficie.go:109`). Con a_qq = a_pp, θ es ±0 según el signo de a_pq (cero con signo de
+     IEEE 754), `math.Copysign(1, ±0)` = ±1 y la rotación es de ±45°; en ambos casos a_pq se anula;
    - c = 1/√(t² + 1), s = t·c (`tejido/superficie.go:110-111`);
    - A ← A·J sobre las columnas p, q (`tejido/superficie.go:112-116`) y A ← Jᵀ·A sobre las filas p, q
      (`tejido/superficie.go:117-121`), con J la rotación de Givens [[c, s], [−s, c]] en el plano (p, q). El resultado
@@ -285,13 +299,16 @@ No se acumulan autovectores.
 **Invariantes.** Cada rotación es una semejanza ortogonal: preserva el espectro, la simetría (salvo redondeo) y la norma
 de Frobenius.
 
-**Tolerancias.** Criterio de parada absoluto off < 10⁻³⁰, no relativo a ‖A‖. Para matrices con entradas del orden de
-p ≈ 3000 el error de redondeo residual en los elementos fuera de la diagonal puede no bajar de ese umbral, en cuyo caso
-el bucle agota los 100 barridos; el resultado sigue siendo correcto porque Jacobi converge cuadráticamente y el costo
-es acotado. Cuál de los dos caminos de salida se toma no está instrumentado (**no verificado**).
+**Tolerancias.** Criterio de parada absoluto off < 10⁻³⁰, no relativo a ‖A‖. Medido al redactar este capítulo con una
+copia instrumentada de `Autovalores` (fuera del repositorio; no es una prueba del paquete): en las 427 matrices
+`Gram(p)`, p ∈ PrimosBuenos(3000), el bucle sale siempre por off < 10⁻³⁰ (`tejido/superficie.go:100-101`) con
+barrido = 5, es decir en el sexto barrido; nunca agota los 100. Las rotaciones llevan los elementos fuera de la
+diagonal a ceros exactos o subnormales. Fuera de ese rango el criterio sigue siendo absoluto y su terminación por esa
+vía no está demostrada.
 
-**Complejidad.** Por barrido: 6 rotaciones × O(4) actualizaciones por fila/columna; con el tope de 100 barridos, O(1)
-tiempo (a lo sumo 600 rotaciones) y O(1) memoria.
+**Complejidad.** Por barrido: 6 rotaciones × O(4) actualizaciones por fila/columna; O(1) memoria. Cota de peor caso:
+100 barridos, 600 rotaciones. Costo medido en el rango probado: 6 barridos, del orden de 36 rotaciones por matriz
+(menos si algún a_pq es exactamente 0).
 
 **Pruebas.** `TestEigenvaluesKnownMatrix` (`tejido/superficie_test.go:32-42`): la matriz por bloques
 [[2,1],[1,2]] ⊕ (−1) ⊕ (5) debe dar {−1, 1, 3, 5} con error absoluto ≤ 10⁻¹².
@@ -304,18 +321,26 @@ tiempo (a lo sumo 600 rotaciones) y O(1) memoria.
 | Cota de Hasse | Para cada p ∈ PrimosBuenos(3000), a² < 4p con a = p + 1 − N_p (aritmética entera) | exacta | `TestHasseFollowsFromTheFabric` (`tejido/superficie_test.go:60-69`) |
 | Control negativo | Con p = 101 y conteo falso n = p + 1 + 21 (a = −21, a² = 441 > 404 = 4p), `gramConConteo` debe tener ≥ 2 autovalores > 10⁻⁹ | 10⁻⁹ absoluto | `TestFakeCountBreaksTheFabric` (`tejido/superficie_test.go:71-85`) |
 
-Ambas propiedades positivas están pre-registradas en los comentarios de las pruebas
-(`tejido/superficie_test.go:44-45`, `tejido/superficie_test.go:60-61`). La prueba de Hasse no usa el espectro: comprueba
+Sólo la propiedad del índice de Hodge está marcada como pre-registrada en el comentario de su prueba
+(`tejido/superficie_test.go:44-45`). El comentario de la prueba de Hasse (`tejido/superficie_test.go:60-61`) enuncia la
+derivación, pero no se declara pre-registrado. La prueba de Hasse no usa el espectro: comprueba
 la desigualdad directamente sobre los conteos, que es la conclusión del argumento de Weil, no su paso intermedio.
 
 **Resultados medidos (H1, piso 2, `docs/HALLAZGOS.md:29-40`).** 427 de 427 islas tienen exactamente una dirección
 positiva; la isla más tensa alcanza a²/4p = 0,9834; el conteo falso abre una segunda dirección positiva. Los imprime
-`cmd/tejido/main.go:59-77`, que usa el mismo umbral 10⁻⁹ (`cmd/tejido/main.go:66`) y calcula
-max_p a²/(4p) (`cmd/tejido/main.go:73-74`).
+`cmd/tejido/main.go:62-80`, que usa el mismo umbral 10⁻⁹ (`cmd/tejido/main.go:69`), calcula max_p a²/(4p)
+(`cmd/tejido/main.go:76-77`) y lo imprime en `cmd/tejido/main.go:79-80`.
+
+**Margen espectral (medición de este capítulo, no de `docs/HALLAZGOS.md`).** Con una copia del código, sobre las 427
+islas: el autovalor negativo más cercano a cero es −1,94·10⁻⁵ (p = 1627); el menor autovalor positivo es 9,40 (p = 7).
+En el control (p = 101, n = 123) el espectro es ≈ [−158,66; −1,00; 0,00146; 159,66], con un segundo autovalor positivo
+de 1,46·10⁻³. Ambos márgenes respecto de 10⁻⁹ superan los cuatro órdenes de magnitud, de modo que el umbral clasifica
+con holgura en este rango; la elección de 10⁻⁹ sigue siendo criterio y ninguna prueba fija estos márgenes.
 
 **Determinismo.** No hay aleatoriedad: `PuntosCurva`, `PrimosBuenos`, `Gram` y `Autovalores` son funciones puras de
-sus argumentos. Las pruebas del piso 2 corren en conjunto en el orden de 0,3 s en la máquina de desarrollo (salida de
-`go test -v`, no es un banco de rendimiento).
+sus argumentos. En la máquina de desarrollo, `TestHodgeIndexOnEveryGoodIsland` y `TestHasseFollowsFromTheFabric`
+tardan cada una del orden de 0,1-0,2 s y dominan el tiempo; el total de ≈ 0,3-0,4 s que informa `go test` corresponde al
+paquete `tejido` entero, no sólo al piso 2 (salida de `go test -v`, no es un banco de rendimiento).
 
 ---
 
@@ -340,14 +365,20 @@ sus argumentos. Las pruebas del piso 2 corren en conjunto en el orden de 0,3 s e
    por la identidad det = a² − 4p, a la cota de Hasse sobre los conteos), no una propiedad de una superficie construida.
 6. **Curva única y rango fijo.** Sólo E: y² = x³ + x + 1, sólo 5 ≤ p ≤ 3000, p ≠ 31. El primo 3 se excluye por
    convención (`tejido/superficie.go:56-58`). `PuntosCurva` no es válida para p = 2 (con (p−1)/2 = 0 el criterio de
-   Euler devuelve siempre 1) ni para primos malos; no se valida la precondición.
-7. **Tolerancias absolutas.** Tanto la parada de Jacobi (10⁻³⁰, `tejido/superficie.go:100`) como el umbral de
+   Euler devuelve siempre 1) ni para primos malos; no se valida la precondición: `PuntosCurva(31)` no se rechaza, y
+   `PuntosCurva(3)` (primo bueno) funciona aunque quede fuera por convención. La única verificación del conteo es a mano
+   para p = 5 (`tejido/superficie_test.go:8-15`); no hay contraste con un conteo independiente (por ejemplo, fuerza
+   bruta sobre y) para otros p.
+7. **`PrimosBuenos` sin validación.** Con tope < −1, `make([]bool, tope+1)` entra en pánico
+   (`tejido/superficie.go:60`); con tope < 5 devuelve `nil`.
+8. **Tolerancias absolutas.** Tanto la parada de Jacobi (10⁻³⁰, `tejido/superficie.go:100`) como el umbral de
    positividad (10⁻⁹, `tejido/superficie_test.go:50`, `tejido/superficie_test.go:79`) son absolutos, no relativos a la
-   escala de la matriz. Son criterio, no medición. Con a² cercano a 4p el autovalor positivo pequeño se acerca a cero;
-   en el rango probado la isla más tensa (a²/4p = 0,9834, H1) se clasifica correctamente, pero no hay prueba de margen
-   que cuantifique la distancia mínima de ese autovalor al umbral (**no verificado**).
-8. **Autovalores sin autovectores.** `Autovalores` no devuelve la dirección positiva, sólo cuántas hay; no puede usarse
+   escala de la matriz. Son criterio, no medición. Cuando se cumple Hasse el espectro es (1, 3); al acercarse a² a 4p
+   (det → 0⁻) el autovalor que tiende a cero es NEGATIVO y se acerca desde abajo; un falso positivo exigiría que cruzara
+   +10⁻⁹. Margen medido en este capítulo (ver §2.6): peor caso −1,94·10⁻⁵ en p = 1627; en el control, 1,46·10⁻³ > 10⁻⁹.
+   Ninguna prueba de regresión fija estos márgenes.
+9. **Autovalores sin autovectores.** `Autovalores` no devuelve la dirección positiva, sólo cuántas hay; no puede usarse
    para reconstruir la forma m² + a·mn + p·n² explícitamente.
-9. **Lectura del resultado.** Que el índice de Hodge "implica" Hasse es un teorema clásico (Weil, 1948), no algo que
+10. **Lectura del resultado.** Que el índice de Hodge "implica" Hasse es un teorema clásico (Weil, 1948), no algo que
    este código demuestre: el código lo comprueba numéricamente en 427 casos finitos y muestra con un control que la
    prueba no es ciega.

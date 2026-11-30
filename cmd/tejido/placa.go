@@ -68,6 +68,8 @@ func pisoPlaca() {
 		f.Close()
 	}
 	fmt.Printf("  placa: docs/placa-vortice.gif (%d cuadros, camara lenta), docs/placa-t072.png, docs/placa-t450.png\n", len(cuadros))
+	pisoParticulas()
+	pisoNubeReal()
 }
 
 // renderPlaca draws the LED board for one instant.

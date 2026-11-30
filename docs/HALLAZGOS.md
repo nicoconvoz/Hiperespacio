@@ -522,3 +522,56 @@ partículas de Janax.
   nube es válida byte por byte, pero no se cargó todavía en Godot.
 
 **Reproducir:** `go run ./cmd/tejido -piso 10` (alrededor de un minuto).
+
+### H8, segunda parte — La nube real: el circuito y las partículas, una sola cosa
+
+**El pedido del capitán.** «Mi sistema de partículas no necesita LED: la figura
+se forma sola en el espacio. Es como darle olor al gas: esto es darle color al
+vórtice y saber cómo usarlo. Unificá el circuito con la nube de partículas
+real.»
+
+**A qué se parece en el oficio.** Los trazadores: el humo en un túnel de
+viento, la tinta en el agua, el odorante del gas natural. Son partículas que
+no cambian el flujo pero lo hacen visible.
+
+**La unificación** (`tejido/trazadores.go`). Cada partícula vive en un nodo del
+circuito (un hilo de un cruce) y su color es su hilo. Se mueve solo por el flujo
+de energía del propio circuito, y cambia de hilo solo donde el cable está
+cruzado. Energía por nodo y flujo por cable:
+
+    e_i  = W_i²/2 + (1/4) Σ_j (V_j − V_i)²
+    J_ij = −(V_j − V_i)(W_i + W_j)/2,        de_i/dt = −Σ_j J_ij
+
+Una partícula sale de su nodo en un paso dt con probabilidad
+min(1, dt·Σ_j máx(J_ij, 0)/e_i) y va a j en proporción a máx(J_ij, 0). Su
+densidad cumple entonces la misma ecuación que la energía: partículas nacidas
+en proporción a la energía la siguen.
+
+**Controles, pre-registrados y cumplidos:**
+- El balance de energía nodo por nodo se verifica por diferencias finitas.
+- **Los trazadores siguen a la energía:** a t = 80 la distancia de variación
+  total entre su densidad y la energía es 0,054, del orden del ruido de 40.000
+  partículas; por hilo, 0,256 contra 0,270 (hilo 1) y 0,272 contra 0,268
+  (hilo 2).
+- **El control al azar falla, como debe:** partículas que saltan a un vecino sin
+  mirar el flujo quedan a 0,209.
+- **Cambian de color solo en el conector**, y exactamente r → 2r (o r → 5r hacia
+  atrás): verificado en cada salto de 5.000 trazadores durante 400 pasos.
+
+**Lo que se ve** ([nube-real.gif](nube-real.gif), [t = 72](nube-real-t072.png),
+[t = 450](nube-real-t450.png)): 60.000 partículas, cada una de su color puro.
+A t = 72 la onda roja en cruz y, a los lados del conector, el lóbulo amarillo y
+el magenta, hechos de partículas que el cable cambió de hilo. A t = 450, confeti
+de los seis colores; el blanco aparece solo donde se juntan partículas de
+muchos colores, como la luz. Al final, las partículas quedan repartidas entre
+las caras como la energía: 0,148 a 0,180 (un sexto es 0,167).
+
+**La nube para Gotching y Janax** (`docs/nubes/nube-real-t072.nube` y
+`nube-real-t450.nube`): cada celda fina toma el color medio de los trazadores
+que caen en ella. El lector de Janax la abre: 192 × 192 celdas, 25.166
+partículas, 7 huesos, 4 niveles.
+
+**Lo honesto.** Las partículas son trazadores: hacen visible el flujo, no lo
+cambian. El salto es estocástico con un paso finito de tiempo; la distancia a la
+energía crece de 0,054 (t = 80) a 0,079 (t = 450) a medida que la energía se
+reparte por más nodos y el ruido de muestreo pesa más.
