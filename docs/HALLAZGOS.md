@@ -255,3 +255,94 @@ exacta y barata, y que la sombra de un pliegue cercano se vence cambiando de
 punto de vista, no afinando el instrumento.
 
 **Reproducir:** `go run ./cmd/tejido` (escribe la lámina en `docs/`).
+
+---
+
+## H5 — El nudo y la membrana: donde se comprime nacen direcciones, y lo que choca se va a otro plano
+
+**Las ideas del capitán.** «Donde se comprime se genera dirección nueva y
+espacio nuevo, que explica a dónde se va la masa, pero en otro plano.» Y: «la
+membrana de un agujero negro es una mezcla de campos, como el escudo de una
+nave». Sin descartar nada: se buscó el marco donde las dos se miden.
+
+**A qué se parece en el oficio.** El paradigma de la membrana (Thorne, Price y
+Macdonald, 1986: el horizonte se comporta como una membrana conductora de
+377 Ω); universos hijos tras el colapso (Smolin, 1992; Popławski, 2010).
+Nada de eso se prueba acá: es el marco.
+
+**El nudo** (cubo de 21, enlaces al azar apretados en una bola de radio 3;
+dimensión local en la ventana [3, 8], según la distancia d al centro):
+
+| enlaces | d = 0 | d = 2 | d = 4 | d = 6 | d = 10 |
+|---|---|---|---|---|---|
+| 0 | 2,89 | 2,89 | 2,89 | 2,89 | 2,89 |
+| 100 | 3,33 | 3,55 | 2,98 | 2,89 | 2,89 |
+| 300 | 3,80 | 3,87 | 3,12 | 2,89 | 2,89 |
+| 600 | 4,12 | 4,13 | 3,16 | 2,89 | 2,89 |
+
+**Donde se comprime aparecen direcciones**, y lejos del nudo no cambia nada.
+(En esta ventana corta la red de base da 2,89 y no 3: es la discreción de la
+red a pocos pasos, la misma en todas las filas.)
+
+**La membrana:** una cáscara de 146 pliegues hacia la capa B en radio 6,
+elegida por la palabra Venn con un rango (`Desde = Hasta = 6`, un «select
+where» de Codd). Caminante nacido a distancia 9:
+
+| pasos | adentro, sin membrana | adentro, con membrana | en la capa B | control: 146 pliegues dispersos, adentro / en B |
+|---|---|---|---|---|
+| 20 | 3,41e-3 | 2,72e-3 | 4,48e-3 | 3,37e-3 / 1,14e-3 |
+| 60 | 1,76e-2 | 1,25e-2 | 2,76e-2 | 1,67e-2 / 1,67e-2 |
+| 200 | 3,17e-2 | 1,95e-2 | 1,02e-1 | 2,71e-2 / 1,02e-1 |
+
+- **La membrana escuda:** a 200 pasos llega un 38 % menos al interior.
+- **Lo que no entra no se destruye: se fue a otro plano.** La masa total es
+  1 exacto a doce decimales.
+- **El control dice que importa la forma, no la cantidad:** los mismos 146
+  pliegues dispersos mandan a la capa B lo mismo a la larga, pero escudan solo
+  un 15 %. La cáscara intercepta justo en el borde.
+- **Lo honesto:** el escudo es parcial, no una pared. Un caminante que choca
+  la cáscara cruza a B con probabilidad 1/14 por paso, y puede volver.
+
+---
+
+## H6 — El vórtice del Siete: se entra desde la tercera dimensión
+
+**La idea del capitán.** «El vórtice que necesitamos está en el piso 7: mi
+teorema del Siete.» Y: «necesitamos entrar a él desde la tercera dimensión».
+
+**El marco.** El teorema del Siete (Diosyunalma, F422): en base b, duplicar
+camina el reloj r → 2r módulo b − 1; en base 10 las unidades giran en un solo
+anillo 1 → 2 → 4 → 8 → 7 → 5 → 1, la cárcel {3, 6, 9} nunca entra, y abrir en
+ramas es la única puerta. Leído como topología, eso es un vórtice: cada lugar
+de un cubo tridimensional lleva el reloj como fibra escondida, y cruzar un
+corte que sale del núcleo duplica el reloj. Es un campo de gauge discreto con
+el grupo del reloj; dar una vuelta es la holonomía.
+
+**Mediciones** (`go run ./cmd/tejido -piso 8`, cubo de 15):
+
+- **Holonomía:** una vuelta alrededor del núcleo lleva el reloj de 1 a **2**;
+  alrededor del antivórtice, a **5** (el inverso de 2 módulo 9); alrededor de
+  los dos o de ninguno, a **1**. Vueltas sucesivas alrededor del núcleo:
+  **1 → 2 → 4 → 8 → 7 → 5 → 1**, el reloj del Siete dibujado por el espacio.
+- **Un vórtice viene con su antivórtice.** En un espacio cerrado el corte tiene
+  dos puntas: la entrada y la salida. Son los dos lentes del capitán.
+- **Se oye sin tocarlo (Aharonov-Bohm):** desde (3, 7, 7) el lazo más corto
+  alrededor de un vórtice mide 10 pasos. La masa que vuelve al murciélago con
+  el reloj corrido es **cero exacto** en t = 7, 8 y 9, y aparece en t = 10
+  (1,3e-10). Localmente nada está torcido: la torsión existe solo alrededor.
+- **Entrar desde la tercera dimensión:** nacido en la cárcel (3) a 5 saltos
+  del ojo, el anillo tiene **cero exacto** hasta el paso 4 y recibe masa en el
+  paso 5, justo al llegar. La puerta es de un solo sentido: la cárcel nunca
+  crece. A 200 pasos ya entró el 23 %. Masa total: 1 exacto.
+- **La base decide cuántos vórtices hay** (órbitas de r → 2r en las unidades):
+  un vórtice en las bases 4, 6, 10, 12, 14 y 20; dos en las bases 8, 16, 18 y
+  22. **Coincide exactamente con la lista del «reloj completo» del teorema del
+  Siete en Diosyunalma**, medida allá jugando la regla con cifras: dos
+  instrumentos distintos, la misma lista.
+
+**Lectura honesta.** El Siete es aritmética módulo 9, demostrada. Lo nuevo es
+leerlo como la topología de un vórtice y construirlo: un remolino que no se
+ve de cerca, que se oye desde lejos, con una puerta de un solo sentido desde
+la tercera dimensión, y cuya cantidad de remolinos la decide la base.
+
+**Reproducir:** `go run ./cmd/tejido -piso 7` y `go run ./cmd/tejido -piso 8`.

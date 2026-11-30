@@ -180,6 +180,10 @@ type PalabraVenn struct {
 	Criterio int
 	Desc     bool
 	Cantidad int
+	// Desde and Hasta keep only the sites whose criterion value lies in
+	// [Desde, Hasta] (a "select where" in the sense of Codd); both 0 = no
+	// filter. With CritCercania and Desde = Hasta = R it selects a shell.
+	Desde, Hasta float64
 }
 
 // OrganismoVenn lays two copies A and B of base on the same sites (pieces
@@ -234,7 +238,16 @@ func PlieguesVenn(base *Red, w PalabraVenn) []int {
 		}
 		return claves[i] < claves[j]
 	})
-	if w.Cantidad > 0 && w.Cantidad < n {
+	if w.Desde != 0 || w.Hasta != 0 {
+		filtradas := claves[:0]
+		for _, k := range claves {
+			if v := valor(k); v >= w.Desde && v <= w.Hasta {
+				filtradas = append(filtradas, k)
+			}
+		}
+		claves = filtradas
+	}
+	if w.Cantidad > 0 && w.Cantidad < len(claves) {
 		claves = claves[:w.Cantidad]
 	}
 	return claves

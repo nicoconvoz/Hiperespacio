@@ -10,10 +10,11 @@
 //	   from the primes alone on Gaussian bumps, judged against known zeros,
 //	   with two controls - an escaped quartet and Cramer decoy primes.
 //
-// Reproduce: go run ./cmd/tejido
+// Reproduce: go run ./cmd/tejido      (one floor: go run ./cmd/tejido -piso 8)
 package main
 
 import (
+	"flag"
 	"fmt"
 	"math"
 	"math/cmplx"
@@ -29,6 +30,19 @@ var ceros = []float64{
 }
 
 func main() {
+	piso := flag.Int("piso", 0, "corre solo ese piso (6, 7 u 8); 0 = todo el edificio")
+	flag.Parse()
+	switch *piso {
+	case 6:
+		pisoMurcielago()
+		return
+	case 7:
+		pisoNudo()
+		return
+	case 8:
+		pisoVortice()
+		return
+	}
 	fmt.Println("== 1. EL SOTANO: serie y paralelo sobre F1 ==")
 	x := tejido.Punto()
 	for i := 0; i < 20; i++ {
@@ -158,4 +172,6 @@ func main() {
 	fmt.Printf("    criterio cercania al centro              %.3e         %.3e\n", tejido.FugaACapa(cerca, b15.N(), c, 10), tejido.FugaACapa(cerca, b15.N(), 0, 10))
 	fmt.Printf("    criterio disperso                        %.3e         %.3e\n", tejido.FugaACapa(disp, b15.N(), c, 10), tejido.FugaACapa(disp, b15.N(), 0, 10))
 	pisoMurcielago()
+	pisoNudo()
+	pisoVortice()
 }
