@@ -51,11 +51,11 @@ un modelo aleatorio con la misma densidad no lo hace.
 
 ## Citar
 
-DOI de esta versión (v1.1.0): [PENDIENTE110](https://doi.org/PENDIENTE110) · v1.0.0: [10.5281/zenodo.24695693](https://doi.org/10.5281/zenodo.24695693) · DOI del proyecto, todas las versiones: [10.5281/zenodo.24695692](https://doi.org/10.5281/zenodo.24695692)
+DOI de esta versión (v1.1.0): [10.5281/zenodo.24696694](https://doi.org/10.5281/zenodo.24696694) · v1.0.0: [10.5281/zenodo.24695693](https://doi.org/10.5281/zenodo.24695693) · DOI del proyecto, todas las versiones: [10.5281/zenodo.24695692](https://doi.org/10.5281/zenodo.24695692)
 
 ```
 Nicolás Astorga y Resources Open Doors S.A.S., "Hiperespacio", v1.1.0, 2026.
-https://doi.org/PENDIENTE110
+https://doi.org/10.5281/zenodo.24696694
 ```
 
 ## Donaciones
