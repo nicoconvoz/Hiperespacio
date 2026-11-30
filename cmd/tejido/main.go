@@ -16,6 +16,7 @@ package main
 import (
 	"fmt"
 	"math"
+	"math/cmplx"
 
 	"github.com/nicoconvoz/Hiperespacio/tejido"
 )
@@ -96,5 +97,36 @@ func main() {
 		}
 	}
 	fmt.Printf("control 2, primos falsos de Cramer: %d de 20 sorteos rompen la positividad (peor %+.3e)\n", negs, peorC)
+
+	fmt.Println("\n== 4. LA CADENA: la cuadrica camino x1x2 + x2x3 + ... (serie) contra la estrella (paralelo) ==")
+	const q = 101
+	fmt.Println("  k   |S| camino / p^k    |S| estrella / p^k")
+	for k := 2; k <= 9; k++ {
+		pk := math.Pow(q, float64(k))
+		fmt.Printf("  %d   %.3e           %.3e\n", k,
+			cmplx.Abs(tejido.SumaCadena(q, k, 1))/pk, cmplx.Abs(tejido.SumaEstrella(q, k, 1))/pk)
+	}
+	fmt.Println("signo solo (k par, p=31): p*N = p^k + eps*(p-1)*p^(k/2)")
+	for k := 2; k <= 8; k += 2 {
+		n := tejido.ContarCerosCaja(31, k, 31)
+		eps := (31*float64(n) - math.Pow(31, float64(k))) / (30 * math.Pow(31, float64(k)/2))
+		fmt.Printf("  k=%d  eps=%+.9f\n", k, eps)
+	}
+	const pg = 1009
+	fmt.Printf("cajas de lado L sobre p=%d (raiz de p = %.1f): error relativo |pN/L^k - 1|\n", pg, math.Sqrt(pg))
+	fmt.Println("  L \\ k      3          4          5          6          7")
+	for _, L := range []int{16, 32, 64, 128} {
+		fmt.Printf("  %-5d", L)
+		for k := 3; k <= 7; k++ {
+			n := tejido.ContarCerosCaja(pg, k, L)
+			fmt.Printf("  %.2e", math.Abs(pg*float64(n)/math.Pow(float64(L), float64(k))-1))
+		}
+		fmt.Println()
+	}
+	fmt.Print("umbral de la cota, exponente de p: ")
+	for _, k := range []int{3, 5, 10, 100, 1000} {
+		fmt.Printf("k=%d: %.4f  ", k, tejido.ExponenteUmbral(k))
+	}
+	fmt.Println()
 }
 

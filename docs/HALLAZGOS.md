@@ -81,3 +81,58 @@ pie: **¿cómo teje el punto?** O sea, qué objeto hace de superficie para ℤ y
 cuenta su forma de intersección.
 
 **Reproducir:** `go run ./cmd/tejido`.
+
+---
+
+## H2 — La cadena: la serie cancela √p por eslabón, el paralelo una sola vez
+
+**De dónde sale.** En la nota del anuncio de Alpöge (alpo.ge/remark.pdf, nota
+al pie 3) la pieza central es una «demostración de Weil por el signo» con la
+cuádrica camino x₁x₂ + x₂x₃ + ··· + xₖ₋₁xₖ y Parseval iterado k veces; la
+prueba completa reemplaza la multiplicidad de Stepanov por una cadena de theta
+lifts de largo √X, donde cada eslabón gana una unidad. Este piso es un modelo de
+juguete de esa idea sobre F_p, no una reproducción de la prueba.
+
+**La idea del capitán, hecha álgebra.** Como cada término de la cuádrica une
+dos vecinos, su suma exponencial S_k(h) = Σ e_p(h·Q_k(x)) es un producto de
+matrices de transferencia M_ab = e_p(h·a·b): **la serie es un producto de
+matrices**. Para h ≠ 0, M/√p es unitaria, así que cada eslabón cancela √p.
+El control es la estrella x₁(x₂ + ··· + xₖ), donde todos los eslabones cuelgan
+en paralelo de un solo punto.
+
+**Mediciones** (`go run ./cmd/tejido`, p = 101):
+
+| k | \|S\| camino / pᵏ | \|S\| estrella / pᵏ |
+|---|---|---|
+| 2, 3 | 9,9 × 10⁻³ | 9,9 × 10⁻³ |
+| 4, 5 | 9,8 × 10⁻⁵ | 9,9 × 10⁻³ |
+| 6, 7 | 9,7 × 10⁻⁷ | 9,9 × 10⁻³ |
+| 8, 9 | 9,6 × 10⁻⁹ | 9,9 × 10⁻³ |
+
+- **Veredictos pre-registrados y cumplidos:** \|S\| = p^(k/2) para k par y
+  p^((k+1)/2) para k impar, exacto a 10⁻⁹ en p = 11 y 101, k = 2…9. La estrella
+  da p^(k−1) para todo largo: cancela una vez y nunca más.
+- **La escalera.** La cancelación sube de a dos eslabones: la cuádrica camino
+  con k impar es degenerada (rango k − 1). Hace falta cerrar el par para ganar.
+- **Solo el signo.** Para k par, p·N = pᵏ + ε·(p − 1)·p^(k/2) con ε = +1
+  exacto (p = 31, k = 2…8), contando N con un programa dinámico independiente
+  que no usa sumas exponenciales.
+- **Cajas.** Contando soluciones en [0, L)ᵏ, el error obedece la cota de la
+  cadena \|p·N − Lᵏ\| ≤ (p − 1)·p^((k−1)/2)·L en todos los casos probados. La
+  cota gana desde L > p^(½ + 1/(k−1)): **el exceso sobre ½ es uno sobre los
+  eslabones**, así que el ½ de Riemann aparece al final de una cadena larga.
+  En p = 1009 el error relativo medido baja con L y con k (por ejemplo, L =
+  128: 6,9 con k = 3 y 1,6 × 10⁻⁴ con k = 6), con la misma escalera par/impar.
+
+**Lectura honesta.** Todo esto es clásico: sumas de Gauss de formas
+cuadráticas. Lo propio es la lectura: la serie como producto de matrices, el
+paralelo como control, y el exponente ½ + 1/(k − 1) como la forma en que la
+cadena se acerca a la recta crítica. En el caso real el largo de la cadena
+está atado a X (√X lifts), y ahí está todo el trabajo que este juguete no hace.
+
+**Un error del Doc, anotado.** El primer test del umbral pedía 0,5 ± 10⁻³ en
+k = 1001 y falló: el valor exacto es 0,5 + 1/1000. El test ahora verifica la
+fórmula exacta ½ + 1/(k − 1).
+
+**Reproducir:** `go run ./cmd/tejido` (el piso 4 tarda alrededor de un minuto:
+el conteo en cajas es un programa dinámico de costo k·L²·p).
