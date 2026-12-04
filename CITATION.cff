@@ -15,7 +15,7 @@ authors:
 license: Apache-2.0
 repository-code: "https://github.com/nicoconvoz/Hiperespacio"
 url: "https://nicoconvoz.github.io/Hiperespacio/"
-version: "1.3.0"
+version: "1.3.1"
 doi: "10.5281/zenodo.24695692"
 date-released: "2026-11-30"
 keywords:
@@ -26,3 +26,214 @@ keywords:
   - echolocation
   - reproducible-research
   - go
+references:
+  - type: article
+    title: "Numbers of solutions of equations in finite fields"
+    authors:
+      - family-names: "Weil"
+        given-names: "André"
+    year: 1949
+    doi: "10.1090/S0002-9904-1949-09219-4"
+    notes: "Piso 2: la superficie E × E de Weil y su índice de Hodge"
+  - type: article
+    title: "Zur Theorie der abstrakten elliptischen Funktionenkörper III. Die Struktur des Meromorphismenrings. Die Riemannsche Vermutung"
+    authors:
+      - family-names: "Hasse"
+        given-names: "Helmut"
+    year: 1936
+    doi: "10.1515/crll.1936.175.193"
+    notes: "Piso 2: la cota de Hasse para curvas elípticas"
+  - type: article
+    title: "Les Variétés sur le Corps à un Élément"
+    authors:
+      - family-names: "Soulé"
+        given-names: "C."
+    year: 2004
+    doi: "10.17323/1609-4514-2004-4-1-217-244"
+    notes: "Piso 1: el cuerpo de un elemento, F₁"
+  - type: article
+    title: "Schemes over F₁"
+    authors:
+      - family-names: "Deitmar"
+        given-names: "Anton"
+    year: 2005
+    doi: "10.1007/0-8176-4447-4_6"
+    notes: "Piso 1: esquemas sobre F₁"
+  - type: article
+    title: "Schemes over F₁ and zeta functions"
+    authors:
+      - family-names: "Connes"
+        given-names: "Alain"
+      - family-names: "Consani"
+        given-names: "Caterina"
+    year: 2010
+    doi: "10.1112/S0010437X09004692"
+    notes: "Pisos 1 y 3: F₁ y funciones zeta"
+  - type: article
+    title: "Lambda-rings and the field with one element"
+    authors:
+      - family-names: "Borger"
+        given-names: "James"
+    year: 2009
+    doi: "10.48550/arXiv.0906.3146"
+    notes: "Piso 1: anillos lambda y el cuerpo de un elemento"
+  - type: article
+    title: "On the order of magnitude of the difference between consecutive prime numbers"
+    authors:
+      - family-names: "Cramér"
+        given-names: "Harald"
+    year: 1936
+    doi: "10.4064/aa-2-1-23-46"
+    notes: "Piso 3: el control de primos falsos de Cramér"
+  - type: article
+    title: "On the number of points of a hyperelliptic curve over a finite prime field"
+    authors:
+      - family-names: "Stepanov"
+        given-names: "S A"
+    year: 1969
+    doi: "10.1070/IM1969v003n05ABEH000834"
+    notes: "Piso 4: el método de Stepanov, raíz del truco central del anuncio de Alpöge"
+  - type: article
+    title: "The Spectral Dimension of the Universe is Scale Dependent"
+    authors:
+      - family-names: "Ambjørn"
+        given-names: "J."
+      - family-names: "Jurkiewicz"
+        given-names: "J."
+      - family-names: "Loll"
+        given-names: "R."
+    year: 2005
+    doi: "10.1103/PhysRevLett.95.171301"
+    notes: "Piso 5: la dimensión espectral, medida por un caminante"
+  - type: article
+    title: "Collective dynamics of ‘small-world’ networks"
+    authors:
+      - family-names: "Watts"
+        given-names: "Duncan J."
+      - family-names: "Strogatz"
+        given-names: "Steven H."
+    year: 1998
+    doi: "10.1038/30918"
+    notes: "Pisos 5 y 7: puentes y mundo pequeño"
+  - type: article
+    title: "On the Unification Problem in Physics"
+    authors:
+      - family-names: "Kaluza"
+        given-names: "Theodor"
+    year: 2018
+    doi: "10.1142/S0218271818700017"
+    notes: "Pisos 5 y 8: dimensiones compactas (traducción al inglés del trabajo de Kaluza de 1921)"
+  - type: article
+    title: "Quantentheorie und fünfdimensionale Relativitätstheorie"
+    authors:
+      - family-names: "Klein"
+        given-names: "Oskar"
+    year: 1926
+    doi: "10.1007/BF01397481"
+    notes: "Pisos 5 y 8: dimensiones compactas de Kaluza-Klein"
+  - type: article
+    title: "A relational model of data for large shared data banks"
+    authors:
+      - family-names: "Codd"
+        given-names: "E. F."
+    year: 1970
+    doi: "10.1145/362384.362685"
+    notes: "Pisos 5 y 7: la palabra Venn como selección con criterio y rango"
+  - type: article
+    title: "Can One Hear the Shape of a Drum?"
+    authors:
+      - family-names: "Kac"
+        given-names: "Mark"
+    year: 1966
+    doi: "10.1080/00029890.1966.11970915"
+    notes: "Piso 6: oír la forma de un tambor, el murciélago"
+  - type: article
+    title: "Did the Universe evolve?"
+    authors:
+      - family-names: "Smolin"
+        given-names: "L"
+    year: 1992
+    doi: "10.1088/0264-9381/9/1/016"
+    notes: "Piso 7: universos hijos tras el colapso, marco de la membrana"
+  - type: article
+    title: "Radial motion into an Einstein–Rosen bridge"
+    authors:
+      - family-names: "Popławski"
+        given-names: "Nikodem J."
+    year: 2010
+    doi: "10.1016/j.physletb.2010.03.029"
+    notes: "Piso 7: universo nuevo adentro de un agujero negro, marco de la membrana"
+  - type: article
+    title: "Significance of Electromagnetic Potentials in the Quantum Theory"
+    authors:
+      - family-names: "Aharonov"
+        given-names: "Y."
+      - family-names: "Bohm"
+        given-names: "D."
+    year: 1959
+    doi: "10.1103/PhysRev.115.485"
+    notes: "Pisos 8, 9 y 11: el vórtice se oye sin tocarlo (Aharonov-Bohm)"
+  - type: article
+    title: "Unitary Triangularization of a Nonsymmetric Matrix"
+    authors:
+      - family-names: "Householder"
+        given-names: "Alston S."
+    year: 1958
+    doi: "10.1145/320941.320947"
+    notes: "Piso 9: reducción de Householder para el espectro del circuito"
+  - type: article
+    title: "Computer \"Experiments\" on Classical Fluids. I. Thermodynamical Properties of Lennard-Jones Molecules"
+    authors:
+      - family-names: "Verlet"
+        given-names: "Loup"
+    year: 1967
+    doi: "10.1103/PhysRev.159.98"
+    notes: "Piso 9: integración temporal del circuito (Verlet)"
+  - type: article
+    title: "A computer simulation method for the calculation of equilibrium constants for the formation of physical clusters of molecules: Application to small water clusters"
+    authors:
+      - family-names: "Swope"
+        given-names: "William C."
+      - family-names: "Andersen"
+        given-names: "Hans C."
+      - family-names: "Berens"
+        given-names: "Peter H."
+      - family-names: "Wilson"
+        given-names: "Kent R."
+    year: 1982
+    doi: "10.1063/1.442716"
+    notes: "Piso 9: integración temporal del circuito (Verlet de velocidades)"
+  - type: article
+    title: "Über ein leichtes Verfahren die in der Theorie der Säcularstörungen vorkommenden Gleichungen numerisch aufzulösen"
+    authors:
+      - family-names: "Jacobi"
+        given-names: "Carl Gustav Jacob"
+    year: 1846
+    doi: "10.1515/crll.1846.30.51"
+    notes: "Pisos 2 y 3: autovalores por rotaciones de Jacobi"
+  - type: conference-paper
+    title: "Sur les analogues algébriques des groupes semi-simples complexes"
+    authors:
+      - family-names: "Tits"
+        given-names: "Jacques"
+    year: 1957
+    notes: "Piso 1: el origen del cuerpo de un elemento"
+  - type: book
+    title: "Black Holes: The Membrane Paradigm"
+    authors:
+      - family-names: "Thorne"
+        given-names: "Kip S."
+      - family-names: "Price"
+        given-names: "Richard H."
+      - family-names: "Macdonald"
+        given-names: "Douglas A."
+    year: 1986
+    notes: "Piso 7: el paradigma de la membrana"
+  - type: generic
+    title: "Remark: announcement of a Lean proof of the Riemann Hypothesis"
+    authors:
+      - family-names: "Alpöge"
+        given-names: "Levent"
+    year: 2026
+    url: "https://alpo.ge/remark.pdf"
+    notes: "Piso 4: la cuádrica camino es un juguete de su truco central"
