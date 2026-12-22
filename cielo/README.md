@@ -49,13 +49,17 @@ ordena bien, pero las altas suenan bajas y el valor depende de la señal. Con ru
 De las 22 que suenan más altas, 19 tienen más de 7.000 K, donde viven las estrellas que pulsan con muchos modos. El programa
 no usa la temperatura.
 
-**WZ Sculptoris (TIC 70489756).** Suena 4,17 ± 0,02. Copias suyas, con los mismos horarios y ruido: 3 ritmos 2,63; 4 ritmos
-3,85; 5 a 7 ritmos entre 3,91 y 3,93. Entonces recorre **al menos cuatro dimensiones**; no se distingue 4 de 7. Sus cuatro
-ritmos más fuertes son 10,423 · 15,208 · 9,684 · 12,331 vueltas por día. Es una pulsante ya conocida: el
-[catálogo VSX](https://vsx.aavso.org) le da un período de 0,095938 días, que son 10,423 vueltas por día.
+**WZ Sculptoris (TIC 70489756).** Tiene al menos cuatro ritmos independientes: 10,424 · 15,207 · 9,687 · 12,330 vueltas por
+día, entre 42 y 222 veces por encima de lo que queda. Los cuatro aparecen en cada mitad de los datos (13 veces o más), y
+ninguna combinación de hasta seis términos los relaciona a menos de 3 anchos de línea. Por eso su luz recorre **al menos cuatro
+dimensiones**. Es una pulsante ya conocida: el [catálogo VSX](https://vsx.aavso.org) le da 0,095938 días, 10,423 vueltas por día.
+
+**Lo que el murciélago no prueba solo.** La estrella suena 4,17 ± 0,02. Copias con 3 ritmos suenan 2,61 y con 4 a 7, entre 3,84
+y 3,93. Pero 3 ritmos con todo el sobrante (26 %) puesto como ruido suenan 4,23. El murciélago la señaló; las cuatro
+dimensiones las sostiene el conteo de ritmos (`firmes.py`). La estrella se eligió después de mirar las que sonaban cerca de 4.
 
 **Límites.** El conteo de ritmos y la dimensión se parecen poco en el conjunto (correlación de rangos cerca de 0,3, según cómo se ordenen los empates): los eclipses
 engañan al conteo, porque un solo ritmo anguloso parece muchos. La estrella de la izquierda del dibujo suena 0,91.
 En las que suenan cerca de 5, muchos ritmos y ruido no se separan.
 
-**Reproducir.** `repasar.py`, `oir.py`, `ritmos.py`, `pared.py` y `dibujar.py`, en ese orden. Las curvas no se guardan aquí.
+**Reproducir.** `repasar.py`, `oir.py`, `ritmos.py`, `pared.py`, `firmes.py` y `dibujar.py`, en ese orden. Las curvas no se guardan aquí.

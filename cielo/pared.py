@@ -21,5 +21,6 @@ if __name__=="__main__":
     h=T/2+t[0]; 
     for q in range(1,8):
         g=sum(np.stack([B[1+2*j],B[2+2*j]]).T@c[1+2*j:3+2*j] for j in o[:q]); add(f"copia {q} ritmos",g+rng.normal(0,a[6],len(k))); 
+        rest=(f-f.mean()-(g-g.mean())).std(); add(f"copia {q} ritmos + ruido de todo lo que falta ({100*rest/f.std():.0f} %)",g+rng.normal(0,rest,len(k)))
     with Pool(3) as p: v=np.array(p.map(f1,jobs))
     for x in dict.fromkeys(tag): w=v[[y==x for y in tag]]; print(x,round(w.mean(),2),"+-",round(w.std(),2))
