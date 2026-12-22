@@ -14,3 +14,32 @@ por una boca sale por la otra. Al cruzar, el reloj gira; con el Siete, r pasa a 
 4. **El 7 no es especial.** Con el Siete adentro, cruzar siempre para el mismo lado recorre 1, 2, 4, 8, 7, 5 y vuelve al 1. El 7 es una parada más.
 
 **Qué no dice.** Es un modelo. No se conoce ningún agujero de gusano real.
+
+## Resultado (2026-12-22)
+
+![Una gota de murmullo entra por una boca y sale por la otra](gusano.png)
+
+*A los 30, 120 y 1.200 pasos. Los cuadros blancos son las bocas. La gota sale de la izquierda en la hoja 1, roja. Lo que cruza aparece a la derecha en la
+hoja 2, amarilla: el Siete, r → 2r. Lo rojo de los bordes derechos llega por afuera, dando la vuelta al plano.*
+
+| Pronóstico | Qué salió | ¿Se cumplió? |
+|---|---|---|
+| 1. Desde afuera no se nota | Rodear una boca, la otra o las dos deja las 9 hojas igual | Sí |
+| 2 y 3. Bocas y giro exactos en todos los mapas | 9.998 de 10.000 | **No, por dos** |
+| 4. El 7 no es especial | 1 → 2 → 4 → 8 → 7 → 5 → 1 | Sí |
+
+**Los dos mapas que fallaron.** El túnel no llevaba ningún giro y sus propias bocas estaban a 3 lugares. En 4 pasos el eco entra por una, sale por la otra
+y vuelve al comienzo: el murciélago se oye a sí mismo por adentro del túnel. Con el Siete adentro no pasa, porque vuelve en otra hoja. Con las bocas a 5
+lugares o más, ningún eco de 4 pasos alcanza a dar esa vuelta: **10.000 de 10.000**. Esa condición se agregó después de ver el fallo. Con las bocas a 1
+lugar o más acierta 880 de 1.000.
+
+**Cómo se oye una boca.** En las cuatro esquinas falta un cuadrado del tejido, y tres lugares de cada una suenan más débil: 34 vueltas de 256 en vez de
+36. Esas doce marcas dan el lugar y el tamaño.
+
+**Sobre el 7.** Si además las bocas tuvieran un giro propio, rodear **las dos juntas** sólo podría sumar hojas, nunca multiplicar. En las 2.916
+combinaciones de giros, sumar 7 sale 243 veces, igual que 1, 2, 4, 5 y 8. Las más frecuentes son 9 (540), 3 y 6 (459 cada una).
+
+**Límites.** El eco es exacto, sin ruido. La brújula lee el giro parada al lado de la boca, en un solo paso. Que rodear no se note es consecuencia de cómo se tejió:
+el giro se puso sólo adentro. Es un asa de la topología conocida, y no una prueba de que existan agujeros de gusano.
+
+**Reproducir.** `go run ./cmd/gusano docs/gusano.png` y `go test ./tejido -run 'Wormhole|NearTunnel'`.

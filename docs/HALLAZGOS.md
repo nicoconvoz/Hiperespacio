@@ -921,3 +921,11 @@ Con datos públicos, no con el espacio tejido. Detalle, límites y programas en 
   encontraron publicados; faltó consultar ADS y SIMBAD, así que no se afirma que sean nuevos.
 - **La prueba a ciegas de Yui.** El conteo de ritmos acierta 98, 94 y 75 % con ruido de 5, 10 y 25 %. El murciélago, 76, 78 y 53 %.
   Dos pronósticos fallaron y quedaron escritos. Las cuatro dimensiones las sostiene el conteo, no el murciélago.
+
+## El agujero de gusano tejido (idea del Capitán)
+
+![Una gota entra por una boca y sale por la otra en otra hoja](gusano.png)
+
+Dos bocas lejanas unidas por un túnel que esconde un giro del reloj. Desde afuera no se nota. El murciélago encuentra las bocas a ciegas y la brújula lee
+el giro: 10.000 mapas de 10.000 con las bocas a 5 lugares o más. A 3 lugares fallaron 2 de 10.000, contra lo pronosticado. El 7 no es especial. Detalle
+en [gusano.md](gusano.md).
