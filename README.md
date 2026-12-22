@@ -55,11 +55,11 @@ un modelo aleatorio con la misma densidad no lo hace.
 
 ## Citar
 
-DOI de esta versión (v1.5.0): [PENDIENTE150](https://doi.org/PENDIENTE150) · v1.4.0: [10.5281/zenodo.25512039](https://doi.org/10.5281/zenodo.25512039) · v1.3.1: [10.5281/zenodo.24826333](https://doi.org/10.5281/zenodo.24826333) · v1.3.0: [10.5281/zenodo.24698036](https://doi.org/10.5281/zenodo.24698036) · v1.2.0: [10.5281/zenodo.24696911](https://doi.org/10.5281/zenodo.24696911) · v1.1.0: [10.5281/zenodo.24696694](https://doi.org/10.5281/zenodo.24696694) · v1.0.0: [10.5281/zenodo.24695693](https://doi.org/10.5281/zenodo.24695693) · DOI del proyecto, todas las versiones: [10.5281/zenodo.24695692](https://doi.org/10.5281/zenodo.24695692)
+DOI de esta versión (v1.5.0): [10.5281/zenodo.25512725](https://doi.org/10.5281/zenodo.25512725) · v1.4.0: [10.5281/zenodo.25512039](https://doi.org/10.5281/zenodo.25512039) · v1.3.1: [10.5281/zenodo.24826333](https://doi.org/10.5281/zenodo.24826333) · v1.3.0: [10.5281/zenodo.24698036](https://doi.org/10.5281/zenodo.24698036) · v1.2.0: [10.5281/zenodo.24696911](https://doi.org/10.5281/zenodo.24696911) · v1.1.0: [10.5281/zenodo.24696694](https://doi.org/10.5281/zenodo.24696694) · v1.0.0: [10.5281/zenodo.24695693](https://doi.org/10.5281/zenodo.24695693) · DOI del proyecto, todas las versiones: [10.5281/zenodo.24695692](https://doi.org/10.5281/zenodo.24695692)
 
 ```
 Nicolás Astorga y Resources Open Doors S.A.S., "Hiperespacio", v1.5.0, 2026.
-https://doi.org/PENDIENTE150
+https://doi.org/10.5281/zenodo.25512725
 ```
 
 ## Donaciones
