@@ -13,7 +13,7 @@ piso 7: el nudo (enlaces concentrados en una bola, medidos con la dimensión esp
 No cubre: el conteo sobre F₁ y la superficie E × E ([01-f1-y-la-superficie.md](01-f1-y-la-superficie.md)), la
 positividad de Weil ([02-positividad-de-weil.md](02-positividad-de-weil.md)), la cadena de sumas
 exponenciales (capítulo 03), el murciélago que reconstruye pliegues por eco (capítulo 05, que reutiliza
-`Calor` y `OrganismoVenn`, `tejido/murcielago.go:27`, `tejido/murcielago.go:50`), ni el vórtice y el circuito
+`Calor` y `OrganismoVenn`, `tejido/murcielago.go:27`, `tejido/estrategia.go:13`), ni el vórtice y el circuito
 del Siete, que tienen su propio `avanzar` (`tejido/vortice.go:150`). La impresión de tablas la hace
 `cmd/tejido` (`cmd/tejido/main.go:155-182`, `cmd/tejido/nudo.go:11-40`) y no se especifica aquí.
 

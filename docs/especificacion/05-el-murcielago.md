@@ -27,19 +27,19 @@ El resultado medido de referencia es el hallazgo H4 (`docs/HALLAZGOS.md:206-259`
 
 | Símbolo | Significado |
 |---|---|
-| L | Lado del toro base; `base.lado` (`tejido/organismo.go:24`, `tejido/murcielago.go:49`). |
+| L | Lado del toro base; `base.lado` (`tejido/organismo.go:24`, `tejido/estrategia.go:14`). |
 | G₀ = (ℤ/L)³ | Toro base de vecinos más próximos, construido por `Toro(L, 3)` (`tejido/organismo.go:43-60`). |
 | n = L³ | Número de sitios de la base, `base.N()` (`tejido/organismo.go:28`). |
-| índice de sitio | s = x + L·y + L²·z, con x, y, z ∈ [0, L) (`tejido/murcielago.go:52-55`). |
+| índice de sitio | s = x + L·y + L²·z, con x, y, z ∈ [0, L) (`tejido/murcielago.go:58-61`). |
 | F ⊂ [0, n) | Conjunto de pliegues: sitios k de la base unidos por un puente A_k — B_k, entregados por `PlieguesVenn` (`tejido/organismo.go:211-254`). |
 | `con` | Organismo plegado: dos copias A (índices 0..n−1) y B (índices n..2n−1) de G₀ más los puentes k — n+k, k ∈ F (`tejido/organismo.go:189-209`). |
-| `sin` ("silencio") | El mismo organismo sin puentes: `OrganismoVenn(base, PalabraVenn{})` (`tejido/murcielago.go:50`); con `Regiones = 0`, `PlieguesVenn` devuelve `nil` (`tejido/organismo.go:215-217`). |
+| `sin` ("silencio") | El mismo organismo sin puentes: `OrganismoVenn(base, PalabraVenn{})` (`tejido/estrategia.go:13`); con `Regiones = 0`, `PlieguesVenn` devuelve `nil` (`tejido/organismo.go:215-217`). |
 | ‖a − b‖ | Distancia de saltos en el toro (métrica ℓ¹ con vuelta), ‖a − b‖ = Σ_j min(|a_j − b_j|, L − |a_j − b_j|); implementada en la prueba como `distToro` (`tejido/murcielago_test.go:8-25`). |
 | d(s) | Distancia al pliegue más cercano: d(s) = min_{k∈F} ‖s − k‖. |
 | D(s) | Distancia registrada en el mapa: D(s) = max(d(s), 1) (`tejido/murcielago.go:40`). |
 | P_s^G(t) | Probabilidad de retorno a s en el paso t del caminante perezoso sobre G, tal como la computa `Calor` en float64 (`tejido/organismo.go:103-116`). |
 | E(s) | Primer eco: min{t ∈ [1, T] : P_s^sin(t) ≠ P_s^con(t)}, o 0 si no existe (`tejido/murcielago.go:26-34`). |
-| corte | Altura z de la rebanada desde la que se escucha; se reduce módulo L (`tejido/murcielago.go:53`). |
+| corte | Altura z de la rebanada desde la que se escucha; se reduce módulo L (`tejido/murcielago.go:59`). |
 | pie | Celda (x, y) de la rebanada cuya columna contiene un pliegue. |
 
 Caminante perezoso (`tejido/organismo.go:118-131`): en cada paso, cada sitio u conserva p(u)/2 y reparte p(u)/2 en
@@ -140,8 +140,8 @@ se cumplió en los 343 lugares sin excepción (H4, `docs/HALLAZGOS.md:225-226`).
 | Campo | Contenido |
 |---|---|
 | `Lado` | L de la base. |
-| `Corte` | Altura z escuchada (sin reducir módulo L; se guarda el argumento tal cual, `tejido/murcielago.go:56`). |
-| `D` | L² enteros; `D[x + L·y]` = D(x, y, corte) o el centinela 2³⁰ si no hubo eco (`tejido/murcielago.go:60-62`). |
+| `Corte` | Altura z escuchada (sin reducir módulo L; se guarda el argumento tal cual, `tejido/murcielago.go:62`). |
+| `D` | L² enteros; `D[x + L·y]` = D(x, y, corte) o el centinela 2³⁰ si no hubo eco (`tejido/estrategia.go:17-19`). |
 | `Pliegues` | Pliegues localizados, como índices de sitio de la base. |
 | `Escuchas` | Ecos gastados (llamadas a `PrimerEco`). |
 | `Vistas` | Sólo lo llena `Volar`: una `Mapa` por rebanada. |
@@ -151,25 +151,25 @@ se cumplió en los 343 lugares sin excepción (H4, `docs/HALLAZGOS.md:225-226`).
 `func Ecolocar(base *Red, con *Red, corte int) Mapa` (`tejido/murcielago.go:48`).
 
 - `base` debe ser un toro tridimensional construido por `Toro(L, 3)`: el índice de sitio usa L² · z
-  (`tejido/murcielago.go:54`) y `base.lado` (`tejido/murcielago.go:49`). No se verifica `base.dim == 3`, ni que la
+  (`tejido/murcielago.go:60`) y `base.lado` (`tejido/estrategia.go:14`). No se verifica `base.dim == 3`, ni que la
   base sea un toro: si `base.lado == 0` (por ejemplo una `Red` de `Producto` u otra que no venga de `Toro`), `sitio` y
-  `d` dividen por cero en `x%L` (`tejido/murcielago.go:53`, `:70`) y la función hace pánico.
+  `d` dividen por cero en `x%L` (`tejido/murcielago.go:59`, `:70`) y la función hace pánico.
 - `con` debe ser `OrganismoVenn(base, w)` para alguna palabra w; el silencio se reconstruye internamente
-  (`tejido/murcielago.go:50`).
+  (`tejido/estrategia.go:13`).
 - `corte` es cualquier entero; se reduce módulo L al indexar.
-- Horizonte fijo T = 2·(⌊3L/2⌋ + 1) (`tejido/murcielago.go:51`). Como el diámetro de (ℤ/L)³ es 3·⌊L/2⌋ ≤ ⌊3L/2⌋,
+- Horizonte fijo T = 2·(⌊3L/2⌋ + 1) (`tejido/estrategia.go:14`). Como el diámetro de (ℤ/L)³ es 3·⌊L/2⌋ ≤ ⌊3L/2⌋,
   T ≥ 2·(diámetro + 1) y todo pliegue de la base es audible desde cualquier sitio. Para L = 15, T = 46.
 
 ### 3.3 Algoritmo
 
-**Fase 1: escucha de la rebanada** (`tejido/murcielago.go:57-69`). Para cada (x, y) ∈ [0, L)², en orden y mayor,
+**Fase 1: escucha de la rebanada** (`tejido/murcielago.go:63-69`). Para cada (x, y) ∈ [0, L)², en orden y mayor,
 x menor:
 
     D(x, y) = E(sitio(x, y, corte)) / 2      si E ≠ 0,
             = 2³⁰                            si E = 0.
 
 Por la ley del §1, D(x, y) = max(d(x, y, corte), 1). La función auxiliar `escuchar` incrementa `Escuchas` en cada
-llamada (`tejido/murcielago.go:58`), incluidas las de la fase 2.
+llamada (`tejido/murcielago.go:63`), incluidas las de la fase 2.
 
 **Fase 2: lectura de los pies** (`tejido/murcielago.go:70-103`). Con acceso periódico
 d(x, y) = D[(x mod L) + L·(y mod L)] (`tejido/murcielago.go:70`), para cada celda con valor v y sus cuatro vecinos
@@ -209,7 +209,7 @@ hay duplicados: cada celda registra a lo sumo un sitio, de su propia columna.
 ### 3.5 Complejidad
 
 Tiempo: (L² + e)·Θ(T·n), con e ≤ L² ecos extra, T = Θ(L) y n = L³; en total Θ(L⁶) por rebanada. A esto se suma la
-reconstrucción del silencio, Θ(n) (`tejido/murcielago.go:50`), y el silencio se recalcula en cada eco porque
+reconstrucción del silencio, Θ(n) (`tejido/estrategia.go:13`), y el silencio se recalcula en cada eco porque
 `PrimerEco` llama a `Calor(sin, ...)` (`tejido/murcielago.go:27`). Como cada eco usa un `src` distinto, un caché por
 `src` no ahorra; compartir un único silencio entre fuentes por simetría del toro rompería la igualdad bit a bit del
 §1.2 punto 2, porque `avanzar` suma en orden de índice de sitio (`tejido/organismo.go:122-129`) y ese orden, relativo
@@ -218,7 +218,7 @@ Memoria: Θ(n) para el silencio, Θ(n + T) transitoria por eco, Θ(L²) para `D`
 
 ### 3.6 Determinismo
 
-Sin semillas ni aleatoriedad. La fase 1 convierte el eco con división entera `t / 2` (`tejido/murcielago.go:63`), que
+Sin semillas ni aleatoriedad. La fase 1 convierte el eco con división entera `t / 2` (`tejido/estrategia.go:20`), que
 es exacta sólo porque la ley garantiza t par; si la ley fallara (Límite 2), un t impar se truncaría sin aviso.
 El organismo de las pruebas y del programa usa `CritDisperso`, cuyo orden es el hash
 multiplicativo fijo k·2654435761 mod 2³² (`tejido/organismo.go:226-227`) con desempate por índice
@@ -346,5 +346,5 @@ formateado como texto (`cmd/tejido/mapa.go:68-74`).
    automática; tampoco el número de ecos (691) ni su descomposición en 16 ecos extra, deducida del §3.4.
 8. **Lámina.** Los puntos de "hallado" se dibujan sólo para |h| ≤ 2 (§5.3), y un error de escritura del SVG se ignora
    en silencio.
-9. **Sin protección de entrada en la fase 1.** La división entera `t / 2` (`tejido/murcielago.go:63`) truncaría un
+9. **Sin protección de entrada en la fase 1.** La división entera `t / 2` (`tejido/estrategia.go:20`) truncaría un
    eco impar sin aviso; `Ecolocar` con una base que no es toro (`lado == 0`) hace pánico (§3.2).

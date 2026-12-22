@@ -662,3 +662,22 @@ Control exploratorio con B solo. Desde la hoja 1, A y su inversa alcanzan seis h
 
 **Reproducir:** `go run ./cmd/revision carpeta_nueva` (unos 20 segundos; la
 carpeta de salida no debe existir).
+
+---
+
+## H11 — El plan de vuelo: ¿sirven las alturas equidistantes en mapas desconocidos?
+
+**La pregunta.** En H10 las cinco ternas de alturas equidistantes acertaron
+todo, pero en un solo mapa. ¿Es una regla o fue suerte del mapa?
+
+**Predicciones, escritas antes de correr** (cubo de 15, 12 pliegues sorteados
+al azar, 10.000 mapas). Salen de la ley del eco: un pliegue a altura h se
+pierde desde una rebanada cuando otro cae a h + 1 saltos o menos de su
+columna. Tratando las tres vistas como independientes:
+
+1. Las equidistantes **no** son una regla segura: mapa exacto en cerca del
+   62 % de los casos. Se da por fallada fuera del intervalo de 50 a 72 %.
+2. Le ganan al promedio de las 455 ternas por 10 puntos o más.
+3. Aparecen pliegues falsos en algunos mapas: el eco extra que decide arriba o
+   abajo puede contestarlo un tercer pliegue. El «cero falsos» de H4 no es una
+   garantía.

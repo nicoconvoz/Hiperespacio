@@ -46,22 +46,22 @@ type Mapa struct {
 // Ecolocar maps the folds of con (an OrganismoVenn over base, a 3D torus)
 // listening only from the slice z = corte, plus one extra echo per foot.
 func Ecolocar(base *Red, con *Red, corte int) Mapa {
-	L := base.lado
-	sin := OrganismoVenn(base, PalabraVenn{})
-	T := 2 * (3*L/2 + 1)
+	return trazar(base.lado, corte, oidoReal(base, con))
+}
+
+// trazar draws the map of one slice with any ear: oido(s) is the distance to
+// the nearest fold heard at site s, max(d, 1). The walker's ear (oidoReal) and
+// the exact law of the echo (oidoLey) share every decision below, so the fast
+// instrument cannot drift from the real one.
+// Both ears live in estrategia.go.
+func trazar(L, corte int, oido func(s int) int) Mapa {
 	sitio := func(x, y, z int) int {
 		x, y, z = (x%L+L)%L, (y%L+L)%L, (z%L+L)%L
 		return x + L*y + L*L*z
 	}
 	m := Mapa{Lado: L, Corte: corte, D: make([]int, L*L)}
-	escuchar := func(s int) int {
-		m.Escuchas++
-		t := PrimerEco(sin, con, s, T)
-		if t == 0 {
-			return 1 << 30
-		}
-		return t / 2
-	}
+	escuchar := func(s int) int { m.Escuchas++; return oido(s) }
+
 	for y := 0; y < L; y++ {
 		for x := 0; x < L; x++ {
 			m.D[x+L*y] = escuchar(sitio(x, y, corte))
