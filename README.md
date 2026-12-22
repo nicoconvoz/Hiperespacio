@@ -81,6 +81,10 @@ Si eso te hace sentido y querés empujar:
 > ⚠️ Mandá cada moneda **solo por su red**. Otro token u otra red se pierden y no se pueden recuperar. Las direcciones son
 > de depósito de Binance y pueden cambiar: antes de un envío grande, confirmá que siguen siendo estas en esta página.
 
+## Tripulación
+
+Las ideas y la dirección son de Nicolás Astorga. Lo ayudaron dos asistentes de inteligencia artificial: Doc (Claude, de Anthropic), en el código, las mediciones y la documentación, y Yui (Codex, de OpenAI), en la revisión independiente de H4 y H9.
+
 ## Licencia
 
 [Apache 2.0](LICENSE). Copyright 2026 Nicolás Astorga y Resources Open Doors S.A.S. (ver [NOTICE](NOTICE)).

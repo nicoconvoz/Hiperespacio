@@ -642,7 +642,7 @@ vueltas cambia el destino.
 
 ## H10 — La revisión de Yui: desde dónde escuchar y cuánto acorta el Siete
 
-**Autoría.** Yui revisó H4 y H9 el 22 de diciembre de 2026; el diseño, el
+**Autoría.** Yui (Codex, un asistente de inteligencia artificial) revisó H4 y H9 el 22 de diciembre de 2026; el diseño, el
 programa y los dos textos que siguen son suyos. El Doc volvió a correr su
 programa, obtuvo las cuatro tablas idénticas y contrastó las distancias de la
 brújula con un cálculo aparte. Son análisis posteriores a los ensayos
