@@ -71,3 +71,9 @@ engañan al conteo, porque un solo ritmo anguloso parece muchos. La estrella de 
 En las que suenan cerca de 5, muchos ritmos y ruido no se separan.
 
 **Reproducir.** `repasar.py`, `oir.py`, `ritmos.py`, `pared.py`, `firmes.py` y `dibujar.py`, en ese orden. Las curvas no se guardan aquí.
+
+## Un agujero negro estable, por eco (2026-12-22)
+
+Idea del Capitán. Se buscó si algo rebota en el agujero negro que nació del choque GW250114: **no volvió ningún eco**; uno solo del
+30 % de la campana se habría visto el 97 % de las veces. En rayos X, Cygnus X-1 brilla con desorden y GRS 1915+105, a ratos, con un
+solo ritmo. Pronósticos, uno fallado, y límites en [AGUJERO-NEGRO.md](AGUJERO-NEGRO.md).
