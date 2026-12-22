@@ -21,3 +21,9 @@ del satélite RXTE de cada uno, sin elegir por su aspecto.
 
 **Qué no puede decir.** Nada de esto muestra el interior. Un silencio no prueba que haya borde: pone un tope a lo que rebota con la
 forma supuesta.
+
+**Agregado con los archivos ya bajados y sin abrir** (el Capitán pidió usar todo el sistema): la brújula lee en qué hoja vuelve el
+eco, con la vuelta de la vibración partida en 9.
+
+6. Se buscan también cuatro ecos seguidos, separados por el mismo tiempo y que avancen siempre las mismas hojas. Pronóstico: tampoco
+   hay. Lo más fuerte aparece también en más del 5 % de las ventanas de puro ruido.
