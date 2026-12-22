@@ -14,7 +14,9 @@ funden. Hiperespacio la lleva once pisos más arriba y mide cada uno.
 
 > **El Siete y la costura.** En la brújula de Nicolás Astorga, el tercer vórtice deja fija únicamente la hoja 7. Yui (Codex, OpenAI) derivó y verificó que rodear primero la costura y después el núcleo A desplaza el reloj siete posiciones. Repetir esa pareja permite llegar a cualquiera de las nueve hojas. La prueba con lazos de la red cubrió los 81 pares de origen y destino. [Leer el informe](docs/siete-y-costura.md).
 
-> **El cielo de verdad.** La luz de la estrella WZ Sculptoris tiene al menos cuatro ritmos independientes, pronosticados para 2018 antes de mirar y encontrados allí. Dos ya se habían publicado en 1980. Son dimensiones de su comportamiento, no del espacio. [Ver las mediciones](cielo/README.md).
+> **El agujero de gusano tejido.** Dos bocas lejanas del plano, unidas por un túnel que esconde un giro del reloj. Desde afuera no se nota. Caminando primero la base entera, idea de Nicolás Astorga, y mandando después dos sondas por boca, cuya demostración es de Yui, se recuperaron las bocas, las parejas y los giros en 21.000 mapas de 21.000, con al menos un lugar libre entre bocas. Es un modelo: no prueba que existan agujeros de gusano. [Ver el experimento](docs/gusano.md).
+
+> **El cielo de verdad.** La luz de la estrella WZ Sculptoris tiene al menos cuatro ritmos independientes, pronosticados para 2018 antes de mirar y encontrados allí. Dos ya se habían publicado en 1980. Son dimensiones de su comportamiento, no del espacio. También se escuchó el eco del Sol, donde el Siete no está, y el de un agujero negro, que no devolvió ninguno. [Ver las mediciones](cielo/README.md).
 
 ## Los pisos
 
@@ -41,6 +43,7 @@ go test ./...          # los tests de todos los pisos
 go run ./cmd/tejido    # el experimento completo, en un par de minutos
 go run ./cmd/intensidad # H12: el mapa exacto, en medio minuto
 go run ./cmd/aurea      # la palabra áurea y los controles por sorteo
+go run ./cmd/gusano     # el agujero de gusano, en unos dos minutos
 ```
 
 Sin dependencias: solo la biblioteca estándar de Go.
@@ -60,11 +63,11 @@ un modelo aleatorio con la misma densidad no lo hace.
 
 ## Citar
 
-DOI de esta versión (v1.7.0): [10.5281/zenodo.25524394](https://doi.org/10.5281/zenodo.25524394) · v1.6.0: [10.5281/zenodo.25516849](https://doi.org/10.5281/zenodo.25516849) · v1.5.0: [10.5281/zenodo.25512725](https://doi.org/10.5281/zenodo.25512725) · v1.4.0: [10.5281/zenodo.25512039](https://doi.org/10.5281/zenodo.25512039) · v1.3.1: [10.5281/zenodo.24826333](https://doi.org/10.5281/zenodo.24826333) · v1.3.0: [10.5281/zenodo.24698036](https://doi.org/10.5281/zenodo.24698036) · v1.2.0: [10.5281/zenodo.24696911](https://doi.org/10.5281/zenodo.24696911) · v1.1.0: [10.5281/zenodo.24696694](https://doi.org/10.5281/zenodo.24696694) · v1.0.0: [10.5281/zenodo.24695693](https://doi.org/10.5281/zenodo.24695693) · DOI del proyecto, todas las versiones: [10.5281/zenodo.24695692](https://doi.org/10.5281/zenodo.24695692)
+DOI de esta versión (v1.8.0): [10.5281/zenodo.PENDIENTE180](https://doi.org/10.5281/zenodo.PENDIENTE180) · v1.7.0: [10.5281/zenodo.25524394](https://doi.org/10.5281/zenodo.25524394) · v1.6.0: [10.5281/zenodo.25516849](https://doi.org/10.5281/zenodo.25516849) · v1.5.0: [10.5281/zenodo.25512725](https://doi.org/10.5281/zenodo.25512725) · v1.4.0: [10.5281/zenodo.25512039](https://doi.org/10.5281/zenodo.25512039) · v1.3.1: [10.5281/zenodo.24826333](https://doi.org/10.5281/zenodo.24826333) · v1.3.0: [10.5281/zenodo.24698036](https://doi.org/10.5281/zenodo.24698036) · v1.2.0: [10.5281/zenodo.24696911](https://doi.org/10.5281/zenodo.24696911) · v1.1.0: [10.5281/zenodo.24696694](https://doi.org/10.5281/zenodo.24696694) · v1.0.0: [10.5281/zenodo.24695693](https://doi.org/10.5281/zenodo.24695693) · DOI del proyecto, todas las versiones: [10.5281/zenodo.24695692](https://doi.org/10.5281/zenodo.24695692)
 
 ```
-Nicolás Astorga y Resources Open Doors S.A.S., "Hiperespacio", v1.7.0, 2026.
-https://doi.org/10.5281/zenodo.25524394
+Nicolás Astorga y Resources Open Doors S.A.S., "Hiperespacio", v1.8.0, 2026.
+https://doi.org/10.5281/zenodo.PENDIENTE180
 ```
 
 ## Donaciones
@@ -89,7 +92,7 @@ Si eso te hace sentido y querés empujar:
 
 ## Tripulación
 
-Las ideas y la dirección son de Nicolás Astorga. Lo ayudaron dos asistentes de inteligencia artificial: Doc (Claude, de Anthropic), en el código, las mediciones y la documentación, y Yui (Codex, de OpenAI), en la revisión independiente de H4 y H9, en la idea de oír la intensidad del eco (H12), en la derivación del Siete y la costura, y en la prueba a ciegas del cielo.
+Las ideas y la dirección son de Nicolás Astorga. Lo ayudaron dos asistentes de inteligencia artificial: Doc (Claude, de Anthropic), en el código, las mediciones y la documentación, y Yui (Codex, de OpenAI), en la revisión independiente de H4 y H9, en la idea de oír la intensidad del eco (H12), en la derivación del Siete y la costura, en la lectura del agujero de gusano con dos sondas, y en las pruebas del cielo: la prueba a ciegas y la del Siete en el Sol.
 
 ## Licencia
 

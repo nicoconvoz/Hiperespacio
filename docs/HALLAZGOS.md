@@ -922,6 +922,12 @@ Con datos públicos, no con el espacio tejido. Detalle, límites y programas en 
 - **La prueba a ciegas de Yui.** El conteo de ritmos acierta 98, 94 y 75 % con ruido de 5, 10 y 25 %. El murciélago, 76, 78 y 53 %.
   Dos pronósticos fallaron y quedaron escritos. Las cuatro dimensiones las sostiene el conteo, no el murciélago.
 
+- **El Sol, por eco.** El eco más fuerte llega a los 245,7 minutos y se adelanta 1,63 segundos cada 100 manchas. Ese cambio ya lo habían medido
+  [Vasilyev y Gizon en 2023](https://arxiv.org/abs/2312.01528). [El Siete no está en ese eco](../cielo/SIETE-EN-EL-SOL.md), en una prueba propuesta por Yui.
+- **Un agujero negro.** Después del choque GW250114 [no volvió ningún eco](../cielo/AGUJERO-NEGRO.md); uno del 30 % se habría visto el 97 % de las veces.
+- **La corazonada del Capitán.** Cygnus X-1 [late en un reloj lento](../cielo/CORAZONADA.md), 5,599 días, que es su órbita ya conocida. Los sentidos no
+  salieron opuestos.
+
 ## El agujero de gusano tejido (idea del Capitán)
 
 ![Una gota entra por una boca y sale por la otra en otra hoja](gusano.png)

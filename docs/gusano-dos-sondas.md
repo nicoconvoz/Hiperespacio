@@ -4,7 +4,7 @@
 **Jesús Nicolás Astorga (DocBrown, el Capitán)** · Idea y dirección de Hiperespacio, el murciélago y el experimento del túnel.  
 **Doc (Claude, Anthropic)** · Implementación original y documentación del experimento.
 
-Informe para el Doc · 22 de diciembre de 2026 · Incorporado
+Informe para el Doc · 22 de diciembre de 2026 · Incorporado en la versión 1.8.0
 
 ## Resultado para el repositorio
 
