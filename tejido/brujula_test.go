@@ -99,3 +99,38 @@ func TestWalkersReachThePrisonOnlyWithTwoVortices(t *testing.T) {
 		}
 	}
 }
+
+// Yui's control (H10): B alone already reaches the 9 sheets, so coverage is
+// not what the pair adds. Distances are: over the 72 ordered pairs of distinct
+// sheets, the shortest melodies add up to 180 turns with B and 122 with both.
+func TestSevenShortensTheTripBAloneCovers(t *testing.T) {
+	b := brujulaDePrueba()
+	if n := len(b.Alcanzables(1, "B")); n != 9 {
+		t.Errorf("with B alone %d sheets, want 9", n)
+	}
+	for _, c := range []struct {
+		letras    string
+		suma, max int
+	}{{"Bb", 180, 4}, {"AaBb", 122, 3}} {
+		suma, lejos := 0, 0
+		for origen := 0; origen < 9; origen++ {
+			dist := map[int]int{origen: 0}
+			for cola := []int{origen}; len(cola) > 0; cola = cola[1:] {
+				for _, l := range c.letras {
+					s := b.Tocar(cola[0], string(l))
+					if _, ok := dist[s]; !ok {
+						dist[s] = dist[cola[0]] + 1
+						cola = append(cola, s)
+					}
+				}
+			}
+			for _, d := range dist {
+				suma += d
+				lejos = max(lejos, d)
+			}
+		}
+		if suma != c.suma || lejos != c.max {
+			t.Errorf("%s: total %d, farthest %d; want %d, %d", c.letras, suma, lejos, c.suma, c.max)
+		}
+	}
+}

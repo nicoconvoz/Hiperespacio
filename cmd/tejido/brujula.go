@@ -29,8 +29,8 @@ func pisoBrujula() {
 	fmt.Println("\n== 11. LA BRUJULA HIPERESPACIAL: la melodia que lleva a cada hoja ==")
 	b := tejido.NuevaBrujula(21, 5, 13, 10)
 	fmt.Printf("  el orden importa: A y despues B lleva el 1 al %d; B y despues A, al %d\n", b.Tocar(1, "AB"), b.Tocar(1, "BA"))
-	fmt.Printf("  hojas alcanzables desde el 1: solo con el Siete %v; con los dos vortices %v; movimientos del grupo: %d\n",
-		nombres(b.Alcanzables(1, "A")), nombres(b.Alcanzables(1, "AB")), b.TamanoGrupo())
+	fmt.Printf("  hojas alcanzables desde el 1: solo con el Siete %v; solo con B %v; con los dos vortices %v; movimientos del grupo: %d\n",
+		nombres(b.Alcanzables(1, "A")), nombres(b.Alcanzables(1, "B")), nombres(b.Alcanzables(1, "AB")), b.TamanoGrupo())
 	fmt.Println("  destino   melodia   camino por las hojas")
 	var muestras []float64
 	const tasa = 22050

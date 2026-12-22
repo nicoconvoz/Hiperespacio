@@ -241,7 +241,7 @@ decide si es arriba o abajo.
   **eclipse**. Desde un solo lugar cada eco cuenta solo lo más cercano.
 - **La regla general, no un parche: el murciélago vuela.** Escuchando desde
   tres alturas (z = 2, 7, 12) y juntando lo visto: **12 de 12, en el lugar
-  exacto, cero falsos**, con 691 ecos para un cuerpo de 3.375 lugares.
+  exacto, cero falsos**, con 691 ecos para un cuerpo de 3.375 lugares. (H10 mide todas las parejas y ternas de alturas.)
 
 La lámina está en [mapa-murcielago.svg](mapa-murcielago.svg): las tres
 rebanadas escuchadas, cada pliegue real como un anillo con su altura y cada
@@ -602,7 +602,7 @@ que no se pisen.
   llevar el reloj por lazos reales de la red que rodean cada núcleo (siete
   palabras probadas, con vueltas en los dos sentidos).
 - **Se abren los lugares inexplorados:** solo con el Siete se alcanzan las 6
-  hojas del anillo; con los dos vórtices, las 9, la cárcel incluida, sin ramas.
+  hojas del anillo; con los dos vórtices, las 9, la cárcel incluida, sin ramas. (Corregido en H10: B solo ya alcanza las 9; combinar acorta el camino.)
   Los dos giros generan 54 movimientos: el grupo afín de Z/9 (9 traslaciones
   por 6 unidades).
 - **La brújula:** para cada hoja de destino devuelve la melodía más corta, y se
@@ -637,3 +637,28 @@ desde el mismo punto. Es la primera vez en el laboratorio que el orden de las
 vueltas cambia el destino.
 
 **Reproducir:** `go run ./cmd/tejido -piso 11` (un segundo).
+
+---
+
+## H10 — La revisión de Yui: desde dónde escuchar y cuánto acorta el Siete
+
+**Autoría.** Yui revisó H4 y H9 el 22 de diciembre de 2026; el diseño, el
+programa y los dos textos que siguen son suyos. El Doc volvió a correr su
+programa, obtuvo las cuatro tablas idénticas y contrastó las distancias de la
+brújula con un cálculo aparte. Son análisis posteriores a los ensayos
+originales, no predicciones pre-registradas.
+
+**Qué corrige.** A H9 le faltaba el control con B solo. Que se alcancen las 9
+hojas no se debe a combinar los dos vórtices: B solo alcanza. Lo que agrega
+el Siete es acortar el camino.
+
+### H4 · Barrido de alturas y costo de escucha
+
+Ampliación exploratoria posterior al ensayo original. En el mismo toro de lado 15 con doce pliegues dispersos, se evaluaron las 15 alturas y todas las uniones de dos y tres vistas. **Ninguna vista aislada bastó, 22 de 105 parejas y 261 de 455 ternas recuperaron los doce sitios exactos.** Ninguna vista introdujo falsos positivos. Las cinco ternas equidistantes tuvieron éxito. En 30 de las 261 ternas completas, entre ellas (2, 7, 12), quitar cualquiera de las vistas dejó pliegues sin detectar. En cambio, la pareja (5, 12) resolvió el mismo mapa en 460 escuchas frente a las 691 del ejemplo original. Se eligió después de examinar todo el mapa. Queda por comprobar qué estrategia sirve en otras distribuciones de pliegues.
+
+### H9 · Cobertura y costo de navegación
+
+Control exploratorio con B solo. Desde la hoja 1, A y su inversa alcanzan seis hojas. B y su inversa ya alcanzan las nueve porque B avanza una posición módulo 9. **La ventaja de combinar A y B se ve en las distancias.** Al contar una vuelta por letra, el destino más lejano desde la hoja 1 pasa de cuatro vueltas a dos. Entre los 72 pares ordenados de hojas distintas, la suma de distancias mínimas baja de 180 a 122 vueltas (32,2 % menos) y el máximo global baja de cuatro a tres. Se verificaron los recorridos en la red. Estas cifras miden vueltas, sin asignarles un costo físico.
+
+**Reproducir:** `go run ./cmd/revision carpeta_nueva` (unos 20 segundos; la
+carpeta de salida no debe existir).

@@ -337,7 +337,7 @@ plano probado (L = 21, xa = 5, xb = 13, yc = 10) las cumple.
 
 - **`Alcanzables(r0, vortices)`** (`tejido/brujula.go:125-149`): búsqueda en anchura sobre ℤ/9 con las letras de
   `vortices` y sus minúsculas (`tejido/brujula.go:129-131`); devuelve la órbita de r0 en orden ascendente
-  (`tejido/brujula.go:142-148`). Con "A" la órbita de 1 es 1·⟨2⟩ = {1, 2, 4, 5, 7, 8} (6 hojas); con "AB", las 9.
+  (`tejido/brujula.go:142-148`). Con "A" la órbita de 1 es 1·⟨2⟩ = {1, 2, 4, 5, 7, 8} (6 hojas); con "B" solo o con "AB", las 9 (H10).
 - **`TamanoGrupo()`** (`tejido/brujula.go:153-173`): búsqueda en anchura sobre permutaciones de 9 elementos
   (arreglos `[9]int` como clave de mapa), componiendo cada permutación con cada letra de "AaBb"
   (`tejido/brujula.go:161-165`); devuelve 54.
