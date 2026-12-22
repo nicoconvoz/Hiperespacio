@@ -47,3 +47,13 @@ de lectura tampoco con bocas más cercanas. Su demostración está en [gusano-do
 el giro se puso sólo adentro. Es un asa de la topología conocida, y no una prueba de que existan agujeros de gusano.
 
 **Reproducir.** `go run ./cmd/gusano docs/gusano.png` y `go test ./tejido -run 'Wormhole|NearTunnel'`.
+
+## Caminar la base primero (idea del Capitán)
+
+**La idea.** Que el murciélago vaya de 1 a 2, a 3, a 4 y así hasta terminar la base, y recién ahí arranque como dice Yui.
+
+**Cómo se hace.** Camina el plano lugar por lugar, viendo sólo en qué lugar está después de cada paso. Los números que nunca pudo pisar son las bocas. Después manda las
+dos sondas por cada una. No escucha ningún eco ni mira cómo está cosido el plano.
+
+**Pronóstico, escrito antes de programarlo.** Resuelve el mapa entero, bocas, parejas y giros, en todos los casos con las bocas a 1 lugar o más. Eso incluye
+los 114 de 1.000 y los 2 de 10.000 en que el eco fallaba.
