@@ -928,4 +928,5 @@ Con datos públicos, no con el espacio tejido. Detalle, límites y programas en 
 
 Dos bocas lejanas unidas por un túnel que esconde un giro del reloj. Desde afuera no se nota. El murciélago encuentra las bocas a ciegas y la brújula lee
 el giro: 10.000 mapas de 10.000 con las bocas a 5 lugares o más. A 3 lugares fallaron 2 de 10.000, contra lo pronosticado. El 7 no es especial. Yui
-corrigió la lectura del giro y demostró que bastan dos sondas ([gusano-dos-sondas.md](gusano-dos-sondas.md)). Detalle en [gusano.md](gusano.md).
+corrigió la lectura del giro y demostró que bastan dos sondas ([gusano-dos-sondas.md](gusano-dos-sondas.md)). Caminando
+primero la base entera, idea del Capitán, se resuelven también los mapas con bocas a 1 lugar: 11.000 de 11.000. Detalle en [gusano.md](gusano.md).

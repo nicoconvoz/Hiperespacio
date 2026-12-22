@@ -1,9 +1,6 @@
 package tejido
 
-import (
-	"fmt"
-	"math/rand"
-)
+import "math/rand"
 
 // THE WOVEN WORMHOLE. The Captain's idea: what happens with a wormhole, is it
 // the 7? Two equal squares are taken out of an L-torus and their edges are
@@ -223,33 +220,7 @@ func TunelesAlAzar(L, n, sep int, rng *rand.Rand) []Tunel {
 // it returns what went wrong, or nothing.
 func (g *Gusano) Comprobar(ts []Tunel) string {
 	bs := g.Escuchar()
-	if len(bs) != 2*len(ts) {
-		return fmt.Sprintf("the bat heard %d mouths of %d", len(bs), 2*len(ts))
-	}
-	donde := map[Boca]int{}
-	for i, b := range bs {
-		donde[b] = i
-	}
-	leido := map[[2]int]Giro{}
-	giros := Leer(g.L, bs, g.Paso)
-	for _, r := range giros {
-		leido[[2]int{r.De, r.A}] = r
-	}
-	if len(giros) != 2*len(ts) {
-		return fmt.Sprintf("the compass read %d crossings of %d", len(giros), 2*len(ts))
-	}
-	for _, t := range ts {
-		a, oka := donde[Boca{t.A[0], t.A[1], t.M}]
-		b, okb := donde[Boca{t.B[0], t.B[1], t.M}]
-		if !oka || !okb {
-			return "a mouth is misplaced"
-		}
-		r, ok := leido[[2]int{a, b}]
-		if !ok || r.U != t.U || r.S != t.S {
-			return "wrong pair or wrong turn"
-		}
-	}
-	return ""
+	return Puntuar(ts, bs, Leer(g.L, bs, g.Paso))
 }
 
 // Murmullo spreads one drop, placed at (x, y) on sheet r, during n steps, and

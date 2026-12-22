@@ -57,3 +57,24 @@ dos sondas por cada una. No escucha ningún eco ni mira cómo está cosido el pl
 
 **Pronóstico, escrito antes de programarlo.** Resuelve el mapa entero, bocas, parejas y giros, en todos los casos con las bocas a 1 lugar o más. Eso incluye
 los 114 de 1.000 y los 2 de 10.000 en que el eco fallaba.
+
+**Resultado (2026-12-22): el pronóstico se cumplió.**
+
+| Lugares libres entre bocas | Mapas | Con el eco | Caminando la base |
+|---|---:|---:|---:|
+| 1 o más, los mismos mapas para los dos | 1.000 | 886 | **1.000** |
+| 1 o más, mapas nuevos | 10.000 | no medido | **10.000** |
+| 5 o más, mapas nuevos | 10.000 | no medido | **10.000** |
+| Los dos primeros fallos, a 3 lugares | 2 | 0 | **2** |
+
+**Por qué funciona.** El eco mezcla en un solo número todo lo que está cerca, y dos bocas pegadas se confunden. La caminata pregunta una cosa por vez: si
+ese lugar existe. Con al menos un lugar libre entre bocas, cada hueco queda separado de los otros y es un cuadrado entero.
+
+**Qué cuesta.** Unos 3.420 pasos para 1.681 lugares, cerca de dos por lugar: uno para ir y otro para volver. Después, dos sondas por boca.
+
+**Qué supone.** Que cada lugar tiene su número y se puede leer. Que las bocas son cuadradas, más angostas que el plano y con un lugar libre entre ellas. Y que están
+cosidas en espejo, porque así sabe volver si cruza un túnel. Bocas que se tocan no se probaron. Recorrer un lugar hasta el final para conocerlo es un
+método conocido en computación.
+
+**Aclaración sobre el eco.** `Escuchar` sólo escucha desde lugares que existen, así que ya recibía esa información, aunque no la usaba para ubicar las bocas. La
+caminata la averigua sola.

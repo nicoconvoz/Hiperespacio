@@ -44,6 +44,24 @@ func ciegas(n, sep int) (int, map[string]int) {
 	return bien, mal
 }
 
+// caminatas solves n maps by walking; the first set is the one where the echo
+// was measured with mouths 1 site apart or more.
+func caminatas(semilla, n, sep int) (int, map[string]int, float64) {
+	bien, total, mal := 0, 0, map[string]int{}
+	for i := 0; i < n; i++ {
+		ts := tejido.TunelesAlAzar(41, 2, sep, rand.New(rand.NewSource(int64(semilla+i))))
+		g := tejido.NuevoGusano(41, ts...)
+		bs, p := tejido.CaminarBase(g.L, g.Paso)
+		total += p
+		if e := tejido.Puntuar(ts, bs, tejido.Leer(g.L, bs, g.Paso)); e == "" {
+			bien++
+		} else {
+			mal[e]++
+		}
+	}
+	return bien, mal, float64(total) / float64(n)
+}
+
 func main() {
 	if len(os.Args) > 1 {
 		dibujar(os.Args[1])
@@ -52,6 +70,11 @@ func main() {
 	for _, c := range [][2]int{{5, 10000}, {3, 2000}, {1, 1000}} {
 		b, m := ciegas(c[1], c[0])
 		fmt.Printf("%d or more | %d | %d | %v\n", c[0], c[1], b, m)
+	}
+	fmt.Println("walking the whole base first, then the two probes")
+	for _, c := range [][3]int{{91000000, 1000, 1}, {120000000, 10000, 1}, {130000000, 10000, 5}} {
+		b, m, p := caminatas(c[0], c[1], c[2])
+		fmt.Printf("%d or more | %d | %d | %v | mean steps %.0f\n", c[2], c[1], b, m, p)
 	}
 	r := 1
 	fmt.Print("crossing always the same way, with the Seven inside: 1")
