@@ -7,6 +7,8 @@ import (
 	"fmt"
 	"math"
 	"math/rand"
+	"strings"
+	"sync"
 
 	"github.com/nicoconvoz/Hiperespacio/tejido"
 )
@@ -64,34 +66,50 @@ func main() {
 		{"5 equidistantes", equiespaciados(5, 3)},
 		{"15, todas", equiespaciados(15, 1)[:1]},
 	}
-	for _, n := range []int{4, 8, 12, 16, 24} {
-		rnd := rand.New(rand.NewSource(*semilla + int64(n)))
-		sumas := make([]suma, len(planes))
-		for i := 0; i < *mapas; i++ {
-			pliegues := tejido.PlieguesAlAzar(lado, n, rnd)
-			var vistas [lado]tejido.Mapa
-			for z := range vistas {
-				vistas[z] = tejido.EcolocarLey(lado, pliegues, z)
-			}
-			real := make(map[int]bool, n)
-			for _, k := range pliegues {
-				real[k] = true
-			}
-			for j, p := range planes {
-				sumas[j].agregar(p.vuelos, &vistas, real)
-			}
+	densidades := []int{4, 8, 12, 16, 24}
+	tablas := make([]string, len(densidades))
+	var wg sync.WaitGroup
+	for i, n := range densidades {
+		wg.Add(1)
+		go func() {
+			defer wg.Done()
+			tablas[i] = medir(planes, n, *mapas, *semilla)
+		}()
+	}
+	wg.Wait()
+	fmt.Print(strings.Join(tablas, ""))
+}
+
+// medir draws the maps of one density and scores every plan on the same maps.
+func medir(planes []plan, n, mapas int, semilla int64) string {
+	var b strings.Builder
+	rnd := rand.New(rand.NewSource(semilla + int64(n)))
+	sumas := make([]suma, len(planes))
+	for i := 0; i < mapas; i++ {
+		pliegues := tejido.PlieguesAlAzar(lado, n, rnd)
+		var vistas [lado]tejido.Mapa
+		for z := range vistas {
+			vistas[z] = tejido.EcolocarLey(lado, pliegues, z)
 		}
-		fmt.Printf("\n%d pliegues, %d mapas\n", n, *mapas)
-		fmt.Println("  plan                  mapa exacto (± error)   hallados   falsos/mapa   escuchas")
-		N := float64(*mapas)
+		real := make(map[int]bool, n)
+		for _, k := range pliegues {
+			real[k] = true
+		}
 		for j, p := range planes {
-			s := sumas[j]
-			media := s.exacto / N
-			err := math.Sqrt(max(0, s.exacto2/N-media*media) / N)
-			fmt.Printf("  %-20s  %6.2f %% ± %.2f        %6.2f %%   %8.4f     %7.1f\n",
-				p.nombre, 100*media, 100*err, 100*s.hallados/N/float64(n), s.falsos/N, s.escuchas/N)
+			sumas[j].agregar(p.vuelos, &vistas, real)
 		}
 	}
+	fmt.Fprintf(&b, "\n%d pliegues, %d mapas\n", n, mapas)
+	fmt.Fprintln(&b, "  plan                  mapa exacto (± error)   hallados   falsos/mapa   escuchas")
+	N := float64(mapas)
+	for j, p := range planes {
+		s := sumas[j]
+		media := s.exacto / N
+		err := math.Sqrt(max(0, s.exacto2/N-media*media) / N)
+		fmt.Fprintf(&b, "  %-20s  %6.2f %% ± %.2f        %6.2f %%   %8.4f     %7.1f\n",
+			p.nombre, 100*media, 100*err, 100*s.hallados/N/float64(n), s.falsos/N, s.escuchas/N)
+	}
+	return b.String()
 }
 
 func (s *suma) agregar(vuelos [][]int, vistas *[lado]tejido.Mapa, real map[int]bool) {

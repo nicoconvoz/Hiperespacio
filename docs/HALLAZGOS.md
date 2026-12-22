@@ -241,7 +241,7 @@ decide si es arriba o abajo.
   **eclipse**. Desde un solo lugar cada eco cuenta solo lo más cercano.
 - **La regla general, no un parche: el murciélago vuela.** Escuchando desde
   tres alturas (z = 2, 7, 12) y juntando lo visto: **12 de 12, en el lugar
-  exacto, cero falsos**, con 691 ecos para un cuerpo de 3.375 lugares. (H10 mide todas las parejas y ternas de alturas.)
+  exacto, cero falsos**, con 691 ecos para un cuerpo de 3.375 lugares. (H10 mide todas las parejas y ternas de alturas; H11, mapas al azar, y corrige el eco que decide arriba o abajo.)
 
 La lámina está en [mapa-murcielago.svg](mapa-murcielago.svg): las tres
 rebanadas escuchadas, cada pliegue real como un anillo con su altura y cada
@@ -681,3 +681,64 @@ columna. Tratando las tres vistas como independientes:
 3. Aparecen pliegues falsos en algunos mapas: el eco extra que decide arriba o
    abajo puede contestarlo un tercer pliegue. El «cero falsos» de H4 no es una
    garantía.
+
+**El instrumento.** Sortear miles de mapas con el caminante es demasiado
+lento, así que `EcolocarLey` usa la ley exacta del eco, máx(d, 1), y comparte
+con el murciélago real todas las decisiones. En 57 mapas al azar los dos
+dieron las mismas distancias, los mismos pliegues (falsos incluidos) y la
+misma cantidad de ecos. Cada plan se promedia sobre todas sus alturas de
+partida, y todos los planes ven los mismos mapas.
+
+**El error que apareció, y es del Doc.** Había pliegues falsos, y **más
+cuantos menos pliegues**: al revés de lo que daría una interferencia. El
+murciélago decidía arriba o abajo escuchando en el lugar sospechado, a +h, y
+esperaba un 1. Pero a distancia 0 y a distancia 1 el eco es el mismo, y en un
+cubo de 15 las alturas +7 y −7 son vecinas: ahí contestaba siempre «arriba».
+Un solo pliegue, sin nadie que moleste, quedaba mal ubicado. El mapa de H4 no
+lo mostraba.
+
+**La regla corregida.** Escuchar un paso hacia arriba y preguntar si el
+pliegue se acercó: oye h − 1 si está arriba, y h o más si no. Para h ≥ 2 no
+puede fallar: en un mínimo estricto todo pliegue fuera de la columna está a
+h + 1 saltos o más del pie, y a h o más desde un paso arriba. Cuesta el mismo
+eco. H4 (12 de 12, 691 ecos) y las cuatro tablas de H10 salen idénticos.
+
+**Mapas exactos** (12 pliegues, 10.000 mapas; error estándar de 0,5 puntos o
+menos):
+
+| Plan | antes | corregido | pliegues hallados | ecos |
+|---|---|---|---|---|
+| 1 altura | 0,0 % | 0,0 % | 51,1 % | 230 |
+| 2 a distancia 7 | 17,8 % | 19,5 % | 87,0 % | 461 |
+| 3 pegadas | 0,1 % | 0,2 % | 64,0 % | 691 |
+| 3 cualquiera (promedio de 455) | 21,3 % | 24,3 % | 85,9 % | 691 |
+| **3 equidistantes** | 56,5 % | **64,0 %** | 95,9 % | 691 |
+| 5 equidistantes | 71,5 % | 87,7 % | 98,6 % | 1.152 |
+| las 15 | 52,7 % | 96,1 % | 100,0 % | 3.455 |
+
+**Según cuántos pliegues haya** (mapas exactos, corregido):
+
+| Pliegues | 2 a distancia 7 | 3 cualquiera | 3 equidistantes | 5 equidistantes | las 15 |
+|---|---|---|---|---|---|
+| 4 | 94,1 % | 88,1 % | 98,5 % | 99,3 % | 99,7 % |
+| 8 | 58,8 % | 53,4 % | 87,2 % | 95,6 % | 98,3 % |
+| 12 | 19,5 % | 24,3 % | 64,0 % | 87,7 % | 96,1 % |
+| 16 | 2,8 % | 8,2 % | 35,6 % | 74,9 % | 92,4 % |
+| 24 | 0,0 % | 0,5 % | 4,9 % | 43,8 % | 83,1 % |
+
+**Veredictos.**
+1. Cumplida: las equidistantes no son una regla segura. La predicción de papel
+   era 62 %; se midió 56,5 % con el detector original y 64,0 % corregido.
+2. Cumplida: le ganan al promedio de las ternas por 35 puntos (40 corregido),
+   con los mismos ecos.
+3. Cumplida, pero **por otra causa**: casi todos los falsos venían de la altura
+   del medio, no de un tercer pliegue. Con 12 pliegues, por vista, bajaron de
+   0,0450 a 0,0026.
+
+**Qué queda.** Repartir las alturas conviene siempre; cuántas hacen falta
+depende de cuán poblado esté el cuerpo. Los falsos que quedan son todos de
+altura 1, donde el eco sigue confundiendo 0 con 1. No se probó que la terna
+equidistante sea la mejor de todas, solo que le gana al promedio. Todo vale
+para pliegues sorteados parejo en un cubo de 15.
+
+**Reproducir:** `go run ./cmd/alturas` (algo más de un minuto).

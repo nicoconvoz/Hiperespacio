@@ -178,7 +178,7 @@ planares (x±1, y), (x, y±1) (`tejido/murcielago.go:74`), sea `unos` la cantida
 
 | Caso | Condición | Interpretación | Eco extra | Pliegue registrado |
 |---|---|---|---|---|
-| A | v ≥ 2 y los cuatro vecinos > v (mínimo estricto) (`:85`) | todos los pliegues más cercanos están en la columna, a altura ±v | `escuchar(x, y, corte + v)` (`:86-87`) | si el eco extra da 1: (x, y, corte + v); si no: (x, y, corte − v) (`:87-91`) |
+| A | v ≥ 2 y los cuatro vecinos > v (mínimo estricto) (`:85`) | todos los pliegues más cercanos están en la columna, a altura ±v | `escuchar(x, y, corte + 1)` (`:87`) | si el eco extra da v − 1: (x, y, corte + v); si no: (x, y, corte − v) (`:87-91`) |
 | B | v = 1 y `unos` = 4 (cruz de cinco unos) (`:92`) | pliegue en la rebanada | ninguno | (x, y, corte) (`:93`) |
 | C | v = 1 y `unos` = 0 (un uno aislado) (`:94`) | pliegue a altura ±1 | `escuchar(x, y, corte − 1)` (`:96`) | si el eco extra da 2: (x, y, corte + 1); si no: (x, y, corte − 1) (`:95-100`) |
 
@@ -190,8 +190,8 @@ Justificación geométrica de los casos (`tejido/murcielago.go:13-20`, `docs/HAL
 
 - Caso A. Si el pliegue más cercano a (x, y, corte) tuviera desplazamiento planar no nulo, moverse un paso en el plano
   hacia él reduciría d en 1, y ese vecino tendría valor ≤ v, contra la hipótesis. Luego todo pliegue a distancia v
-  está en la columna, a altura +v o −v. El eco desde (x, y, corte + v) da max(d, 1) = 1 si hay un pliegue a distancia
-  ≤ 1 de ese sitio, en particular si el pliegue está ahí.
+  está en la columna, a altura +v o −v. El eco desde (x, y, corte + 1) da v − 1 si hay un pliegue en corte + v;
+  si no, da v o más, porque todo pliegue fuera de la columna está a v + 1 o más del pie (corregido en H11).
 - Caso B. Un pliegue en (x, y, corte) produce D = max(0, 1) = 1 en el centro y D = 1 en los cuatro vecinos planares.
 - Caso C. Un pliegue en (x, y, corte ± 1) produce D = 1 en el centro y D = 2 en los vecinos planares. El eco desde
   (x, y, corte − 1) vale 1 si el pliegue está abajo (d = 0) y 2 si está arriba (d = 2).
@@ -327,13 +327,13 @@ formateado como texto (`cmd/tejido/mapa.go:68-74`).
    (§2.5); en 15³ se verifica indirectamente a través del mapa (§4.5). No está demostrada para d arbitrario.
 3. **Eclipse.** Desde una sola rebanada se pierden pliegues (6 de 12 en H4). `Volar` lo resuelve para la
    configuración probada, pero no hay criterio para elegir los cortes ni garantía de cobertura: {2, 7, 12} es la
-   elección de la prueba y del programa, no un resultado general.
+   elección de la prueba y del programa, no un resultado general. H11 mide los planes sobre mapas al azar.
 4. **Casos ambiguos de la fase 2 no tratados** (inferencias de este documento a partir del código, no observadas en
    las pruebas):
    - Caso A con pliegues a la vez en corte + v y corte − v: se registra sólo el de arriba.
-   - Caso A: el eco extra vale 1 si hay **algún** pliegue a distancia ≤ 1 de (x, y, corte + v), no necesariamente en
-     ese sitio; un pliegue adyacente a ese sitio con el verdadero abajo produce un falso y una omisión. Lo análogo
-     vale para el caso C con el eco desde corte − 1.
+   - Caso C: el eco desde corte − 1 vale 1 si hay **algún** pliegue a distancia ≤ 1 de ese sitio, no necesariamente
+     en él; con el verdadero arriba produce un falso y una omisión. El caso A tenía la misma ambigüedad, y fallaba
+     siempre en la altura media de un lado impar; H11 la corrigió.
    - Caso B: cuatro pliegues en los vecinos planares de una celda sin pliegue producen una cruz de cinco unos y un
      falso en el centro.
    - Mesetas (dos pliegues equidistantes que impiden el mínimo estricto) no se registran.

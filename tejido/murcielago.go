@@ -14,8 +14,8 @@ package tejido
 // or below the slice draws a cone D(s) = max(dist, 1) whose foot is the
 // column of k. The shape of the foot tells the height:
 //
-//	minimum D = h >= 2    fold at height h: one extra echo from the site above
-//	                      decides up or down (D' = 1 there if the fold is up)
+//	minimum D = h >= 2    fold at height h: one extra echo from one step up
+//	                      decides up or down (D' = h-1 there if the fold is up)
 //	single D = 1          fold right above or below: one extra echo decides
 //	cross of five D = 1   fold inside the slice, at the centre of the cross
 
@@ -84,7 +84,7 @@ func trazar(L, corte int, oido func(s int) int) Mapa {
 			switch {
 			case v >= 2 && menor && vec[0] > v && vec[1] > v && vec[2] > v && vec[3] > v:
 				arriba := sitio(x, y, corte+v)
-				if escuchar(arriba) == 1 {
+				if escuchar(sitio(x, y, corte+1)) == v-1 {
 					m.Pliegues = append(m.Pliegues, arriba)
 				} else {
 					m.Pliegues = append(m.Pliegues, sitio(x, y, corte-v))
