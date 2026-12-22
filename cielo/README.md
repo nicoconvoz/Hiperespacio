@@ -88,3 +88,6 @@ conocido de su órbita, y GRS 1915+105 no muestra latido ahí. Los sentidos de g
 
 El murciélago encuentra el sonido que cruza el Sol y vuelve: el eco más fuerte llega a los 245,7 minutos. Con el instrumento en una misma
 posición, se adelanta 1,63 segundos cada 100 manchas. Dos pronósticos fallaron. Detalle en [SOL.md](SOL.md).
+
+**¿Está el Siete en el Sol?** No. La prueba la propuso Yui: con otro instrumento el avance es otro, y soles sin vórtice lo imitan una de cada nueve
+veces. Los ecos impares que crecen sí se repiten en los dos instrumentos. Detalle en [SIETE-EN-EL-SOL.md](SIETE-EN-EL-SOL.md).

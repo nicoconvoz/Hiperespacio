@@ -59,7 +59,8 @@ iguales. En el Sol, esas parejas dependen del centro. No se buscó si alguien ya
 **La corazonada del Capitán.** Dos partes que apuntan en direcciones opuestas y se dan vuelta juntas: los polos del Sol son así. No es
 una prueba de lo mismo en los agujeros negros, ni de otra dimensión.
 
-**Qué es nuevo.** Nada que se pueda afirmar. Que los tonos del Sol suben con la actividad y que su vibración vuelve cada cuatro horas
+**Qué es nuevo.** Nada que se pueda afirmar. [Vasilyev y Gizon (2023)](https://arxiv.org/abs/2312.01528) ya habían medido estos ecos y su cambio con el ciclo
+solar. Las hojas de la brújula se pusieron a prueba en [SIETE-EN-EL-SOL.md](SIETE-EN-EL-SOL.md): no hay un Siete en el Sol. Que los tonos del Sol suben con la actividad y que su vibración vuelve cada cuatro horas
 son hechos conocidos. Lo que muestra es que el murciélago, apuntado a algo que sí devuelve eco, lo encuentra en su lugar.
 
 **Reproducir.** `python sol.py eco <carpeta>`, `python sol.py manchas <carpeta>` y `python dibujar_sol.py <carpeta> <imagen>`. Datos:
