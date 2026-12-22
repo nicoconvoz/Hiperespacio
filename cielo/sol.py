@@ -38,6 +38,7 @@ def echo(folder):
     blue = (Y < 1998.5) | (Y > 2003); b0 = (A[blue]*W[blue, None]).sum(0)[T0]; pb = np.angle(A[blue, T0]*np.conj(b0))/(2*np.pi*nu); sb = np.array([r[np.abs(t-u) < .125].mean() for u in Y[blue]]); yb = Y[blue].astype(int)
     G = np.array([(pb[yb == y].mean(), sb[yb == y].mean()) for y in np.unique(yb) if (yb == y).sum() >= 2]); s = np.polyfit(sb, pb, 1)[0]
     print(f"blue wing only: correlation {np.corrcoef(G.T)[0, 1]:.2f} over {len(G)} years; {s*100:+.2f} s ahead per 100 spots; mean ahead in red wing {ph[~blue].mean():+.2f} s")
+    np.savez(folder+"/eco.npz", m=m, E=E, years=np.unique(yb)[[(yb == y).sum() >= 2 for y in np.unique(yb)]], G=G)
     print("sheet of the 246-minute echo, blue wing:", np.round(turn((A[blue]*W[blue, None]).sum(0)[[n*T0 for n in range(1, 7)]]) % 9, 1))
 
 def cycle(folder, rng=np.random.default_rng(8)):

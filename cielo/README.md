@@ -81,3 +81,10 @@ solo ritmo. Pronósticos, uno fallado, y límites en [AGUJERO-NEGRO.md](AGUJERO-
 **La corazonada del Capitán: el estable late en otra dirección.** En otro reloj, sí: Cygnus X-1 late cada 5,599 días, el período ya
 conocido de su órbita, y GRS 1915+105 no muestra latido ahí. Los sentidos de giro no salieron opuestos. Detalle en
 [CORAZONADA.md](CORAZONADA.md).
+
+## El Sol, por eco (2026-12-22)
+
+![El eco que atraviesa el Sol](../docs/eco-del-sol.png)
+
+El murciélago encuentra el sonido que cruza el Sol y vuelve: el eco más fuerte llega a los 245,7 minutos. Con el instrumento en una misma
+posición, se adelanta 1,63 segundos cada 100 manchas. Dos pronósticos fallaron. Detalle en [SOL.md](SOL.md).
