@@ -27,8 +27,22 @@ acertarían los cuatro unas 2,5 veces en un millón.
 
 **Qué confirma.** Los cuatro ritmos son de la estrella y estables. Su luz recorre al menos cuatro dimensiones, medidas dos veces.
 
-**Qué no confirma.** Nada sobre una cuarta dimensión del espacio. El ritmo principal ya figuraba en el catálogo VSX, así que ese
-acierto era esperable. No se revisó si los otros tres ya estaban publicados.
+**Qué no confirma.** Nada sobre una cuarta dimensión del espacio. Dos de los cuatro ritmos ya estaban publicados
+desde 1980, así que esos aciertos eran esperables.
+
+**Qué estaba publicado (búsqueda del 2026-12-22).**
+
+| Ritmo, vueltas por día | Antecedente encontrado |
+|---:|---|
+| 10,424 | Morris y DuPuy (1980): 138,16 minutos, que son 10,423. También Gaia DR3 y Barac et al. (2022), con TESS |
+| 15,207 | Morris y DuPuy (1980): 94,69 minutos, que son 15,207 |
+| 9,687 y 12,330 | No se encontraron |
+| 9,728 y 11,292 | No se encontraron |
+
+[Morris y DuPuy](https://doi.org/10.1086/130667) observaron la estrella diez noches de octubre de 1978 y ya la llamaron
+multiperiódica. [Barac et al.](https://arxiv.org/abs/2207.00343) publican sólo el ritmo dominante de cada estrella. La búsqueda
+cubrió Gaia DR3, GCVS, VSX, los catálogos de Rodríguez (2000), Antoci (2019) y Barac (2022), y buscadores generales. No se pudo
+consultar ADS ni SIMBAD, así que **no haberlos encontrado no prueba que sean nuevos**.
 
 **Reproducir.** Bajar `tess2018263035959-s0003-0000000070489756-0123-s_lc.fits` del archivo MAST (2 MB) y correr
 `python otro_sector.py <archivo>`. Huella SHA-256: `911274520c785f22ac34dc716aaa3aa46be745a06e286bfb2c943a821b19b75b`.
