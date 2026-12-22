@@ -58,6 +58,10 @@ dimensiones**. Es una pulsante ya conocida: el [catálogo VSX](https://vsx.aavso
 y 3,93. Pero 3 ritmos con todo el sobrante (26 %) puesto como ruido suenan 4,23. El murciélago la señaló; las cuatro
 dimensiones las sostiene el conteo de ritmos (`firmes.py`). La estrella se eligió después de mirar las que sonaban cerca de 4.
 
+**La prueba a ciegas de Yui.** Con ritmos puestos en estrellas quietas reales, el conteo acierta 98, 94 y 75 % con ruido de 5, 10
+y 25 %; el murciélago, 76, 78 y 53 % si conoce el ruido (azar: 20 %). Las estrellas reales suenan apenas más bajas que sus
+copias: en el sobrante queda algo de orden. Detalle y pronósticos fallados en [PRUEBA-A-CIEGAS.md](PRUEBA-A-CIEGAS.md).
+
 **Límites.** El conteo de ritmos y la dimensión se parecen poco en el conjunto (correlación de rangos cerca de 0,3, según cómo se ordenen los empates): los eclipses
 engañan al conteo, porque un solo ritmo anguloso parece muchos. La estrella de la izquierda del dibujo suena 0,91.
 En las que suenan cerca de 5, muchos ritmos y ruido no se separan.
