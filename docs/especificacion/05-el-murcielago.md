@@ -348,3 +348,35 @@ formateado como texto (`cmd/tejido/mapa.go:68-74`).
    en silencio.
 9. **Sin protección de entrada en la fase 1.** La división entera `t / 2` (`tejido/estrategia.go:20`) truncaría un
    eco impar sin aviso; `Ecolocar` con una base que no es toro (`lado == 0`) hace pánico (§3.2).
+
+## 6. Extensión: la intensidad del eco (H12)
+
+`tejido/intensidad.go` reconstruye el conjunto exacto de pliegues F de un toro (ℤ/L)³ con L ≥ 5. Usa la
+probabilidad de retorno, no el primer eco, así que no hereda los límites 3 y 4 de arriba. Sí conserva el límite 1.
+
+| Función | Contrato |
+|---|---|
+| `VolarPorIntensidad(L, oido)` | Solo P₂, resolviendo dudas desde los dos lados. Puede dejar `Indeterminados`; nunca adivina. |
+| `VolarCompleto(L, oido, largo)` | Agrega P₄ en las dudas que quedan. Exacto para todo F. |
+| `VolarLados(L, oido, largo, lados)` | El vuelo, con cada lado activable por separado. Entra en pánico si L < 5. |
+| `OidoIntensidadReal`, `OidoLargo` | `Calor(g, s, 2)[2]` y `Calor(g, s, 4)[4]`. |
+| `OidoIntensidadLey` | Forma cerrada de P₂. |
+
+**Lectura.** Con m = pliegues entre los seis vecinos, 7056·P₂ = 2058 − 7m (s ∉ F) o 2052 − 6m (s ∈ F); coinciden
+solo en m = 6 (2016), y ese sitio es una *duda*.
+
+**Decisión de una duda s.** Sus seis vecinos están en F.
+1. Afuera: si para un vecino u se conocen sus otros cinco vecinos, s = m(u) − (los cinco).
+2. Adentro: si un vecino de s también lee 2016, s ∈ F.
+3. Eco largo: sean a ∈ [0, 12] los segundos vecinos vacíos en diagonal (dos caminos) y b ∈ [0, 6] los rectos (un
+   camino). P₄(s) da, en 1/86436 sobre una constante, 7(4a + b) si s ∉ F y 288 + 6(4a + b) si s ∈ F. La suma de
+   vacíos que cuentan los seis vecinos es 2a + b + 6·[s ∉ F].
+
+**Demostración de 3.** Para igual suma, 2a + b + 6 = 2a′ + b′. La diferencia pliegue − vacío,
+288 + 6(4a′ + b′) − 7(4a + b), es positiva en los 250 casos posibles, con mínimo 276.
+`TestNoSurroundingFitsBothAnswers` los recorre todos. L ≥ 5 asegura que los segundos vecinos sean distintos y que
+ningún camino de 4 pasos dé la vuelta al toro.
+
+**Pruebas** (`tejido/intensidad_test.go`): `TestStrengthLawIsTheWalker` y `TestLongEchoFormulaIsTheWalker` (las
+fórmulas contra el caminante), `TestForcedDoubtIsSolved`, `TestPackedFolds`, `TestBothSidesMeet`,
+`TestTwinMapsShareEveryShortEcho` (P₂ solo no alcanza) y `TestMapsMadeToBeatIt`.

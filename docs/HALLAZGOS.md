@@ -742,3 +742,96 @@ equidistante sea la mejor de todas, solo que le gana al promedio. Todo vale
 para pliegues sorteados parejo en un cubo de 15.
 
 **Reproducir:** `go run ./cmd/alturas` (algo más de un minuto).
+
+## H12 — La intensidad del eco: el mapa exacto de cualquier cuerpo
+
+**La pregunta.** En H11 el murciélago oía **cuándo** vuelve el eco, y ningún
+plan de vuelo garantizaba el mapa. ¿Y si oye **cuánto** vuelve? La idea es de
+Yui. Todo vale para un cubo cerrado de lado 5 o más, con la probabilidad de
+retorno exacta. Este hallazgo no tuvo predicciones escritas de antemano: es una
+regla con su demostración, y los números la verifican.
+
+**Lo que se oye en 2 pasos.** Con m vecinos plegados, de los seis del cubo, el
+caminante vuelve con probabilidad P₂:
+
+- lugar sin pliegue: 7056 · P₂ = 2058 − 7m
+- lugar con pliegue: 7056 · P₂ = 2052 − 6m
+
+Las dos cuentas coinciden solo en m = 6, donde valen 2016. Una sola lectura
+dice si hay pliegue, salvo que los seis vecinos estén plegados: ahí queda una
+**duda**. Además no hace falta escuchar todo: 45 centros por altura (los que
+cumplen x + 2y ≡ 0 mod 5) tocan a todos los demás.
+
+**Las dudas se resuelven desde los dos lados.** La idea es de Nicolás Astorga.
+
+1. **De afuera hacia adentro.** Los vecinos de una duda son todos pliegues, y
+   cada uno dice cuántos pliegues tiene alrededor. Si se conocen sus otros
+   cinco vecinos, la duda sale por resta, y puede destrabar a la siguiente.
+2. **De adentro hacia afuera.** Si dos dudas se tocan, las dos son pliegues:
+   cada una es vecina de la otra.
+
+Mapas exactos de 300 al azar, cubo de 15 (3.375 lugares):
+
+| Pliegues | dudas por mapa | solo afuera | solo adentro | los dos lados |
+|---|---|---|---|---|
+| 12 | 0 | 300 | 300 | **300** |
+| 400 | 0 | 300 | 298 | **300** |
+| 1.000 | 2 | 300 | 43 | **300** |
+| 2.500 | 557 | 300 | 0 | **300** |
+| 3.100 | 2.026 | 300 | 0 | **300** |
+| 3.150 | 2.232 | 299 | 0 | **300** |
+| 3.200 | 2.451 | 89 | 0 | **300** |
+| 3.250 | 2.690 | 0 | 0 | **300** |
+| 3.374 | 3.369 | 0 | 0 | **300** |
+| 3.375 (lleno) | 3.375 | 0 | 300 | **300** |
+
+**Donde no alcanza: los mapas gemelos.** Hay cuerpos distintos con el mismo P₂
+en todos sus lugares. Un par de 3.300 pliegues: los vacíos van en
+x + y + z ≡ 0 (mod 15) y en una sola de las tres clases de y + 2z (mod 3).
+Ningún método que use solo P₂ puede separarlos. El murciélago deja 225 lugares
+sin decidir y no inventa ninguno.
+
+**Lo que une a los dos lados: un eco de 4 pasos.** Llega a los vecinos de los
+vecinos y vuelve. Sean a los segundos vecinos vacíos en diagonal y b los que
+están en línea recta. En unidades de 1/86436, sobre el mismo valor de base:
+
+- la duda es un vacío: 7 · (4a + b)
+- la duda es un pliegue: 288 + 6 · (4a + b)
+
+Los seis vecinos ya dieron otra cuenta: los vacíos que ven suman 2a + b, más 6
+si la duda es un vacío. Con a de 0 a 12 y b de 0 a 6 hay 250 pares de entornos,
+uno con vacío y otro con pliegue, que dan la misma suma. **En los 250 el
+pliegue suena más fuerte**, con una diferencia mínima de 276. Una duda se
+decide siempre, sin importar qué tenga alrededor. Por eso el mapa es exacto
+para **cualquier** distribución de pliegues.
+
+**Mapas armados para vencerlo.** Todos salieron exactos:
+
+| Mapa | cuántos | ecos largos por mapa |
+|---|---|---|
+| los gemelos, sus tres clases | 3 | 225 |
+| gemelos en todas las hojas | 1 | 1.125 |
+| damero puro, lado 8 | 1 | 256 |
+| damero con la otra mitad al azar, lado 6 | 1.200 | de 0 a 108 |
+| damero con la mitad de la otra mitad, lado 14 | 10 | 1.254 |
+| al azar, de vacío a lleno, lados 5, 6 y 7 | 4.500 | 0 |
+
+**Adentro del Janax SO.** El mismo vuelo, escrito en Janax, corrió en el
+sistema solo, sin nada más adentro: 40 millones de mapas al azar de 12
+pliegues, **todos exactos y sin falsos**, en 74 segundos con cuatro remeros. La
+gemela en Go, con los mismos sorteos, dio los mismos números dígito por dígito,
+en esos 40 millones y en mapas de 12 a 3.375 pliegues. La gemela tardó 19
+segundos: en cuenta pura Janax todavía va unas cuatro veces más lento. La
+versión de Janax cuenta las dudas, no las resuelve.
+
+**Costo.** Con 12 pliegues, 732 escuchas por mapa contra 691 de las tres
+alturas de H11, que acertaban el 64 %. Cuando el cuerpo está muy lleno, el
+murciélago termina escuchando los 3.375 lugares.
+
+**Qué no dice.** La garantía supone la probabilidad exacta. Estimarla contando
+caminantes pediría del orden de 7 × 10⁸ por escucha, y con ruido no hay
+garantía. Tampoco cubre lados menores de 5 ni otras formas de cuerpo.
+
+**Reproducir:** `go run ./cmd/intensidad` (medio minuto) y `go test ./tejido`.
+La gemela es `go run ./cmd/gemela 777000001 10000000 12 4`. La versión de Janax
+está en `janax/`, y `janax/correr.sh` la arma y la corre si se tiene el Janax SO.

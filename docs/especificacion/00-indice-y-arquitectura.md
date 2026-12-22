@@ -208,7 +208,7 @@ Comando `cmd/tejido` → biblioteca:
 | 3 | Positividad de Weil desde los primos | `tejido/weil.go` | `cmd/tejido/main.go:85-122` | H1 | 02 |
 | 4 | La cadena (serie) contra la estrella (paralelo) | `tejido/cadena.go` | `cmd/tejido/main.go:124-153` | H2 (`docs/HALLAZGOS.md:87`) | 03 |
 | 5 | El organismo y la palabra Venn | `tejido/organismo.go` | `cmd/tejido/main.go:155-182` | H3 (`docs/HALLAZGOS.md:142`) | 04 §1-4 |
-| 6 | El murciélago | `tejido/murcielago.go` | `cmd/tejido/mapa.go:13` | H4 (`docs/HALLAZGOS.md:206`) | 05 |
+| 6 | El murciélago | `tejido/murcielago.go`, `tejido/intensidad.go` | `cmd/tejido/mapa.go:13`, `cmd/intensidad/main.go` | H4 (`docs/HALLAZGOS.md:206`), H12 | 05 |
 | 7 | El nudo y la membrana | `tejido/nudo.go` | `cmd/tejido/nudo.go:11` | H5 (`docs/HALLAZGOS.md:261`) | 04 §5-6 |
 | 8 | El vórtice del Siete | `tejido/vortice.go` | `cmd/tejido/vortice.go:10` | H6 (`docs/HALLAZGOS.md:308`) | 06 §1-6 |
 | 9 | El circuito LC del Siete | `tejido/circuito.go` | `cmd/tejido/circuito.go:24` | H7 (`docs/HALLAZGOS.md:352`) | 07 §1-10 |
