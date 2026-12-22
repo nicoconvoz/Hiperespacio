@@ -1,5 +1,6 @@
 """Read every light curve on disk into one file. Usage: CURVAS=<folder of .fits> python repasar.py <luz.pkl> <ship root>"""
 import sys,os,json,time,pickle
+import murcielago as m, numpy as np
 from multiprocessing import Pool
 C=os.environ.get("CURVAS","")+"/"
 def una(x):

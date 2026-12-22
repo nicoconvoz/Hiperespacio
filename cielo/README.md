@@ -54,7 +54,7 @@ no usa la temperatura.
 ritmos más fuertes son 10,423 · 15,208 · 9,684 · 12,331 vueltas por día. Es una pulsante ya conocida: el
 [catálogo VSX](https://vsx.aavso.org) le da un período de 0,095938 días, que son 10,423 vueltas por día.
 
-**Límites.** El conteo de ritmos y la dimensión se parecen poco en el conjunto (correlación de rangos 0,30): los eclipses
+**Límites.** El conteo de ritmos y la dimensión se parecen poco en el conjunto (correlación de rangos cerca de 0,3, según cómo se ordenen los empates): los eclipses
 engañan al conteo, porque un solo ritmo anguloso parece muchos. La estrella de la izquierda del dibujo suena 0,91.
 En las que suenan cerca de 5, muchos ritmos y ruido no se separan.
 

@@ -1,5 +1,6 @@
 """Dimension of every clear star with a short rhythm. Usage: python oir.py <folder with luz.pkl>"""
 import sys,pickle,time
+import murcielago as m, numpy as np
 from multiprocessing import Pool
 def una(a):
     tic,mag,R,T,k,f,e,d=a; k=k.astype(int); f=f.astype(float); rng=np.random.default_rng(tic)

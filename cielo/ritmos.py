@@ -1,5 +1,6 @@
 """Independent rhythms of each star, counted one by one: the check on the bat. Usage: python ritmos.py <folder with luz.pkl and oido.pkl>"""
 import sys,pickle,itertools,time
+import murcielago as m, numpy as np
 from multiprocessing import Pool
 def ritmos(k,f,mx=30):
     t=k/144.; T=np.ptp(t); r=f-f.mean(); fs=[]

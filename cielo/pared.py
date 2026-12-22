@@ -1,5 +1,6 @@
 """One star against copies of itself with 1 to 7 rhythms. Usage: python pared.py <folder with luz.pkl>"""
 import sys,pickle
+import murcielago as m, numpy as np
 from multiprocessing import Pool
 TIC=70489756
 def f1(a): X,s,n=a; return m.listen(X,np.random.default_rng(s),n)
