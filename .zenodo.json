@@ -1,8 +1,8 @@
 {
   "title": "Hiperespacio: tejer dimensiones uniendo puntos de dimensión 0",
-  "description": "<p>Hiperespacio is a small laboratory, written in pure Go with no dependencies, around one question: can dimensions be woven by joining dimension-0 points in series and in parallel? Eleven floors, each measured with pre-registered verdicts and controls: the field with one element (points alone never weave dimension), Weil's surface E x E over 427 finite fields (Hodge index), Weil positivity for zeta built from the primes alone (with escaped-zero and Cramér controls), the path quadric as a chain of transfer matrices (a toy of the central trick of Alpöge's announced proof), a three-dimensional organism whose spectral dimension is measured and whose folds are chosen by a Venn word, a bat that maps hidden folds by echo, a knot and a membrane (where links are compressed new directions appear; a shell of folds shields and sends mass to another layer, conserving it exactly), and the vortex of the Captain's Seven: the doubling clock 1-2-4-8-7-5 read as a discrete gauge vortex, heard without being touched and entered from the third dimension through a one-way door; the bases with a single vortex match those of the complete clock; and the LC circuit of the Seven, a network of 9-wire cables with one crossed connector, which splits exactly into six superposed Aharonov-Bohm vortices, lifts a minimum tone, lights the clock faces in their order and paints the plane in colour lobes (plates and sound included); the board and the real particle cloud, where tracers carried by the circuit's own energy flux follow the energy and change colour only at the crossed connector, written as Gotching .nube v3 clouds read by Janax's reader; and the hyperspace compass, two non-commuting vortices whose order of turns decides the destination sheet. Version 1.4.0 adds a review by Yui, an AI assistant (OpenAI Codex) (the control with the second vortex alone, which already reaches all nine sheets: the Seven shortens the way), a study of listening plans for the bat over 10,000 random maps per density, with predictions committed before running, and a fix in the bat, which misplaced any fold at the middle height of an odd body. Version 1.5.0 lets the bat hear the strength of the echo (an idea by Yui): on a cubic torus of side 5 or more, with exact return probabilities, the two-step return, with doubts solved from the outside and from the inside, plus a four-step echo where they do not meet, recovers any distribution of folds exactly, with a finite proof; two different bodies with the same two-step echo at every site show why the longer echo is needed. The basic flight also runs inside Janax OS, where 40 million random maps of 12 folds were all exact. Includes a full technical specification for expert engineers (docs/especificacion, code references verified for v1.3.0). It publishes measurements of known mathematics organised around an original idea; it does not prove the Riemann Hypothesis. Failed predictions are kept in the record with their cause. Documentation is in Spanish.</p><p>Hiperespacio es un laboratorio chico, en Go puro y sin dependencias, alrededor de una pregunta: ¿se pueden tejer dimensiones uniendo puntos de dimensión 0 en serie y en paralelo? Once pisos medidos, con veredictos pre-registrados y controles. No demuestra la Hipótesis de Riemann.</p><p>Version 1.6.0 adds the third vortex of the compass, which nobody placed and which a spreading murmur finds blind; the golden word, an exact ordering of sites by the golden ratio with no truncation; and a first-person view from inside the woven space in the Janax SO. It also corrects two published readings of the scattered controls (the mass sent to layer B by 146 scattered folds, and the leak of 30 scattered bridges), which were accidents of the 32-bit word; the 38 % shield of the membrane stands.</p>",
+  "description": "<p>Hiperespacio is a small laboratory, written in pure Go with no dependencies, around one question: can dimensions be woven by joining dimension-0 points in series and in parallel? Eleven floors, each measured with pre-registered verdicts and controls: the field with one element (points alone never weave dimension), Weil's surface E x E over 427 finite fields (Hodge index), Weil positivity for zeta built from the primes alone (with escaped-zero and Cramér controls), the path quadric as a chain of transfer matrices (a toy of the central trick of Alpöge's announced proof), a three-dimensional organism whose spectral dimension is measured and whose folds are chosen by a Venn word, a bat that maps hidden folds by echo, a knot and a membrane (where links are compressed new directions appear; a shell of folds shields and sends mass to another layer, conserving it exactly), and the vortex of the Captain's Seven: the doubling clock 1-2-4-8-7-5 read as a discrete gauge vortex, heard without being touched and entered from the third dimension through a one-way door; the bases with a single vortex match those of the complete clock; and the LC circuit of the Seven, a network of 9-wire cables with one crossed connector, which splits exactly into six superposed Aharonov-Bohm vortices, lifts a minimum tone, lights the clock faces in their order and paints the plane in colour lobes (plates and sound included); the board and the real particle cloud, where tracers carried by the circuit's own energy flux follow the energy and change colour only at the crossed connector, written as Gotching .nube v3 clouds read by Janax's reader; and the hyperspace compass, two non-commuting vortices whose order of turns decides the destination sheet. Version 1.4.0 adds a review by Yui, an AI assistant (OpenAI Codex) (the control with the second vortex alone, which already reaches all nine sheets: the Seven shortens the way), a study of listening plans for the bat over 10,000 random maps per density, with predictions committed before running, and a fix in the bat, which misplaced any fold at the middle height of an odd body. Version 1.5.0 lets the bat hear the strength of the echo (an idea by Yui): on a cubic torus of side 5 or more, with exact return probabilities, the two-step return, with doubts solved from the outside and from the inside, plus a four-step echo where they do not meet, recovers any distribution of folds exactly, with a finite proof; two different bodies with the same two-step echo at every site show why the longer echo is needed. The basic flight also runs inside Janax OS, where 40 million random maps of 12 folds were all exact. Includes a full technical specification for expert engineers (docs/especificacion, code references verified for v1.3.0). It publishes measurements of known mathematics organised around an original idea; it does not prove the Riemann Hypothesis. Failed predictions are kept in the record with their cause. Documentation is in Spanish.</p><p>Hiperespacio es un laboratorio chico, en Go puro y sin dependencias, alrededor de una pregunta: ¿se pueden tejer dimensiones uniendo puntos de dimensión 0 en serie y en paralelo? Once pisos medidos, con veredictos pre-registrados y controles. No demuestra la Hipótesis de Riemann.</p><p>Version 1.6.0 adds the third vortex of the compass, which nobody placed and which a spreading murmur finds blind; the golden word, an exact ordering of sites by the golden ratio with no truncation; and a first-person view from inside the woven space in the Janax SO. It also corrects two published readings of the scattered controls (the mass sent to layer B by 146 scattered folds, and the leak of 30 scattered bridges), which were accidents of the 32-bit word; the 38 % shield of the membrane stands.</p><p>Version 1.7.0 adds Yui's derivation of the seam: the third vortex fixes only sheet 7, and going around the seam and then vortex A moves the clock seven places, which reaches all nine sheets (81 of 81 pairs verified). It also adds measurements on public sky data: no gravity leakage seen in GW170817 (missing amplitude 5 %, 95 % range -8 % to +18 %), and at least four independent rhythms in the light of the known delta Scuti star WZ Sculptoris, forecast for the 2018 TESS data before looking and found there. Two of the four were published in 1980 by Morris and DuPuy; the others were not found in a partial literature search. These are dimensions of the star's behaviour, not of space.</p>",
   "upload_type": "software",
-  "version": "1.6.0",
+  "version": "1.7.0",
   "creators": [
     {
       "name": "Astorga, Nicolás"
@@ -35,7 +35,11 @@
     "particle cloud",
     "tracers",
     "non-commuting holonomy",
-    "technical specification"
+    "technical specification",
+    "asteroseismology",
+    "delta Scuti",
+    "TESS",
+    "GW170817"
   ],
   "language": "spa",
   "notes": "Contacto: ingenieriaaplicada@opendoors.com.ar",
@@ -187,13 +191,45 @@
       "identifier": "10.1515/crll.1846.30.51",
       "scheme": "doi",
       "resource_type": "publication-article"
+    },
+    {
+      "relation": "cites",
+      "identifier": "10.1086/130667",
+      "scheme": "doi",
+      "resource_type": "publication-article"
+    },
+    {
+      "relation": "cites",
+      "identifier": "10.1093/mnras/stac2132",
+      "scheme": "doi",
+      "resource_type": "publication-article"
+    },
+    {
+      "relation": "cites",
+      "identifier": "10.48550/arXiv.1801.08160",
+      "scheme": "doi",
+      "resource_type": "publication-article"
+    },
+    {
+      "relation": "cites",
+      "identifier": "10.48550/arXiv.1801.06080",
+      "scheme": "doi",
+      "resource_type": "publication-article"
+    },
+    {
+      "relation": "cites",
+      "identifier": "10.48550/arXiv.2210.06568",
+      "scheme": "doi",
+      "resource_type": "publication-article"
     }
   ],
   "references": [
     "Aharonov, Y.; Bohm, D. (1959). Significance of Electromagnetic Potentials in the Quantum Theory. Physical Review, 115(3), 485-491. https://doi.org/10.1103/PhysRev.115.485",
     "Alpöge, Levent (2026). Remark: announcement of a Lean proof of the Riemann Hypothesis. https://alpo.ge/remark.pdf",
     "Ambjørn, J.; Jurkiewicz, J.; Loll, R. (2005). The Spectral Dimension of the Universe is Scale Dependent. Physical Review Letters, 95(17). https://doi.org/10.1103/PhysRevLett.95.171301",
+    "Barac, N.; Bedding, T. R.; Murphy, S. J.; Hey, D. R. (2022). Revisiting bright δ Scuti stars and their period-luminosity relation with TESS and Gaia DR3. MNRAS, 516, 2080-2094. https://doi.org/10.1093/mnras/stac2132",
     "Borger, James (2009). Lambda-rings and the field with one element. arXiv. https://doi.org/10.48550/arXiv.0906.3146",
+    "Cantiello, M.; et al. (2018). A Precise Distance to the Host Galaxy of the Binary Neutron Star Merger GW170817 Using Surface Brightness Fluctuations. arXiv:1801.06080. https://doi.org/10.48550/arXiv.1801.06080",
     "Codd, E. F. (1970). A relational model of data for large shared data banks. Communications of the ACM, 13(6), 377-387. https://doi.org/10.1145/362384.362685",
     "Connes, Alain; Consani, Caterina (2010). Schemes over F₁ and zeta functions. Compositio Mathematica, 146(6), 1383-1415. https://doi.org/10.1112/S0010437X09004692",
     "Cramér, Harald (1936). On the order of magnitude of the difference between consecutive prime numbers. Acta Arithmetica, 2(1), 23-46. https://doi.org/10.4064/aa-2-1-23-46",
@@ -204,6 +240,9 @@
     "Kac, Mark (1966). Can One Hear the Shape of a Drum? The American Mathematical Monthly, 73(4P2), 1-23. https://doi.org/10.1080/00029890.1966.11970915",
     "Kaluza, Theodor (1921; English translation 2018). On the Unification Problem in Physics. International Journal of Modern Physics D, 27(14), 1870001. https://doi.org/10.1142/S0218271818700017",
     "Klein, Oskar (1926). Quantentheorie und fünfdimensionale Relativitätstheorie. Zeitschrift für Physik, 37(12), 895-906. https://doi.org/10.1007/BF01397481",
+    "Mooley, K. P.; et al. (2022). Optical measurement of superluminal motion in the neutron-star merger GW170817. arXiv:2210.06568. https://doi.org/10.48550/arXiv.2210.06568",
+    "Morris, S.; DuPuy, D. L. (1980). A Photoelectric Study of Three Southern Del Sct Stars. Publications of the Astronomical Society of the Pacific, 92, 303. https://doi.org/10.1086/130667",
+    "Pardo, K.; et al. (2018). Limits on the number of spacetime dimensions from GW170817. arXiv:1801.08160. https://doi.org/10.48550/arXiv.1801.08160",
     "Popławski, Nikodem J. (2010). Radial motion into an Einstein–Rosen bridge. Physics Letters B, 687(2-3), 110-113. https://doi.org/10.1016/j.physletb.2010.03.029",
     "Smolin, L (1992). Did the Universe evolve? Classical and Quantum Gravity, 9(1), 173-191. https://doi.org/10.1088/0264-9381/9/1/016",
     "Soulé, C. (2004). Les Variétés sur le Corps à un Élément. Moscow Mathematical Journal, 4(1), 217-244. https://doi.org/10.17323/1609-4514-2004-4-1-217-244",

@@ -894,3 +894,30 @@ dimensión, y pidió ver qué hay más allá en vez de dibujarlo.
   total tiene que cerrar; su lugar depende de dónde terminan los cortes elegidos.
   Es una propiedad del espacio tejido, no una prueba de una cuarta dimensión. No
   hubo predicciones escritas de antemano.
+
+## El Siete y la costura (derivación de Yui)
+
+**Autoría.** Yui (Codex, OpenAI) derivó el salto y escribió la prueba, sobre la brújula de Nicolás Astorga. Texto completo:
+[siete-y-costura.md](siete-y-costura.md).
+
+- **De dónde sale el 7.** Rodear la costura (C) lleva el reloj de r a 5r − 1, módulo 9. La única hoja que no se mueve es la 7.
+- **Para qué sirve.** Rodear primero la costura y después el núcleo A avanza siete hojas: 1 → 8 → 6 → 4 → 2 → 9 → 7 → 5 → 3 → 1.
+  Repitiendo la pareja se llega a las nueve. En el orden contrario se retrocede una.
+- **Comprobado.** Los 81 pares de origen y destino, con lazos de la red (`tejido/costura_test.go`). La regla general, una órbita de
+  m/mcd(s, m) hojas en un reloj impar m, se cumple en los 9.999 casos con m de 3 a 199.
+- **Lo honesto.** El 7 es el −2 del reloj de nueve hojas y depende de las etiquetas elegidas. B solo ya alcanzaba todas (H10). Es
+  una propiedad del modelo, no una séptima dimensión del espacio.
+
+## El cielo de verdad
+
+Con datos públicos, no con el espacio tejido. Detalle, límites y programas en [cielo/](../cielo/README.md).
+
+- **¿Se fuga gravedad?** En el choque de estrellas de neutrones GW170817 falta un 5 % de amplitud, con un rango del 95 % de −8 % a
+  +18 %. El cero está adentro: no se ve fuga. La cuenta es conocida (Pardo et al. 2018).
+- **Una estrella de cuatro ritmos.** La luz de WZ Sculptoris tiene al menos cuatro ritmos independientes: su comportamiento recorre
+  al menos cuatro dimensiones. **No dice nada de una cuarta dimensión del espacio.**
+- **Pronóstico cumplido.** Los cuatro se escribieron antes de mirar la curva de 2018, y allí son los cuatro más fuertes.
+- **Qué ya se sabía.** Dos de los cuatro los publicaron [Morris y DuPuy en 1980](https://doi.org/10.1086/130667). Los otros dos no se
+  encontraron publicados; faltó consultar ADS y SIMBAD, así que no se afirma que sean nuevos.
+- **La prueba a ciegas de Yui.** El conteo de ritmos acierta 98, 94 y 75 % con ruido de 5, 10 y 25 %. El murciélago, 76, 78 y 53 %.
+  Dos pronósticos fallaron y quedaron escritos. Las cuatro dimensiones las sostiene el conteo, no el murciélago.
