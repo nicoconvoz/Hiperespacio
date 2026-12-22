@@ -805,6 +805,17 @@ pliegue suena más fuerte**, con una diferencia mínima de 276. Una duda se
 decide siempre, sin importar qué tenga alrededor. Por eso el mapa es exacto
 para **cualquier** distribución de pliegues.
 
+**El regalo de Yui: la demostración sin enumerar.** Llegó después de publicar
+la v1.5.0. Sean (a, b) los segundos vecinos vacíos si la duda es un vacío, y
+(A, B) si es un pliegue. Que los seis vecinos den la misma suma significa
+2A + B = 2a + b + 6. La diferencia entre el pliegue y el vacío es
+
+Δ = 288 + 6 · (4A + B) − 7 · (4a + b) = 360 − 4a + 5b − 6B
+
+y como a ≤ 12, b ≥ 0 y B ≤ 6, resulta Δ ≥ 360 − 48 − 36 = **276**. La cota se
+alcanza en a = 12, b = 0, A = 12, B = 6: es el mínimo exacto, el mismo que dio
+el recorrido de los 250 pares, que queda como control.
+
 **Mapas armados para vencerlo.** Todos salieron exactos:
 
 | Mapa | cuántos | ecos largos por mapa |

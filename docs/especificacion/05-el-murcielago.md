@@ -374,7 +374,8 @@ solo en m = 6 (2016), y ese sitio es una *duda*.
 
 **Demostración de 3.** Para igual suma, 2a + b + 6 = 2a′ + b′. La diferencia pliegue − vacío,
 288 + 6(4a′ + b′) − 7(4a + b), es positiva en los 250 casos posibles, con mínimo 276.
-`TestNoSurroundingFitsBothAnswers` los recorre todos. L ≥ 5 asegura que los segundos vecinos sean distintos y que
+Sin enumerar (Yui): al sustituir 4a′ = 4a + 2b + 12 − 2b′ queda 360 − 4a + 5b − 6b′ ≥ 360 − 48 − 36 = 276.
+`TestNoSurroundingFitsBothAnswers` recorre todos los casos y controla esa identidad. L ≥ 5 asegura que los segundos vecinos sean distintos y que
 ningún camino de 4 pasos dé la vuelta al toro.
 
 **Pruebas** (`tejido/intensidad_test.go`): `TestStrengthLawIsTheWalker` y `TestLongEchoFormulaIsTheWalker` (las

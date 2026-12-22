@@ -141,12 +141,18 @@ func TestNoSurroundingFitsBothAnswers(t *testing.T) {
 					casos++
 					d := ecoLargo(true, a2, b2) - ecoLargo(false, a, b)
 					margen = min(margen, d)
+					if d != 360-4*a+5*b-6*b2 { // Yui's proof: this is at least 276
+						t.Fatalf("Yui's identity fails at (%d,%d) (%d,%d)", a, b, a2, b2)
+					}
 					if d <= 0 {
 						t.Fatalf("vacio(%d,%d) y pliegue(%d,%d) se confunden", a, b, a2, b2)
 					}
 				}
 			}
 		}
+	}
+	if casos != 250 || margen != 276 {
+		t.Errorf("%d pairs, margin %d; want 250, 276", casos, margen)
 	}
 	t.Logf("%d pares posibles, el pliegue siempre suena mas fuerte; margen minimo %d/86436", casos, margen)
 }
