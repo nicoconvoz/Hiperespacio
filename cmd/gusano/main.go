@@ -28,7 +28,7 @@ func ciegas(n, sep int) (int, map[string]int) {
 		go func(k int) {
 			defer wg.Done()
 			for i := k; i < n; i += w {
-				ts := tejido.TunelesAlAzar(41, 2, sep, rand.New(rand.NewSource(int64(1000000*sep+i))))
+				ts := tejido.TunelesAlAzar(41, 2, sep, rand.New(rand.NewSource(int64(90000000+1000000*sep+i))))
 				e := tejido.NuevoGusano(41, ts...).Comprobar(ts)
 				mu.Lock()
 				if e == "" {

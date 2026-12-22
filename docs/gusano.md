@@ -39,7 +39,11 @@ lugar o más acierta 880 de 1.000.
 **Sobre el 7.** Si además las bocas tuvieran un giro propio, rodear **las dos juntas** sólo podría sumar hojas, nunca multiplicar. En las 2.916
 combinaciones de giros, sumar 7 sale 243 veces, igual que 1, 2, 4, 5 y 8. Las más frecuentes son 9 (540), 3 y 6 (459 cada una).
 
-**Límites.** El eco es exacto, sin ruido. La brújula lee el giro parada al lado de la boca, en un solo paso. Que rodear no se note es consecuencia de cómo se tejió:
+**Corrección, por una auditoría de Yui.** En la primera versión la brújula consultaba el giro guardado dentro del túnel, en vez de deducirlo de lo que sale.
+Ahora manda dos sondas, en las hojas 9 y 1, y mira dónde y en qué hoja aparecen. Con mapas nuevos: 10.000 de 10.000 a 5 lugares o más, y ningún error
+de lectura tampoco con bocas más cercanas. Su demostración está en [gusano-dos-sondas.md](gusano-dos-sondas.md).
+
+**Límites.** El eco es exacto, sin ruido. La brújula lee el giro parada al lado de la boca, con dos sondas de un paso. Que rodear no se note es consecuencia de cómo se tejió:
 el giro se puso sólo adentro. Es un asa de la topología conocida, y no una prueba de que existan agujeros de gusano.
 
 **Reproducir.** `go run ./cmd/gusano docs/gusano.png` y `go test ./tejido -run 'Wormhole|NearTunnel'`.

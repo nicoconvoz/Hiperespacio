@@ -165,20 +165,26 @@ func (g *Gusano) Escuchar() []Boca {
 // out of mouth A with the clock turned r -> U*r + S.
 type Giro struct{ De, A, U, S int }
 
-// Leer sends one step of murmur from beside each mouth, on sheet 9 (state 0)
-// and on sheet 1, and looks for what shows up beside another mouth.
-func (g *Gusano) Leer(bs []Boca) []Giro {
+// Leer reads the turn hidden in every tunnel with two probes per mouth (Yui's
+// proof): it steps in on sheet 9 (state 0) and on sheet 1 and looks only at
+// where each one comes out and on which sheet. With F(r) = U*r + S, the first
+// gives S and the difference of the two gives U. It never looks at the weave:
+// it gets the side of the plane, the mouths the bat heard and a way to step.
+// A mouth whose exit fits no other mouth, or more than one, is left out.
+func Leer(L int, bs []Boca, paso func(x, y, dx, dy, r int) (int, int, int)) []Giro {
 	var out []Giro
 	for i, b := range bs {
+		x, y, s := paso((b.X+L-1)%L, b.Y, 1, 0, 0)
+		x1, y1, w := paso((b.X+L-1)%L, b.Y, 1, 0, 1)
+		u, a, n := (w-s+9)%9, 0, 0
 		for j, c := range bs {
-			if i == j {
-				continue
+			if i != j && c.M == b.M && x == (c.X+c.M)%L && y == c.Y {
+				a = j
+				n++
 			}
-			for _, h := range g.vec[g.en(b.X-1, b.Y)] {
-				if h.a == g.en(c.X+c.M, c.Y) {
-					out = append(out, Giro{i, j, h.u, h.s})
-				}
-			}
+		}
+		if n == 1 && x == x1 && y == y1 && u%3 != 0 {
+			out = append(out, Giro{i, a, u, s})
 		}
 	}
 	return out
@@ -225,7 +231,7 @@ func (g *Gusano) Comprobar(ts []Tunel) string {
 		donde[b] = i
 	}
 	leido := map[[2]int]Giro{}
-	giros := g.Leer(bs)
+	giros := Leer(g.L, bs, g.Paso)
 	for _, r := range giros {
 		leido[[2]int{r.De, r.A}] = r
 	}
