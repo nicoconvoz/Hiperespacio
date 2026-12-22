@@ -77,3 +77,7 @@ En las que suenan cerca de 5, muchos ritmos y ruido no se separan.
 Idea del Capitán. Se buscó si algo rebota en el agujero negro que nació del choque GW250114: **no volvió ningún eco**; uno solo del
 30 % de la campana se habría visto el 97 % de las veces. En rayos X, Cygnus X-1 brilla con desorden y GRS 1915+105, a ratos, con un
 solo ritmo. Pronósticos, uno fallado, y límites en [AGUJERO-NEGRO.md](AGUJERO-NEGRO.md).
+
+**La corazonada del Capitán: el estable late en otra dirección.** En otro reloj, sí: Cygnus X-1 late cada 5,599 días, el período ya
+conocido de su órbita, y GRS 1915+105 no muestra latido ahí. Los sentidos de giro no salieron opuestos. Detalle en
+[CORAZONADA.md](CORAZONADA.md).

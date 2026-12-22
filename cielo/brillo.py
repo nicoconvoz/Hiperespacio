@@ -8,7 +8,7 @@ from murcielago import points, delay_of, listen, scramble
 
 def table(p):
     """First binary table of a FITS file: columns as arrays, plus its header."""
-    b = gzip.open(p).read(); q = 0; hdu = 0; code = {"D": ">f8", "E": ">f4", "J": ">i4", "I": ">i2", "B": "u1", "X": "u1"}
+    b = (gzip.open if p.endswith(".gz") else open)(p, "rb").read(); q = 0; hdu = 0; code = {"D": ">f8", "E": ">f4", "J": ">i4", "I": ">i2", "B": "u1", "X": "u1", "A": "S1"}
     while True:
         h = {}; end = False
         while not end:
@@ -25,16 +25,16 @@ def table(p):
         f = h[f"TFORM{i}"].strip(); n = int(f[:-1] or 1); n = -(-n//8) if f[-1] == "X" else n; dt.append((h[f"TTYPE{i}"], code[f[-1]], (n,))); zero[h[f"TTYPE{i}"]] = float(h.get(f"TZERO{i}", 0))
     return np.frombuffer(b, np.dtype(dt), int(h["NAXIS2"]), q), zero
 
-def longest(folder):
-    """Longest stretch with no gap and the same detectors on, in 1-second steps: counts."""
+def longest(folder, r=1):
+    """Longest stretch with no gap and the same detectors on, in steps of 1/r second (r = 1, 2, 4 or 8): counts."""
     best = np.zeros(0)
     T, C = [], []
     for p in sorted(glob.glob(folder+"/FS46*")):
         t, zero = table(p); X = np.stack([np.asarray(t[f"XeCntPcu{i}"], float)+zero[f"XeCntPcu{i}"] for i in range(5)], 2);   # rows, 1024 bins of 1/8 s, 5 detectors
-        X = X.reshape(len(t), 128, 8, 5).sum(2); T.append((t["Time"][:, :1]+np.arange(128)).ravel()); C.append(X.reshape(-1, 5))
+        X = X.reshape(len(t), 128*r, 8//r, 5).sum(2); T.append((t["Time"][:, :1]+np.arange(128*r)/r).ravel()); C.append(X.reshape(-1, 5))
     if not T: return best
     T, C = np.concatenate(T), np.concatenate(C); o = np.argsort(T); T, C = T[o], C[o]
-    on = C > 100; key = on@(1 << np.arange(5)); cut = np.nonzero((np.abs(np.diff(T)-1) > .01) | (np.diff(key) != 0))[0]+1
+    on = C > 100/r; key = on@(1 << np.arange(5)); cut = np.nonzero((np.abs(np.diff(T)-1/r) > .01) | (np.diff(key) != 0))[0]+1
     for a, b in zip(np.r_[0, cut], np.r_[cut, len(T)]):
         if key[a] and b-a > len(best): best = C[a:b].sum(1)
     return best
