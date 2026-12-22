@@ -31,9 +31,9 @@ El resultado medido de referencia es el hallazgo H4 (`docs/HALLAZGOS.md:206-259`
 | G₀ = (ℤ/L)³ | Toro base de vecinos más próximos, construido por `Toro(L, 3)` (`tejido/organismo.go:43-60`). |
 | n = L³ | Número de sitios de la base, `base.N()` (`tejido/organismo.go:28`). |
 | índice de sitio | s = x + L·y + L²·z, con x, y, z ∈ [0, L) (`tejido/murcielago.go:58-61`). |
-| F ⊂ [0, n) | Conjunto de pliegues: sitios k de la base unidos por un puente A_k — B_k, entregados por `PlieguesVenn` (`tejido/organismo.go:211-254`). |
-| `con` | Organismo plegado: dos copias A (índices 0..n−1) y B (índices n..2n−1) de G₀ más los puentes k — n+k, k ∈ F (`tejido/organismo.go:189-209`). |
-| `sin` ("silencio") | El mismo organismo sin puentes: `OrganismoVenn(base, PalabraVenn{})` (`tejido/estrategia.go:13`); con `Regiones = 0`, `PlieguesVenn` devuelve `nil` (`tejido/organismo.go:215-217`). |
+| F ⊂ [0, n) | Conjunto de pliegues: sitios k de la base unidos por un puente A_k — B_k, entregados por `PlieguesVenn` (`tejido/organismo.go:212-270`). |
+| `con` | Organismo plegado: dos copias A (índices 0..n−1) y B (índices n..2n−1) de G₀ más los puentes k — n+k, k ∈ F (`tejido/organismo.go:190-210`). |
+| `sin` ("silencio") | El mismo organismo sin puentes: `OrganismoVenn(base, PalabraVenn{})` (`tejido/estrategia.go:13`); con `Regiones = 0`, `PlieguesVenn` devuelve `nil` (`tejido/organismo.go:216-218`). |
 | ‖a − b‖ | Distancia de saltos en el toro (métrica ℓ¹ con vuelta), ‖a − b‖ = Σ_j min(|a_j − b_j|, L − |a_j − b_j|); implementada en la prueba como `distToro` (`tejido/murcielago_test.go:8-25`). |
 | d(s) | Distancia al pliegue más cercano: d(s) = min_{k∈F} ‖s − k‖. |
 | D(s) | Distancia registrada en el mapa: D(s) = max(d(s), 1) (`tejido/murcielago.go:40`). |
@@ -67,7 +67,7 @@ idénticos y `PrimerEco` devuelve 0 (`tejido/murcielago.go:22-24`, `:33`).
 2. Mientras p_t(k) = 0 para todo k ∈ F, `avanzar` saltea esos sitios (`tejido/organismo.go:123-125`) y las dos
    cuentas ejecutan exactamente las mismas operaciones de punto flotante en el mismo orden: el recorrido es por
    índice de sitio u (`tejido/organismo.go:122`) y las listas de adyacencia de la copia A coinciden en orden, porque
-   `OrganismoVenn` inserta primero todas las aristas de la base y después los puentes (`tejido/organismo.go:197-207`),
+   `OrganismoVenn` inserta primero todas las aristas de la base y después los puentes (`tejido/organismo.go:198-208`),
    y `unir` agrega al final (`tejido/organismo.go:30-41`).
 3. La primera diferencia nace cuando la masa **sale** de un pliegue k: en `con` cada vecino recibe p(k)/14 en lugar de
    p(k)/12 (grado 7 contra 6), y aparece masa en n+k. Si la masa llega a k en t = d_k = ‖s − k‖, la diferencia
@@ -127,7 +127,7 @@ precisión sin contracción FMA en `avanzar` (supuesto de este documento; no ver
 `PrimerEco` con 2·max(d, 1) (`tejido/murcielago_test.go:56`). La distancia de verdad se calcula con `distToro`
 (`tejido/murcielago_test.go:8-25`), y los pliegues de verdad se extraen de la adyacencia del organismo con
 `escondidos` (`tejido/murcielago_test.go:27-39`): buscan las aristas k — n+k en lugar de usar la lista de
-`PlieguesVenn`, aunque el organismo mismo se construye con ella (`tejido/organismo.go:205-207`); un error en
+`PlieguesVenn`, aunque el organismo mismo se construye con ella (`tejido/organismo.go:206-208`); un error en
 `PlieguesVenn` afectaría por igual al organismo y a la verdad. Resultado registrado: la ley
 se cumplió en los 343 lugares sin excepción (H4, `docs/HALLAZGOS.md:225-226`).
 
@@ -221,8 +221,8 @@ Memoria: Θ(n) para el silencio, Θ(n + T) transitoria por eco, Θ(L²) para `D`
 Sin semillas ni aleatoriedad. La fase 1 convierte el eco con división entera `t / 2` (`tejido/estrategia.go:20`), que
 es exacta sólo porque la ley garantiza t par; si la ley fallara (Límite 2), un t impar se truncaría sin aviso.
 El organismo de las pruebas y del programa usa `CritDisperso`, cuyo orden es el hash
-multiplicativo fijo k·2654435761 mod 2³² (`tejido/organismo.go:226-227`) con desempate por índice
-(`tejido/organismo.go:236-239`) y truncamiento a `Cantidad` (`tejido/organismo.go:250-252`).
+multiplicativo fijo k·2654435761 mod 2³² (`tejido/organismo.go:234-235`) con desempate por índice
+(`tejido/organismo.go:252-255`) y truncamiento a `Cantidad` (`tejido/organismo.go:266-268`).
 
 ## 4. `Volar`
 

@@ -171,6 +171,7 @@ const (
 	CritOrden    = 0 // natural order of the set
 	CritCercania = 1 // torus distance to the centre, nearest first
 	CritDisperso = 2 // a fixed hash order: spread over the body
+	CritAureo    = 3 // the golden order, never cut (aurea.go); its value is {k psi}
 )
 
 // PalabraVenn is the subset of the Venn word the organism uses: which
@@ -219,16 +220,31 @@ func PlieguesVenn(base *Red, w PalabraVenn) []int {
 	for i := range claves {
 		claves[i] = i
 	}
+	var piso []int64
+	if w.Criterio == CritAureo {
+		piso = make([]int64, n)
+		for k := range piso {
+			piso[k] = pisoAureo64(k)
+		}
+	}
 	valor := func(k int) float64 {
 		switch w.Criterio {
 		case CritCercania:
 			return float64(distCentro(base, k))
 		case CritDisperso:
 			return float64(uint32(k) * 2654435761)
+		case CritAureo:
+			return float64(k)*(math.Sqrt(5)-1)/2 - float64(piso[k])
 		}
 		return float64(k)
 	}
 	sort.SliceStable(claves, func(i, j int) bool {
+		if w.Criterio == CritAureo {
+			if w.Desc {
+				i, j = j, i
+			}
+			return menorAureo(claves[i], claves[j], piso)
+		}
 		vi, vj := valor(claves[i]), valor(claves[j])
 		if w.Desc {
 			vi, vj = -vi, -vj

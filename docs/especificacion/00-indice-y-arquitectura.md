@@ -103,7 +103,7 @@ dobles cuando L = 2 (`tejido/organismo.go:43-60`; `unir` descarta lazos y duplic
 |---|---|---|
 | `Toro(L, d)` | v = Σ_j c_j·L^j (coordenada j con paso L^j) | `tejido/organismo.go:51-58` |
 | `Producto(g, h)` | (u, v) ↦ u·n_h + v | `tejido/organismo.go:63-78` |
-| Organismo de dos capas (`OrganismoVenn`) | capa A: 0 … n−1; capa B: n … 2n−1; puente k ↔ n + k | `tejido/organismo.go:194-209` |
+| Organismo de dos capas (`OrganismoVenn`) | capa A: 0 … n−1; capa B: n … 2n−1; puente k ↔ n + k | `tejido/organismo.go:195-210` |
 | `Vortice` (3D con reloj) | idx = ((md(z)·L + md(y))·L + md(x))·m + r | `tejido/vortice.go:113-115` |
 | `Circuito` (2D, nueve hilos) | i = (y·L + x)·9 + r | `tejido/circuito.go:97`, `tejido/circuito.go:292` |
 | `Brujula` (2D, nueve hojas) | idx = (md(y)·L + md(x))·9 + r | `tejido/brujula.go:203` |

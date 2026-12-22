@@ -185,6 +185,12 @@ la fórmula exacta de autovalores a 10⁻¹².
 Con los puentes juntos en el centro, desde lejos no se cruza en 10 pasos: el
 puente está fuera del alcance del caminante, como fuera de un cono de luz.
 
+**Corrección (2026-12-22):** el 0,147 no mide «desde lejos». La palabra dispersa
+elige siempre el lugar 0, que es donde nacía ese caminante: nacía sobre un
+puente. Con 1.000 sorteos de 30 lugares la fuga típica es 0,001 [0,000 a 0,031],
+y la media de la palabra sobre todos los nacimientos es 0,006 (`cmd/aurea`). El
+0 exacto de la primera fila no cambia.
+
 **Dos predicciones que fallaron, anotadas.**
 1. Kaluza-Klein con un anillo de 12 sobre un cubo de 31 dio 3,76 a escala
    larga, no 3. La ventana [120, 240] caía dentro del tiempo de llenado del
@@ -300,6 +306,10 @@ where» de Codd). Caminante nacido a distancia 9:
 - **El control dice que importa la forma, no la cantidad:** los mismos 146
   pliegues dispersos mandan a la capa B lo mismo a la larga, pero escudan solo
   un 15 %. La cáscara intercepta justo en el borde.
+- **Corrección (2026-12-22):** «lo mismo a la larga» era casualidad de la
+  palabra. Contra 200 sorteos de 146 lugares, lo que llega a B a los 200 pasos
+  es 0,147 [0,113 a 0,257], no 0,102. El escudo sí se sostiene: adentro queda
+  2,70e-2 [2,38e-2 a 2,84e-2], contra 1,95e-2 con la cáscara (`cmd/aurea`).
 - **Lo honesto:** el escudo es parcial, no una pared. Un caminante que choca
   la cáscara cruza a B con probabilidad 1/14 por paso, y puede volver.
 
@@ -846,3 +856,19 @@ garantía. Tampoco cubre lados menores de 5 ni otras formas de cuerpo.
 **Reproducir:** `go run ./cmd/intensidad` (medio minuto) y `go test ./tejido`.
 La gemela es `go run ./cmd/gemela 777000001 10000000 12 4`. La versión de Janax
 está en `janax/`, y `janax/correr.sh` la arma y la corre si se tiene el Janax SO.
+
+## La escalera áurea (idea del Capitán)
+
+El Capitán preguntó si dentro del amontonamiento de puertas hay «infinitamente
+la mitad de la mitad de la mitad», corto en tres dimensiones y gigante en otras.
+
+- **Hay niveles dentro de niveles, con razón 0,618 y no 0,5.** Los saltos entre
+  puertas vecinas son números de Fibonacci en los nueve tamaños probados. En el
+  cuerpo de 21 se amontonan porque 987 = 47 × 21 (`janax/profundidad.py`).
+- **Corto en 3D, largo en 1D:** 8,6 pasos contra 816 entre puertas vecinas.
+  Hacia dimensiones más altas la distancia no crece.
+- **La palabra de 32 bits se corta en el salto 10.946.** La palabra áurea exacta
+  (`CritAureo`) no: seguida hasta el escalón 100.000, cuyo salto tiene 20.899
+  cifras, el cociente entre escalones da ψ con las 40 cifras impresas.
+- **Lo honesto:** ψ está en la palabra porque la elegimos así. La palabra áurea
+  no evita el amontonamiento; en los cuerpos chicos elige las mismas puertas.

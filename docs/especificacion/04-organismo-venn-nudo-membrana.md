@@ -222,42 +222,43 @@ salen de la corrida de `cmd/tejido` (`cmd/tejido/main.go:170`), no de la baterí
 
 ## 4. La palabra Venn
 
-### 4.1 Constantes y tipo (`tejido/organismo.go:163-187`)
+### 4.1 Constantes y tipo (`tejido/organismo.go:163-188`)
 
 Regiones (bits, `tejido/organismo.go:163-167`): `VennComunes = 1` (sitios compartidos, entregados con su par),
 `VennSoloA = 2`, `VennSoloB = 4`.
 
-Criterios de orden (`tejido/organismo.go:170-174`) y el valor v(k) que asigna cada uno a la clave k
-(`tejido/organismo.go:222-230`):
+Criterios de orden (`tejido/organismo.go:170-175`) y el valor v(k) que asigna cada uno a la clave k
+(`tejido/organismo.go:230-240`):
 
 | criterio | constante | v(k) |
 |---|---|---|
 | orden natural | `CritOrden = 0` | k |
 | cercanía al centro | `CritCercania = 1` | distCentro(k) |
 | disperso | `CritDisperso = 2` | (k · 2654435761) mod 2³² |
+| áureo | `CritAureo = 3` | {k·ψ}, ψ = (√5 − 1)/2; el orden se decide con enteros, sin recorte (`tejido/aurea.go`) |
 
 El criterio disperso es el hash multiplicativo de Knuth en 32 bits (2654435761 ≈ 2³²/φ): una permutación fija
-que reparte claves consecutivas por todo el rango. Un `Criterio` fuera de {1, 2} cae en el orden natural
-(`tejido/organismo.go:229`).
+que reparte claves consecutivas por todo el rango. Un `Criterio` fuera de {1, 2, 3} cae en el orden natural
+(`tejido/organismo.go:239`).
 
-`PalabraVenn` (`tejido/organismo.go:178-187`): `Regiones int`, `Criterio int`, `Desc bool`, `Cantidad int`
+`PalabraVenn` (`tejido/organismo.go:179-188`): `Regiones int`, `Criterio int`, `Desc bool`, `Cantidad int`
 (0 = todas), y el rango `Desde, Hasta float64` (ambos 0 = sin filtro).
 
-### 4.2 `PlieguesVenn(base, w)` (`tejido/organismo.go:213-254`)
+### 4.2 `PlieguesVenn(base, w)` (`tejido/organismo.go:214-270`)
 
 **Contrato.** Devuelve, en orden de entrega, la lista de sitios k ∈ [0, n) cuyos pares (k, n+k) se convierten
-en pliegues. Si `Regiones` no incluye `VennComunes`, devuelve `nil` (`tejido/organismo.go:215-217`). Las
+en pliegues. Si `Regiones` no incluye `VennComunes`, devuelve `nil` (`tejido/organismo.go:216-218`). Las
 regiones `VennSoloA` y `VennSoloB` no producen pliegues: en este organismo A y B cubren los mismos sitios, de
-modo que ambas regiones son vacías (`tejido/organismo.go:189-193`).
+modo que ambas regiones son vacías (`tejido/organismo.go:190-194`).
 
 **Algoritmo.**
-1. claves = [0, 1, …, n−1] (`tejido/organismo.go:218-221`).
+1. claves = [0, 1, …, n−1] (`tejido/organismo.go:219-222`).
 2. Orden estable por (s·v(k), k) ascendente, con s = −1 si `Desc` y s = +1 si no; los empates se resuelven por
-   clave ascendente también en modo descendente (`tejido/organismo.go:231-240`).
+   clave ascendente también en modo descendente (`tejido/organismo.go:241-256`).
 3. Filtro de rango, si `Desde ≠ 0` o `Hasta ≠ 0`: conserva las claves con Desde ≤ v(k) ≤ Hasta, sobre el valor
-   sin signo, preservando el orden (`tejido/organismo.go:241-249`). Es una selección «where» en el sentido de
-   Codd (`tejido/organismo.go:183-185`).
-4. Truncado: si 0 < `Cantidad` < len(claves), conserva las primeras `Cantidad` (`tejido/organismo.go:250-252`).
+   sin signo, preservando el orden (`tejido/organismo.go:257-265`). Es una selección «where» en el sentido de
+   Codd (`tejido/organismo.go:184-186`).
+4. Truncado: si 0 < `Cantidad` < len(claves), conserva las primeras `Cantidad` (`tejido/organismo.go:266-268`).
 
 **Invariantes.**
 - La salida no tiene repetidos y es un subconjunto de [0, n).
@@ -267,27 +268,27 @@ modo que ambas regiones son vacías (`tejido/organismo.go:189-193`).
   cardinalidad y que cada sitio esté a distancia exactamente 6.
 - Determinismo total: no hay azar; el resultado depende sólo de la base y de la palabra.
 
-**Complejidad.** Tiempo O(n log n · d + n log² n): `sort.SliceStable` (`tejido/organismo.go:231`) hace
+**Complejidad.** Tiempo O(n log n · d + n log² n): `sort.SliceStable` (`tejido/organismo.go:241`) hace
 O(n log n) llamadas a la comparación, cada una de costo O(d) porque `valor` se recalcula y `distCentro` cuesta
 O(d), y O(n log² n) intercambios (así lo documenta la biblioteca estándar de Go para el orden estable). El
-filtro de rango vuelve a evaluar `valor` sobre las n claves (`tejido/organismo.go:244`) y agrega O(n·d).
+filtro de rango vuelve a evaluar `valor` sobre las n claves (`tejido/organismo.go:260`) y agrega O(n·d).
 Memoria O(n).
 
-### 4.3 `Centro` y `distCentro` (`tejido/organismo.go:257-281`)
+### 4.3 `Centro` y `distCentro` (`tejido/organismo.go:273-297`)
 
-- `Centro(base)` = Σ_j ⌊L/2⌋·L^j (`tejido/organismo.go:257-264`).
-- `distCentro(base, k)` = Σ_j min(|c_j(k) − ⌊L/2⌋|, L − |c_j(k) − ⌊L/2⌋|) (`tejido/organismo.go:266-281`).
+- `Centro(base)` = Σ_j ⌊L/2⌋·L^j (`tejido/organismo.go:273-280`).
+- `distCentro(base, k)` = Σ_j min(|c_j(k) − ⌊L/2⌋|, L − |c_j(k) − ⌊L/2⌋|) (`tejido/organismo.go:282-297`).
 - Ambas requieren `lado` y `dim` de toro. En una red con `dim = 0` (por ejemplo, la salida de `Producto`)
   devuelven 0 para todo sitio, sin error.
 
-### 4.4 `OrganismoVenn(base, w)` (`tejido/organismo.go:194-209`)
+### 4.4 `OrganismoVenn(base, w)` (`tejido/organismo.go:195-210`)
 
-**Contrato.** Devuelve una red de 2n sitios que hereda `lado` y `dim` de la base (`tejido/organismo.go:196`):
+**Contrato.** Devuelve una red de 2n sitios que hereda `lado` y `dim` de la base (`tejido/organismo.go:197`):
 dos copias de la base (A en 0..n−1, B en n..2n−1) más una arista k — n+k por cada k en `PlieguesVenn(base, w)`.
 
 **Algoritmo.**
-1. Para cada arista {u, v} de la base con v > u, une u—v y n+u—n+v (`tejido/organismo.go:197-204`).
-2. Para cada k entregado, une k—n+k (`tejido/organismo.go:205-207`).
+1. Para cada arista {u, v} de la base con v > u, une u—v y n+u—n+v (`tejido/organismo.go:198-205`).
+2. Para cada k entregado, une k—n+k (`tejido/organismo.go:206-208`).
 
 **Invariantes.**
 - Sin la región común no hay ninguna arista entre capas; un caminante nacido en A nunca alcanza B, con masa
@@ -301,7 +302,7 @@ dos copias de la base (A en 0..n−1, B en n..2n−1) más una arista k — n+k 
 
 **Complejidad.** Tiempo O(n·d²) para una base toroidal más el costo de `PlieguesVenn`; memoria O(n·d).
 
-### 4.5 `FugaACapa(g, n, src, T)` (`tejido/organismo.go:285-298`)
+### 4.5 `FugaACapa(g, n, src, T)` (`tejido/organismo.go:301-314`)
 
 **Contrato.** Evoluciona δ_src durante T pasos con `avanzar` y devuelve Σ_{v ≥ n} p(v).
 
@@ -424,7 +425,8 @@ Mediciones (H5), caminante nacido a distancia 9. Es una selección: `cmd/tejido`
 | 200 | 3,17e-2 | 1,95e-2 | 1,02e-1 | 2,71e-2 / 1,02e-1 |
 
 Lectura de H5: a 200 pasos la membrana reduce un 38 % la masa interior; el control con la misma cantidad de
-pliegues en orden disperso envía a B lo mismo a largo plazo pero reduce sólo un 15 %. La masa total es 1 a doce
+pliegues en orden disperso reduce sólo un 15 %. Que envíe a B lo mismo a 200 pasos es
+propio de esa palabra: por sorteo es 0,147 [0,113 a 0,257] (`cmd/aurea`). La masa total es 1 a doce
 decimales. El control lo arma `cmd/tejido` (`cmd/tejido/nudo.go:31`), no la batería de pruebas.
 
 ## Límites conocidos
@@ -447,7 +449,7 @@ decimales. El control lo arma `cmd/tejido` (`cmd/tejido/nudo.go:31`), no la bate
   el número de pares libres, no terminan. No hay validación de argumentos.
 - **Comentario inexacto.** `ConPuentes` declara puentes «between far-apart pieces» (`tejido/organismo.go:80`)
   pero elige pares uniformes sin restricción de distancia.
-- **Rango Venn en cero.** `Desde = Hasta = 0` significa «sin filtro» (`tejido/organismo.go:241`), por lo que no
+- **Rango Venn en cero.** `Desde = Hasta = 0` significa «sin filtro» (`tejido/organismo.go:257`), por lo que no
   se puede seleccionar sólo el centro (la cáscara de radio 0). En particular, `Membrana(base, 0)` entrega todos
   los pares y produce base □ T(2, 1), no una membrana puntual.
 - **Regiones no implementadas.** `VennSoloA` y `VennSoloB` no tienen efecto: en este organismo ambas capas cubren

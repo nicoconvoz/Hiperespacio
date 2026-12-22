@@ -166,7 +166,7 @@ k = 2..8 (`docs/HALLAZGOS.md:117-119`); en p = 1009, L = 128: 6,9 con k = 3 y 1,
 
 **Determinismo.** Semilla 7 en `ConPuentes` (`tejido/organismo.go:83`), semilla 3 en `DimEspectralMedia`
 (`tejido/organismo.go:144`); el criterio disperso es un orden por hash fijo k·2654435761 mod 2³²
-(`tejido/organismo.go:226-227`), sin aleatoriedad.
+(`tejido/organismo.go:234-235`), sin aleatoriedad.
 
 **Resultado de referencia (H3).** 1,009; 2,011; 3,090 (`docs/HALLAZGOS.md:164`); serie Kaluza-Klein
 (`docs/HALLAZGOS.md:165-170`); serie de puentes 3,06 … 8,24 (`docs/HALLAZGOS.md:171-174`); fuga 0 exacta sin
