@@ -208,12 +208,12 @@ Comando `cmd/tejido` → biblioteca:
 | 3 | Positividad de Weil desde los primos | `tejido/weil.go` | `cmd/tejido/main.go:85-122` | H1 | 02 |
 | 4 | La cadena (serie) contra la estrella (paralelo) | `tejido/cadena.go` | `cmd/tejido/main.go:124-153` | H2 (`docs/HALLAZGOS.md:87`) | 03 |
 | 5 | El organismo y la palabra Venn | `tejido/organismo.go` | `cmd/tejido/main.go:155-182` | H3 (`docs/HALLAZGOS.md:142`) | 04 §1-4 |
-| 6 | El murciélago | `tejido/murcielago.go`, `tejido/intensidad.go` | `cmd/tejido/mapa.go:13`, `cmd/intensidad/main.go` | H4 (`docs/HALLAZGOS.md:206`), H12 | 05 |
-| 7 | El nudo y la membrana | `tejido/nudo.go` | `cmd/tejido/nudo.go:11` | H5 (`docs/HALLAZGOS.md:261`) | 04 §5-6 |
-| 8 | El vórtice del Siete | `tejido/vortice.go` | `cmd/tejido/vortice.go:10` | H6 (`docs/HALLAZGOS.md:308`) | 06 §1-6 |
-| 9 | El circuito LC del Siete | `tejido/circuito.go` | `cmd/tejido/circuito.go:24` | H7 (`docs/HALLAZGOS.md:352`) | 07 §1-10 |
-| 10 | La placa, la nube viva y la nube real | `tejido/nube.go`, `tejido/trazadores.go` | `cmd/tejido/placa.go:30` (y 10b, 10c) | H8 (`docs/HALLAZGOS.md:472`) | 07 §11, 08 §8 |
-| 11 | La brújula hiperespacial | `tejido/brujula.go` | `cmd/tejido/brujula.go:28` | H9 (`docs/HALLAZGOS.md:581`) | 06 §7, 08 §8.6 |
+| 6 | El murciélago | `tejido/murcielago.go`, `tejido/intensidad.go` | `cmd/tejido/mapa.go:13`, `cmd/intensidad/main.go` | H4 (`docs/HALLAZGOS.md:212`), H12 | 05 |
+| 7 | El nudo y la membrana | `tejido/nudo.go` | `cmd/tejido/nudo.go:11` | H5 (`docs/HALLAZGOS.md:267`) | 04 §5-6 |
+| 8 | El vórtice del Siete | `tejido/vortice.go` | `cmd/tejido/vortice.go:10` | H6 (`docs/HALLAZGOS.md:318`) | 06 §1-6 |
+| 9 | El circuito LC del Siete | `tejido/circuito.go` | `cmd/tejido/circuito.go:24` | H7 (`docs/HALLAZGOS.md:362`) | 07 §1-10 |
+| 10 | La placa, la nube viva y la nube real | `tejido/nube.go`, `tejido/trazadores.go` | `cmd/tejido/placa.go:30` (y 10b, 10c) | H8 (`docs/HALLAZGOS.md:482`) | 07 §11, 08 §8 |
+| 11 | La brújula hiperespacial | `tejido/brujula.go` | `cmd/tejido/brujula.go:28` | H9 (`docs/HALLAZGOS.md:591`) | 06 §7, 08 §8.6 |
 
 ## 6. Cómo leer la especificación
 

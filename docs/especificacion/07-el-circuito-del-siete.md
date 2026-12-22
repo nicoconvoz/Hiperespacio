@@ -546,7 +546,7 @@ Posición de lectura de la partícula en (columna c, fila f) de un nivel: X = (k
 Y = (k0y + 2f)·paso/2 (`tejido/nube_test.go:10-14`). El comentario del archivo declara que el formato es el del
 exportador y el lector de Gotching (`tejido/nube.go:9-17`); este repositorio no contiene ese código y la
 compatibilidad se verifica sólo con el lector independiente de la prueba y con el lector de Janax citado en H8
-(`docs/HALLAZGOS.md:508-514`).
+(`docs/HALLAZGOS.md:518-524`).
 
 ### 11.3 Algoritmo de `Bytes` (`tejido/nube.go:155-195`)
 
@@ -591,7 +591,7 @@ independiente `leerNube` (`tejido/nube_test.go:22-82`).
   para todo hueso con masa.
 
 H8 registra además que el lector de Janax, sin código compartido con el escritor, abre las nubes del piso 10
-con 192 × 192 celdas, 36.864 partículas, 7 huesos y 4 niveles (`docs/HALLAZGOS.md:512-514`).
+con 192 × 192 celdas, 36.864 partículas, 7 huesos y 4 niveles (`docs/HALLAZGOS.md:522-524`).
 
 ## Límites conocidos
 
@@ -643,7 +643,7 @@ con 192 × 192 celdas, 36.864 partículas, 7 huesos y 4 niveles (`docs/HALLAZGOS
 - **`.nube`: compatibilidad externa declarada, no probada aquí.** La equivalencia con el exportador y con
   `NubeViva.cs` de Gotching se afirma en comentarios (`tejido/nube.go:9-11`, `tejido/nube.go:86-88`,
   `tejido/nube.go:197-200`); el código de Gotching no está en el repositorio. H8 aclara que la nube no se cargó
-  todavía en el motor del juego (`docs/HALLAZGOS.md:520-522`).
+  todavía en el motor del juego (`docs/HALLAZGOS.md:530-532`).
 - **`.nube`: los niveles gruesos pierden el hueso.** `encoger` no asigna `hueso` (queda 0 por valor cero,
   `tejido/nube.go:115-116`); no afecta la salida porque la calibración sólo usa el nivel fino
   (`tejido/nube.go:163`).

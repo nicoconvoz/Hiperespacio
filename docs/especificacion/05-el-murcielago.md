@@ -21,7 +21,7 @@ circuito) se tratan en los capítulos hermanos listados en `00-indice-y-arquitec
 `01-f1-y-la-superficie.md`, `02-positividad-de-weil.md` y `03-la-cadena.md`.
 
 Todas las rutas son relativas a la raíz del repositorio (módulo `github.com/nicoconvoz/Hiperespacio`, `go.mod:1`).
-El resultado medido de referencia es el hallazgo H4 (`docs/HALLAZGOS.md:206-259`).
+El resultado medido de referencia es el hallazgo H4 (`docs/HALLAZGOS.md:212-265`).
 
 ## Definiciones y notación
 
@@ -58,7 +58,7 @@ Para todo sitio s de la copia A del organismo,
 
     E(s) = 2 · max(d(s), 1)    siempre que 2·max(d(s), 1) ≤ T,
 
-(`tejido/murcielago.go:7-11`, `docs/HALLAZGOS.md:216-223`), y E(s) = 0 si F = ∅, porque entonces `sin` y `con` son
+(`tejido/murcielago.go:7-11`, `docs/HALLAZGOS.md:222-229`), y E(s) = 0 si F = ∅, porque entonces `sin` y `con` son
 idénticos y `PrimerEco` devuelve 0 (`tejido/murcielago.go:22-24`, `:33`).
 
 ### 1.2 Argumento
@@ -79,10 +79,10 @@ idénticos y `PrimerEco` devuelve 0 (`tejido/murcielago.go:22-24`, `:33`).
    s → k → vecino → s se multiplica por 1/14 en vez de 1/12, con el mismo signo para todos ellos.
 
 Consecuencia directa: E(s)/2 = max(d, 1), y d = 0 y d = 1 son indistinguibles por un solo eco
-(`docs/HALLAZGOS.md:227-230`); la ambigüedad se resuelve por la forma del pie en el mapa (§3.3).
+(`docs/HALLAZGOS.md:233-236`); la ambigüedad se resuelve por la forma del pie en el mapa (§3.3).
 
 La predicción original, registrada antes de correr, era 2d + 1 y se corrigió antes de la ejecución
-(`docs/HALLAZGOS.md:227-230`; el texto pre-registrado que quedó en la prueba está en
+(`docs/HALLAZGOS.md:233-236`; el texto pre-registrado que quedó en la prueba está en
 `tejido/murcielago_test.go:41-45`).
 
 ## 2. `PrimerEco`
@@ -129,7 +129,7 @@ precisión sin contracción FMA en `avanzar` (supuesto de este documento; no ver
 `escondidos` (`tejido/murcielago_test.go:27-39`): buscan las aristas k — n+k en lugar de usar la lista de
 `PlieguesVenn`, aunque el organismo mismo se construye con ella (`tejido/organismo.go:206-208`); un error en
 `PlieguesVenn` afectaría por igual al organismo y a la verdad. Resultado registrado: la ley
-se cumplió en los 343 lugares sin excepción (H4, `docs/HALLAZGOS.md:225-226`).
+se cumplió en los 343 lugares sin excepción (H4, `docs/HALLAZGOS.md:231-232`).
 
 ## 3. `Mapa` y `Ecolocar`
 
@@ -186,7 +186,7 @@ Las celdas con v = 1 y entre uno y tres vecinos en 1 (los brazos de una cruz) y 
 ignoran. La variable `menor` (`tejido/murcielago.go:75`, `:80-82`) es redundante con la condición estricta del caso A,
 que ya la implica.
 
-Justificación geométrica de los casos (`tejido/murcielago.go:13-20`, `docs/HALLAZGOS.md:232-236`):
+Justificación geométrica de los casos (`tejido/murcielago.go:13-20`, `docs/HALLAZGOS.md:238-242`):
 
 - Caso A. Si el pliegue más cercano a (x, y, corte) tuviera desplazamiento planar no nulo, moverse un paso en el plano
   hacia él reduciría d en 1, y ese vecino tendría valor ≤ v, contra la hipótesis. Luego todo pliegue a distancia v
@@ -262,7 +262,7 @@ los pliegues hallados y la verdad de `escondidos` (`tejido/murcielago_test.go:75
 falsos en la unión y, por lo tanto, en cada vista; pero ninguna prueba examina una vista por separado. El comentario
 de `Volar` ("the tests check both", `tejido/murcielago.go:110-111`) exagera la cobertura: sólo se prueba la unión.
 
-Resultados registrados en H4 (`docs/HALLAZGOS.md:238-244`):
+Resultados registrados en H4 (`docs/HALLAZGOS.md:244-250`):
 
 - Una sola rebanada (z = 7): 6 de 12 pliegues, cero falsos. La predicción pre-registrada (12 de 12) falló; los seis
   faltantes estaban eclipsados.
@@ -312,12 +312,12 @@ formateado como texto (`cmd/tejido/mapa.go:68-74`).
 
 `go test ./tejido -run 'TestFirstEchoIsTwiceTheDistance|TestBatMapsEveryHiddenFold'` verifica las dos propiedades.
 `go run ./cmd/tejido -piso 6` (`cmd/tejido/main.go:33-38`) o el edificio completo `go run ./cmd/tejido`
-(`docs/HALLAZGOS.md:257`) imprimen las cifras de H4 y reescriben `docs/mapa-murcielago.svg`.
+(`docs/HALLAZGOS.md:263`) imprimen las cifras de H4 y reescriben `docs/mapa-murcielago.svg`.
 
 ## Límites conocidos
 
 1. **Requiere el silencio de referencia.** El murciélago sólo distingue eco comparando contra el mismo cuerpo sin
-   pliegues; equivale a conocer la base y buscar sólo lo que cambió (`docs/HALLAZGOS.md:250-255`). No es una
+   pliegues; equivale a conocer la base y buscar sólo lo que cambió (`docs/HALLAZGOS.md:256-261`). No es una
    reconstrucción a ciegas de una geometría desconocida.
 2. **Exactitud de punto flotante.** La ley del §1 depende de la igualdad bit a bit antes del eco (garantizada por el
    orden idéntico de operaciones) y de que la diferencia exacta en t = 2d sobreviva al redondeo al llegar a `src`. La

@@ -26,7 +26,7 @@ funden. Hiperespacio la lleva once pisos más arriba y mide cada uno.
 | **8. El vórtice del Siete** | el reloj del teorema del Siete como fibra escondida, con un núcleo y su antivórtice | holonomía, eco con el reloj corrido, entrada por el ojo | una vuelta = **1 → 2 → 4 → 8 → 7 → 5 → 1**; se oye sin tocarlo; se entra desde la 3ra dimensión por una puerta de un solo sentido; la base decide cuántos vórtices hay |
 | **9. El circuito del Siete** | una red LC real de cables de 9 hilos con un conector cruzado r → 2r | espectro por dos caminos, simulación en el tiempo, color y sonido | **son seis vórtices de Aharonov-Bohm superpuestos**; el vórtice levanta un tono mínimo; las caras se encienden en el orden del reloj y el espacio se parte en lóbulos de color |
 | **10. La placa real y la nube** | el circuito armado con un LED en cada cruce, y el mismo campo como nube de partículas de Gotching | una cámara lenta de la placa; nubes `.nube` v3 con huesos y niveles | el vórtice **se ve**: lóbulo amarillo y magenta, después el ópalo; las nubes las lee el propio lector de Janax |
-| **11. La brújula hiperespacial** | dos vórtices que no conmutan (r → 2r y r → r+1) sobre las 9 hojas del circuito | holonomía por álgebra y por lazos reales, búsqueda de la melodía más corta, partículas reales | **el orden de las vueltas cambia el destino**; el vórtice que suma ya alcanza las 9 hojas y **sumarle el Siete acorta el viaje** (de 4 vueltas como máximo a 2 desde la hoja 1); la brújula da la melodía más corta a cada una |
+| **11. La brújula hiperespacial** | dos vórtices que no conmutan (r → 2r y r → r+1) sobre las 9 hojas del circuito | holonomía por álgebra y por lazos reales, búsqueda de la melodía más corta, partículas reales | **el orden de las vueltas cambia el destino**; el vórtice que suma ya alcanza las 9 hojas y **sumarle el Siete acorta el viaje** (de 4 vueltas como máximo a 2 desde la hoja 1); la brújula da la melodía más corta a cada una; al cerrarse el espacio nace **un tercer vórtice que nadie puso** |
 
 El detalle, con números y controles, está en [docs/HALLAZGOS.md](docs/HALLAZGOS.md).
 
@@ -36,6 +36,7 @@ El detalle, con números y controles, está en [docs/HALLAZGOS.md](docs/HALLAZGO
 go test ./...          # los tests de todos los pisos
 go run ./cmd/tejido    # el experimento completo, en un par de minutos
 go run ./cmd/intensidad # H12: el mapa exacto, en medio minuto
+go run ./cmd/aurea      # la palabra áurea y los controles por sorteo
 ```
 
 Sin dependencias: solo la biblioteca estándar de Go.
@@ -55,11 +56,11 @@ un modelo aleatorio con la misma densidad no lo hace.
 
 ## Citar
 
-DOI de esta versión (v1.5.0): [10.5281/zenodo.25512725](https://doi.org/10.5281/zenodo.25512725) · v1.4.0: [10.5281/zenodo.25512039](https://doi.org/10.5281/zenodo.25512039) · v1.3.1: [10.5281/zenodo.24826333](https://doi.org/10.5281/zenodo.24826333) · v1.3.0: [10.5281/zenodo.24698036](https://doi.org/10.5281/zenodo.24698036) · v1.2.0: [10.5281/zenodo.24696911](https://doi.org/10.5281/zenodo.24696911) · v1.1.0: [10.5281/zenodo.24696694](https://doi.org/10.5281/zenodo.24696694) · v1.0.0: [10.5281/zenodo.24695693](https://doi.org/10.5281/zenodo.24695693) · DOI del proyecto, todas las versiones: [10.5281/zenodo.24695692](https://doi.org/10.5281/zenodo.24695692)
+DOI de esta versión (v1.6.0): [PENDIENTE160](https://doi.org/PENDIENTE160) · v1.5.0: [10.5281/zenodo.25512725](https://doi.org/10.5281/zenodo.25512725) · v1.4.0: [10.5281/zenodo.25512039](https://doi.org/10.5281/zenodo.25512039) · v1.3.1: [10.5281/zenodo.24826333](https://doi.org/10.5281/zenodo.24826333) · v1.3.0: [10.5281/zenodo.24698036](https://doi.org/10.5281/zenodo.24698036) · v1.2.0: [10.5281/zenodo.24696911](https://doi.org/10.5281/zenodo.24696911) · v1.1.0: [10.5281/zenodo.24696694](https://doi.org/10.5281/zenodo.24696694) · v1.0.0: [10.5281/zenodo.24695693](https://doi.org/10.5281/zenodo.24695693) · DOI del proyecto, todas las versiones: [10.5281/zenodo.24695692](https://doi.org/10.5281/zenodo.24695692)
 
 ```
-Nicolás Astorga y Resources Open Doors S.A.S., "Hiperespacio", v1.5.0, 2026.
-https://doi.org/10.5281/zenodo.25512725
+Nicolás Astorga y Resources Open Doors S.A.S., "Hiperespacio", v1.6.0, 2026.
+https://doi.org/PENDIENTE160
 ```
 
 ## Donaciones

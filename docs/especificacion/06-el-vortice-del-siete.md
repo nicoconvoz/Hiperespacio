@@ -380,8 +380,8 @@ la cárcel es **cero exacto** (nunca se suma nada en esos índices), no un núme
 
 ### 7.6 Resultado medido (H9)
 
-`docs/HALLAZGOS.md:599-612` registra los cinco veredictos pre-registrados como cumplidos, y
-`docs/HALLAZGOS.md:617-626` la tabla de la brújula desde la hoja 1: destino 2 con A, 3 con AB, 4 con AA, 5 con a,
+`docs/HALLAZGOS.md:609-622` registra los cinco veredictos pre-registrados como cumplidos, y
+`docs/HALLAZGOS.md:627-636` la tabla de la brújula desde la hoja 1: destino 2 con A, 3 con AB, 4 con AA, 5 con a,
 6 con aB, 7 con aa, 8 con bb y 9 con b. El conductor `pisoBrujula` se especifica en el capítulo 08 (§8.6).
 
 ## Resultados medidos (H6)
@@ -455,7 +455,7 @@ base 10, núcleo (7, 7):
 - **Brújula: el álgebra ignora la geometría.** `Tocar`, `Alcanzables`, `TamanoGrupo` y `Rumbo` no leen los
   campos del plano (§7.4): un vórtice desactivado con xa < 0 sigue disponible en ellas. El reloj está fijo en ℤ/9.
 - **Brújula: las «hojas» son capas internas.** Como dice H9, son estados del hilo en el mismo sitio, no lugares
-  nuevos del espacio físico (`docs/HALLAZGOS.md:634-637`).
+  nuevos del espacio físico (`docs/HALLAZGOS.md:644-647`).
 - **Alcance de la afirmación.** Como señala H6, el resultado aritmético (la duplicación módulo 9 y sus órbitas)
   es conocido y demostrado; lo que aporta este piso es su realización como campo de gauge discreto sobre un
   retículo y las observables de transporte. No se afirma ninguna propiedad continua ni de límite L → ∞.

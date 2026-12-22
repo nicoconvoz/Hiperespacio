@@ -171,7 +171,7 @@ k = 2..8 (`docs/HALLAZGOS.md:117-119`); en p = 1009, L = 128: 6,9 con k = 3 y 1,
 **Resultado de referencia (H3).** 1,009; 2,011; 3,090 (`docs/HALLAZGOS.md:164`); serie Kaluza-Klein
 (`docs/HALLAZGOS.md:165-170`); serie de puentes 3,06 … 8,24 (`docs/HALLAZGOS.md:171-174`); fuga 0 exacta sin
 región común (`docs/HALLAZGOS.md:175-176`); tabla de criterios (`docs/HALLAZGOS.md:180-183`). H3 indica que el
-piso tarda «unos segundos» (`docs/HALLAZGOS.md:202`).
+piso tarda «unos segundos» (`docs/HALLAZGOS.md:208`).
 
 ## 4. Piso 6: `pisoMurcielago` (`cmd/tejido/mapa.go:13-52`)
 
@@ -194,7 +194,7 @@ por pliegue verdadero con su altura relativa h envuelta a (−L/2, L/2] (`cmd/te
 relleno si el pliegue fue hallado y |h| ≤ 2 (`cmd/tejido/mapa.go:120-122`).
 
 **Resultado de referencia (H4).** Desde z = 7: 6 de 12, cero falsos; volando: 12 de 12, cero falsos, 691 ecos
-para 3.375 lugares (`docs/HALLAZGOS.md:238-244`).
+para 3.375 lugares (`docs/HALLAZGOS.md:244-250`).
 
 ## 5. Piso 7: `pisoNudo` (`cmd/tejido/nudo.go:11-40`)
 
@@ -208,9 +208,9 @@ para 3.375 lugares (`docs/HALLAZGOS.md:238-244`).
 
 **Determinismo.** Semilla 11 (`cmd/tejido/nudo.go:20`, `tejido/nudo.go:49`).
 
-**Resultado de referencia (H5).** Tabla del nudo (`docs/HALLAZGOS.md:276-281`) y de la membrana
-(`docs/HALLAZGOS.md:291-295`); escudo del 38 % a 200 pasos y masa total 1 a doce decimales
-(`docs/HALLAZGOS.md:297-299`).
+**Resultado de referencia (H5).** Tabla del nudo (`docs/HALLAZGOS.md:282-287`) y de la membrana
+(`docs/HALLAZGOS.md:297-301`); escudo del 38 % a 200 pasos y masa total 1 a doce decimales
+(`docs/HALLAZGOS.md:303-305`).
 
 ## 6. Piso 8: `pisoVortice` (`cmd/tejido/vortice.go:10-47`)
 
@@ -225,9 +225,9 @@ para 3.375 lugares (`docs/HALLAZGOS.md:238-244`).
 5. Número de vórtices para bases 4, 6, …, 22 (`cmd/tejido/vortice.go:42-46`).
 
 **Resultado de referencia (H6).** Holonomías 2, 5, 1, 1 y ciclo 1 → 2 → 4 → 8 → 7 → 5 → 1
-(`docs/HALLAZGOS.md:323-326`); lazo de 10 pasos, cero exacto en t = 7, 8, 9 y 1,3·10⁻¹⁰ en t = 10
-(`docs/HALLAZGOS.md:329-332`); d = 5, anillo nulo hasta el paso 4, 23 % a 200 pasos
-(`docs/HALLAZGOS.md:333-336`); bases con uno y dos vórtices (`docs/HALLAZGOS.md:337-341`).
+(`docs/HALLAZGOS.md:333-336`); lazo de 10 pasos, cero exacto en t = 7, 8, 9 y 1,3·10⁻¹⁰ en t = 10
+(`docs/HALLAZGOS.md:339-342`); d = 5, anillo nulo hasta el paso 4, 23 % a 200 pasos
+(`docs/HALLAZGOS.md:343-346`); bases con uno y dos vórtices (`docs/HALLAZGOS.md:347-351`).
 
 ## 7. Piso 9: `pisoCircuito` y sus salidas (`cmd/tejido/circuito.go`, `cmd/tejido/sonido.go`)
 
@@ -328,19 +328,19 @@ Estado del circuito: L²·9 = 20.736 voltajes y otras tantas corrientes por inst
 El piso avanza el circuito de 48 × 48 cuatro veces: 3.600 pasos para las fotos, 3.600 para `sonidoReloj` y
 24.000 por cada uno de los dos sonidos (`cmd/tejido/circuito.go:49-55`, `cmd/tejido/sonido.go:36-41`,
 `cmd/tejido/circuito.go:107-111`); cada paso es lineal en el número de hilos. H7 documenta «unos 35 segundos»
-para el piso completo (`docs/HALLAZGOS.md:423-424`).
+para el piso completo (`docs/HALLAZGOS.md:433-434`).
 
 **Resultado de referencia (H7).** Tono mínimo 0,083 / 0,150 / 0,182 MHz para flujos 1/6, 2/6, ½
-(`docs/HALLAZGOS.md:381-386`); tabla de fracciones por cara hasta t = 120 (`docs/HALLAZGOS.md:391-396`) y
-hasta t = 450 (`docs/HALLAZGOS.md:441-445`); pureza media de 0,997 a 0,354 y sitios casi blancos de 0 % a 32 %
-(`docs/HALLAZGOS.md:448-450`); cárcel en cero exacto (`docs/HALLAZGOS.md:399-400`).
+(`docs/HALLAZGOS.md:391-396`); tabla de fracciones por cara hasta t = 120 (`docs/HALLAZGOS.md:401-406`) y
+hasta t = 450 (`docs/HALLAZGOS.md:451-455`); pureza media de 0,997 a 0,354 y sitios casi blancos de 0 % a 32 %
+(`docs/HALLAZGOS.md:458-460`); cárcel en cero exacto (`docs/HALLAZGOS.md:409-410`).
 
 ## 8. Piso 10: la placa, la nube viva y la nube real (`cmd/tejido/placa.go`, `particulas.go`, `nubereal.go`)
 
 **Estado.** El piso 10 está versionado (commits `dd0d22b`, «feat(placa): piso 10», y `db72ee6`, que agrega
 `tejido/trazadores.go`, `cmd/tejido/particulas.go` y `cmd/tejido/nubereal.go`), y sus artefactos existen en
-`docs/` y `docs/nubes/` (§10.4). Está documentado en H8 (`docs/HALLAZGOS.md:472-577`, con una segunda parte
-sobre la nube real y los trazadores desde `docs/HALLAZGOS.md:526`) y figura en la tabla de pisos del README
+`docs/` y `docs/nubes/` (§10.4). Está documentado en H8 (`docs/HALLAZGOS.md:482-587`, con una segunda parte
+sobre la nube real y los trazadores desde `docs/HALLAZGOS.md:536`) y figura en la tabla de pisos del README
 (`README.md:28`). Los tres sub-pisos comparten el mismo circuito y pulso que el piso 9: L = 48, dt = 0,125,
 `NuevoCircuito(48, 20, 23)`, `Pulso(8, 23, 1, 1.5)` (`cmd/tejido/placa.go:32-34`,
 `cmd/tejido/particulas.go:32-34`, `cmd/tejido/nubereal.go:27-29`), y el mismo calendario de cuadros:
@@ -451,7 +451,7 @@ vecinos `vecinos()` (que ya aplican el giro del conector; `tejido/circuito.go:30
 
   e_i  = W_i²/2 + ¼·Σ_j (V_j − V_i)²   (`EnergiaNodo`, `tejido/trazadores.go:27-39`)
   J_ij = −(V_j − V_i)(W_i + W_j)/2      (`flujo`, `tejido/trazadores.go:42-52`)
-  de_i/dt = −Σ_j J_ij                   (`tejido/trazadores.go:15-18`; H8, `docs/HALLAZGOS.md:540-547`)
+  de_i/dt = −Σ_j J_ij                   (`tejido/trazadores.go:15-18`; H8, `docs/HALLAZGOS.md:550-557`)
 
 `FlujoSaliente` devuelve Σ_j J_ij por nodo (`tejido/trazadores.go:55-62`).
 
@@ -485,20 +485,20 @@ Tres simulaciones independientes de 474/0,125 = 3.792 pasos del circuito (`pisoP
 `pisoNubeReal`). Renders: 80 de 480² px con hasta 2.304 LEDs × 289 px de halo (`pisoPlaca`); 80 de 384² px
 con 40.000 partículas × 25 px (`pisoParticulas`); 80 de 384² px con 60.000 trazadores × 9 px más 3.792 pasos
 de trazadores (`pisoNubeReal`). Más la cuantización Floyd-Steinberg de 240 cuadros. H8 documenta «alrededor
-de un minuto» para `-piso 10` (`docs/HALLAZGOS.md:524`), sin indicar máquina.
+de un minuto» para `-piso 10` (`docs/HALLAZGOS.md:534`), sin indicar máquina.
 
 **Resultado de referencia (H8).**
 - Placa: a t = 72 el lóbulo amarillo arriba del conector y el magenta abajo; a t = 450, «el ópalo»
-  (`docs/HALLAZGOS.md:487-489`); un cuadro cada 6 unidades (`docs/HALLAZGOS.md:492`).
+  (`docs/HALLAZGOS.md:497-499`); un cuadro cada 6 unidades (`docs/HALLAZGOS.md:502`).
 - Nubes del vórtice: el lector de Janax abre ambas con 192 × 192 celdas, 36.864 partículas, 7 huesos y
-  4 niveles (`docs/HALLAZGOS.md:512-514`). Que el vórtice gire dentro de Gotching no se probó
-  (`docs/HALLAZGOS.md:520-522`).
+  4 niveles (`docs/HALLAZGOS.md:522-524`). Que el vórtice gire dentro de Gotching no se probó
+  (`docs/HALLAZGOS.md:530-532`).
 - Trazadores: TV = 0,054 a t = 80 y por hilo 0,256 contra 0,270 (hilo 1) y 0,272 contra 0,268 (hilo 2);
-  control al azar 0,209 (`docs/HALLAZGOS.md:552-557`). Estas cifras corresponden a la configuración de
+  control al azar 0,209 (`docs/HALLAZGOS.md:562-567`). Estas cifras corresponden a la configuración de
   `TestTracersFollowTheEnergy` (L = 24, 40.000 trazadores, 640 pasos), no a la del comando (§9.11).
-- Nube real: fracciones finales por cara de 0,148 a 0,180 (`docs/HALLAZGOS.md:566-567`); nube `.nube` de
-  192 × 192 celdas con 25.166 partículas, 7 huesos y 4 niveles (`docs/HALLAZGOS.md:569-572`); la distancia a
-  la energía crece de 0,054 (t = 80) a 0,079 (t = 450) (`docs/HALLAZGOS.md:575-577`).
+- Nube real: fracciones finales por cara de 0,148 a 0,180 (`docs/HALLAZGOS.md:576-577`); nube `.nube` de
+  192 × 192 celdas con 25.166 partículas, 7 huesos y 4 niveles (`docs/HALLAZGOS.md:579-582`); la distancia a
+  la energía crece de 0,054 (t = 80) a 0,079 (t = 450) (`docs/HALLAZGOS.md:585-587`).
 
 ### 8.6 Piso 11: `pisoBrujula` (`cmd/tejido/brujula.go:28-59`)
 
@@ -533,10 +533,10 @@ edificio (`cmd/tejido/main.go:188`). Escribe `docs/sonido-brujula.wav` y `docs/b
 
 **Determinismo y complejidad.** Sin aleatoriedad. Costo dominado por la síntesis de audio: 22 notas de
 7.056 muestras más 9 silencios de 7.350 (camino de 1 + |w| hojas por destino, con las melodías de H9). H9
-documenta «un segundo» para `-piso 11` (`docs/HALLAZGOS.md:639`).
+documenta «un segundo» para `-piso 11` (`docs/HALLAZGOS.md:649`).
 
-**Resultado de referencia (H9).** Tabla de destinos en `docs/HALLAZGOS.md:617-626`; el orden importa (3 contra
-4) y el grupo tiene 54 movimientos (`docs/HALLAZGOS.md:600-607`).
+**Resultado de referencia (H9).** Tabla de destinos en `docs/HALLAZGOS.md:627-636`; el orden importa (3 contra
+4) y el grupo tiene 54 movimientos (`docs/HALLAZGOS.md:610-617`).
 
 ## 9. La batería de pruebas
 
@@ -719,9 +719,9 @@ go run ./cmd/tejido -piso 11   # brújula         -> docs/sonido-brujula.wav, do
 ```
 
 Los comandos de reproducción que citan los hallazgos son `go run ./cmd/tejido` (H1, H2, H3, H4;
-`docs/HALLAZGOS.md:83`, `docs/HALLAZGOS.md:137`, `docs/HALLAZGOS.md:202`, `docs/HALLAZGOS.md:257`),
-`-piso 7` y `-piso 8` (H6, `docs/HALLAZGOS.md:348`), `-piso 9` (H7, `docs/HALLAZGOS.md:423`), `-piso 10`
-(H8, `docs/HALLAZGOS.md:524`) y `-piso 11` (H9, `docs/HALLAZGOS.md:639`). H5 no incluye línea de reproducción; su piso es el 7.
+`docs/HALLAZGOS.md:83`, `docs/HALLAZGOS.md:137`, `docs/HALLAZGOS.md:208`, `docs/HALLAZGOS.md:263`),
+`-piso 7` y `-piso 8` (H6, `docs/HALLAZGOS.md:358`), `-piso 9` (H7, `docs/HALLAZGOS.md:433`), `-piso 10`
+(H8, `docs/HALLAZGOS.md:534`) y `-piso 11` (H9, `docs/HALLAZGOS.md:649`). H5 no incluye línea de reproducción; su piso es el 7.
 
 ### 10.3 Tiempos documentados
 
@@ -729,10 +729,10 @@ Los comandos de reproducción que citan los hallazgos son `go run ./cmd/tejido` 
 |---|---|---|
 | `go run ./cmd/tejido` completo | «un par de minutos» | `README.md:37` |
 | piso 4 | alrededor de un minuto | `docs/HALLAZGOS.md:137-138` |
-| piso 5 | unos segundos | `docs/HALLAZGOS.md:202` |
-| piso 9 | unos 35 segundos | `docs/HALLAZGOS.md:423` |
-| piso 10 | alrededor de un minuto | `docs/HALLAZGOS.md:524` |
-| piso 11 | un segundo | `docs/HALLAZGOS.md:639` |
+| piso 5 | unos segundos | `docs/HALLAZGOS.md:208` |
+| piso 9 | unos 35 segundos | `docs/HALLAZGOS.md:433` |
+| piso 10 | alrededor de un minuto | `docs/HALLAZGOS.md:534` |
+| piso 11 | un segundo | `docs/HALLAZGOS.md:649` |
 | `go test ./...` | no documentado | — |
 
 Una observación de redacción anterior (31,8 s para `go test -count=1 ./...`) se tomó antes de que existiera
@@ -844,7 +844,7 @@ publicada con los pisos 10 y 11 debe actualizar versión, fecha, descripción y 
    documentado y la observación previa de 31,8 s es obsoleta.
 10. **Procedencia de cifras de H8.** TV = 0,054 a t = 80 y el control 0,209 coinciden con la configuración de
     `TestTracersFollowTheEnergy` (L = 24), no con la del comando (L = 48). El valor 0,079 «a t = 450»
-    (`docs/HALLAZGOS.md:576`) no tiene en el código un punto de medición en t = 450: `pisoNubeReal` imprime
+    (`docs/HALLAZGOS.md:586`) no tiene en el código un punto de medición en t = 450: `pisoNubeReal` imprime
     `DistanciaAEnergia` una sola vez, en el último instante simulado t = 474 (`cmd/tejido/nubereal.go:52`,
     `cmd/tejido/nubereal.go:109`). No se verificó cómo se obtuvo.
 11. **Trazadores: invariante sólo en el límite.** n = c·e es solución de la ecuación de densidad esperada en

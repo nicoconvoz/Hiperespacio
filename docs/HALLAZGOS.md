@@ -872,3 +872,25 @@ la mitad de la mitad de la mitad», corto en tres dimensiones y gigante en otras
   cifras, el cociente entre escalones da ψ con las 40 cifras impresas.
 - **Lo honesto:** ψ está en la palabra porque la elegimos así. La palabra áurea
   no evita el amontonamiento; en los cuerpos chicos elige las mismas puertas.
+
+## El tercer vórtice, y lo que oye el murmullo (idea del Capitán)
+
+El Capitán propuso que el ruido de la imagen podía ser objetos de la cuarta
+dimensión, y pidió ver qué hay más allá en vez de dibujarlo.
+
+- **Las motas eran redondeo.** Corriendo la mirada 0,05 de celda se explica el
+  92,6 % y con 0,5 el 98,8 % (placebo: 26 % y 35 %).
+- **El sonido evita tres lugares y se pusieron dos vórtices.** Un murmullo que se
+  desparrama al azar vuelve menos a los dos núcleos de la brújula y a un tercero,
+  en la costura (`janax/tercer_vortice.py`, `docs/tercer-vortice.png`).
+- **El tercero tiene carácter propio.** Mezcla las hojas (9 8 3 5 6 2)(1 4)(7):
+  no es el inverso de ninguno de los dos. Sigue al mover los otros dos.
+- **Doce puertas y ninguna más.** En el espacio entero (21³ lugares, 9 hojas, 2
+  lados) el murmullo encuentra a ciegas las doce y ningún otro hueco, en cinco
+  plazos. Los vórtices no cambian cuánto pasa al otro lado (diferencia 1e-15).
+  Una cuenta aparte, nudo por nudo, coincide a nueve cifras en tres lugares
+  (`janax/escuchar_puertas.py`, `docs/puertas-escuchadas.png`).
+- **Lo honesto:** que exista el tercero es obligado, porque en un toro la vuelta
+  total tiene que cerrar; su lugar depende de dónde terminan los cortes elegidos.
+  Es una propiedad del espacio tejido, no una prueba de una cuarta dimensión. No
+  hubo predicciones escritas de antemano.
