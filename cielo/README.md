@@ -32,3 +32,30 @@ El programa comprueba su huella SHA-256. Los datos no se copian en este reposito
 | S251112cm | Alerta de ondas de un choque con masa menor que la del Sol; [sin validar](https://arxiv.org/abs/2603.25795) | No: sin luz asociada falta la segunda distancia |
 | Abell 2744-QSO1 | [50 millones de soles, dos tercios o más de la masa de su sistema](https://www.esa.int/Science_Exploration/Space_Science/Webb/Webb_reveals_black_hole_that_formed_before_its_galaxy) | No: hay luz, pero no onda gravitatoria |
 | KM3-230213A | Un neutrino; hay una [propuesta](https://arxiv.org/abs/2505.23414) de agujero negro primordial de cinco dimensiones | No: es un solo evento y admite otras explicaciones |
+
+## El murciélago sobre la luz de las estrellas (2026-12-22)
+
+![La forma que recorre la luz de WZ Sculptoris](../docs/estrella-cuatro-dimensiones.png)
+
+**Qué se hace.** Cada momento de una estrella es un punto: su brillo ahora y en ocho momentos anteriores. Los momentos
+parecidos son vecinos. El mismo murmullo del espacio tejido se esparce por esos vecinos, y su forma de volver da la dimensión.
+Mide **el comportamiento de la estrella, no el espacio que la rodea**: un ritmo es un camino cerrado (1), dos ritmos
+independientes una superficie (2), cuatro una forma de cuatro dimensiones.
+
+**La regla de lectura.** Con 1, 2, 3, 4 y 5 ritmos puestos a mano y 5 % de ruido se oye 1,07 · 2,16 · 2,60 · 3,18 · 3,57:
+ordena bien, pero las altas suenan bajas y el valor depende de la señal. Con ruido de 20 % ya no sirve; el ruido puro suena 5,94.
+
+**Lo barrido.** 8.307 curvas del sector 106 de TESS; 283 con ruido menor que 10 % y ritmo corto; 247 con momentos suficientes.
+De las 22 que suenan más altas, 19 tienen más de 7.000 K, donde viven las estrellas que pulsan con muchos modos. El programa
+no usa la temperatura.
+
+**WZ Sculptoris (TIC 70489756).** Suena 4,17 ± 0,02. Copias suyas, con los mismos horarios y ruido: 3 ritmos 2,63; 4 ritmos
+3,85; 5 a 7 ritmos entre 3,91 y 3,93. Entonces recorre **al menos cuatro dimensiones**; no se distingue 4 de 7. Sus cuatro
+ritmos más fuertes son 10,423 · 15,208 · 9,684 · 12,331 vueltas por día. Es una pulsante ya conocida: el
+[catálogo VSX](https://vsx.aavso.org) le da un período de 0,095938 días, que son 10,423 vueltas por día.
+
+**Límites.** El conteo de ritmos y la dimensión se parecen poco en el conjunto (correlación de rangos 0,30): los eclipses
+engañan al conteo, porque un solo ritmo anguloso parece muchos. La estrella de la izquierda del dibujo suena 0,91.
+En las que suenan cerca de 5, muchos ritmos y ruido no se separan.
+
+**Reproducir.** `repasar.py`, `oir.py`, `ritmos.py`, `pared.py` y `dibujar.py`, en ese orden. Las curvas no se guardan aquí.
