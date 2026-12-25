@@ -841,9 +841,11 @@ el recorrido de los 250 pares, que queda como control.
 sistema solo, sin nada más adentro: 40 millones de mapas al azar de 12
 pliegues, **todos exactos y sin falsos**, en 74 segundos con cuatro remeros. La
 gemela en Go, con los mismos sorteos, dio los mismos números dígito por dígito,
-en esos 40 millones y en mapas de 12 a 3.375 pliegues. La gemela tardó 19
-segundos: en cuenta pura Janax todavía va unas cuatro veces más lento. La
-versión de Janax cuenta las dudas, no las resuelve.
+en esos 40 millones y en mapas de 12 a 3.375 pliegues. Con el motor Espejo del
+Capitán y Yui, más registros y un control de memoria por grupo, Janax bajó
+después a **41 segundos**, con los mismos resultados. La gemela tarda 18: en
+cuenta pura Janax todavía va 2,3 veces más lento. La versión de Janax cuenta las
+dudas, no las resuelve.
 
 **Costo.** Con 12 pliegues, 732 escuchas por mapa contra 691 de las tres
 alturas de H11, que acertaban el 64 %. Cuando el cuerpo está muy lleno, el
@@ -936,3 +938,28 @@ Dos bocas lejanas unidas por un túnel que esconde un giro del reloj. Desde afue
 el giro: 10.000 mapas de 10.000 con las bocas a 5 lugares o más. A 3 lugares fallaron 2 de 10.000, contra lo pronosticado. El 7 no es especial. Yui
 corrigió la lectura del giro y demostró que bastan dos sondas ([gusano-dos-sondas.md](gusano-dos-sondas.md)). Caminando
 primero la base entera, idea del Capitán, se resuelven también los mapas con bocas a 1 lugar: 11.000 de 11.000. Detalle en [gusano.md](gusano.md).
+
+## Los puentes entre dimensiones (idea del Capitán, geometría de Yui)
+
+![El cubo a 0, 45 y 88 grados, en la pantalla de Janax](puente-janax.png)
+
+Un cubo gira de XYZ a XYW: (x, y, z, 0) pasa a (x, y, z cos θ, z sen θ). Una cara queda quieta todo el viaje y las 28
+distancias entre los ocho vértices se conservan. Los dos cubos de los extremos son celdas vecinas del teseracto y comparten
+esa cara.
+
+- **La misma regla sube cualquier escalón.** Girar un cuarto de vuelta la última dirección hacia una nueva une un cubo de
+  dimensión n con el vecino, por una cara de dimensión n − 1. Las distancias no cambian porque Δ²(cos² θ + sen² θ) = Δ².
+- **En Janax**, cada espacio es un juego de flechas en la pantalla y el giro mezcla dos. Los 29 cuadros comparados coinciden con
+  las fórmulas de Yui, y un puente roto a propósito falla en los 29. Janax mide las 28 distancias en enteros.
+- **La séptima dimensión.** El mismo telar arma, desde un punto, el cubo de siete dimensiones: 128 puntos y 448 hilos. Los 45
+  cuadros comparados coinciden con la cuenta exacta. Su sombra en tres dimensiones tiene 42 caras y 44 vértices; los otros 84
+  puntos quedan adentro.
+- **De dónde viene.** El cuarto de vuelta es la pieza de [LAGA](https://github.com/nicoconvoz/LAGA), el otro laboratorio del
+  Capitán y Yui: allí, una diagonal girada 90° predice las otras dos esquinas del cuadrado. Aquí, una dirección girada 90° abre
+  la dimensión que sigue.
+
+**Qué no dice.** Es geometría euclídea. No muestra una vía física entre dimensiones.
+
+**Reproducir:** las ventanas de Janax salen de `janax/puente.py` y `janax/siete.py`, con sus controles al lado.
+
+![El cubo de siete dimensiones, un color por dirección](siete-dimensiones.png)
