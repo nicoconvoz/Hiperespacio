@@ -54,12 +54,22 @@ autores aclaran que miden el dominante y no hacen el análisis completo.
 (Singh et al. 2025). **WZ Sculptoris no está en esa lista**, y tampoco en las 2.828 páginas con nombre de su
 [archivo de figuras](https://doi.org/10.5281/zenodo.22064659). Como control, las 2.828 estrellas dibujadas sí figuran en la lista.
 
+**ADS, revisado (2026-12-25).** Con los nombres WZ Scl, HD 9065 y HIP 6888, su buscador de textos completos devuelve cuatro trabajos de
+astronomía: Eggen (1979), Morris y DuPuy (1980), Zhou (2010) y el catálogo de candidatos de Gaia (2026). El único que le mide varios
+ritmos es el de 1980. Los cuatro ritmos de esta página están archivados desde el 22 de diciembre de 2026:
+[10.5281/zenodo.25524394](https://doi.org/10.5281/zenodo.25524394).
+
 Falta revisar:
 
-- El [archivo de observaciones sin publicar de 1979 a 1981](https://doi.org/10.1086/130872), que la menciona.
-- ADS, que pide una comprobación manual, y SIMBAD, que no respondía.
+- Las tablas de variabilidad de Gaia DR4, `vari_summary` y `vari_short_timescale`, que no respondieron.
+- El [archivo de observaciones sin publicar de 1979 a 1981](https://doi.org/10.1086/130872), que la menciona, y SIMBAD, que no respondía.
 
 Hasta entonces: **no encontrados en dos búsquedas**, que no es lo mismo que nuevos.
+
+**Un posible compañero.** La cuarta entrega de Gaia (diciembre de 2026) incluye a WZ Sculptoris en su
+[catálogo de candidatos](https://arxiv.org/abs/2612.15775), como Gaia-ASOI-04510: una órbita de 1.871 ± 322 días y una masa desde unas 9 veces la
+de Júpiter, si el compañero es oscuro. La propia Gaia le da un 60 % de probabilidad de ser un planeta o un objeto de baja masa. **No está
+confirmado**, y sus autores avisan que será difícil. Es un hallazgo de Gaia, no de este laboratorio.
 
 **Reproducir.** Bajar `tess2018263035959-s0003-0000000070489756-0123-s_lc.fits` del archivo MAST (2 MB) y correr
 `python otro_sector.py <archivo>`. Huella SHA-256: `911274520c785f22ac34dc716aaa3aa46be745a06e286bfb2c943a821b19b75b`.
