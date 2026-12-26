@@ -1420,6 +1420,26 @@ que se sostiene se parece poco a la comida: 0,44 de 1.
 **Límites.** No hay comida perpetua: la forma dura lo que dura el alimento. Que se cure sale de las reglas puestas, porque cada vuelta olvida un décimo. La onda no decide ni busca nada; "hormiga"
 es una manera de nombrarla. La onda que rebota en un cambio de ancho es física conocida.
 
+### La cadena de hormigas (idea del Capitán)
+
+Ocho anillos iguales en fila. La primera hormiga recibe una comida por vuelta y cada una de las otras come sólo lo que le pasa la anterior. En cada vuelta un anillo entrega el 19 % de su energía
+(número elegido). El roce, cuando lo hay, se lleva su parte y no se la da a nadie. La cuenta de energía cierra en doce decimales ([`janax/anillo_cadena.py`](../janax/anillo_cadena.py)).
+
+**Sin roce, la cadena no se acaba.** Una vez que se estabiliza, las ocho reciben la misma comida entera. **Con roce, depende de cuánto guarda cada una:**
+
+| Pisos | Guarda la primera, sin roce | Le llega a la octava, roce 1 % | Roce 5 % |
+|---:|---:|---:|---:|
+| 2 | 19 comidas | 26 % | 0,1 % |
+| 3 | 9,65 | 61 % | 39 % |
+| 10 | 1,2 | **93 %** | **80 %** |
+
+El roce cobra por lo que se tiene: lo que una hormiga le saca a la siguiente es el roce por lo que guarda. La que acumula mucho corta la cadena; la que guarda poco deja pasar.
+
+Con dos pisos todas las hormigas tienen la misma forma. Desde tres, cada una toma la suya: con diez, la octava se parece a la comida original 0,06 de 1, sin roce.
+
+**Límites.** Para sostener la cadena hay que reponer justo lo que se lleva el roce. Que las diferencias entre pisos sean tan grandes depende también de que la comida llegue una vez por vuelta: con uno o dos
+pisos cae siempre a tiempo sobre la hormiga entera, y con diez, no. Comparar esto con hormigas o bosques de verdad es una imagen, no un resultado.
+
 ## Que nadie se sienta mal al mirar (pedido del Capitán)
 
 Las imágenes que destellan pueden provocar crisis en personas fotosensibles. El Capitán vio que los gráficos iban demasiado rápido y pidió cuidarlo. Se midió
