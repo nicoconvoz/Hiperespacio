@@ -1087,7 +1087,18 @@ capas quedan con 23,8 / 16,6 / 12,4 / 9,8 / 7,8 / 6,1 / 5,2 / 4,0 / 4,2 / 10,2 %
 dimensión tiene su profundidad típica, pero sus puntos se reparten y las capas se mezclan. Una mezcla de varias nunca queda exactamente pareja; sólo la
 quinta sola.
 
-**Control.** numpy vuelve a ubicar los 6.000 puntos por su cuenta en 19 viajes. Ninguno aparece en otra capa, salvo los que están a menos de 0,002
+**Una sola.** *"Ahora no las pongas por separado, procesalas como una única dimensión"*. En vez de repartir los puntos, cada punto lleva todas las
+dimensiones. Las tres nuestras pesan entero y cada una de las siguientes la mitad que la anterior, según otra regla suya (*"la mitad de la mitad de la
+mitad"*). Todas giran juntas y el punto se lleva a la cáscara con su largo completo.
+
+![Todas las dimensiones en un solo cuerpo](esfera-unica.png)
+
+Así entran infinitas dimensiones en un solo cuerpo: con 1.500.000 puntos, usar 24 en vez de 12 movió cada punto a lo sumo 0,00015 del radio. Las diez
+capas tienen 0,9 / 1,3 / 1,9 / 2,6 / 3,6 / 5,1 / 7,7 / 12,2 / 21,7 / 43,0 % de los puntos: crecen sin saltos del centro a la cáscara. La profundidad
+mediana, 0,956, es la de una dimensión 3,70, aunque el reparto no es igual al de esa dimensión. El peso de la mitad es una elección: con 0,79 la mediana
+pasa a la de la dimensión 5, y con 0,9 a la de 7,6.
+
+**Control.** numpy vuelve a ubicar los 6.000 puntos por su cuenta en 21 viajes. Ninguno aparece en otra capa, salvo los que están a menos de 0,002
 del radio de una raya, y no falta dibujar ninguno.
 
 **Qué no dice.** Es geometría conocida: el reparto parejo generaliza un resultado de Arquímedes. Que una cáscara de cinco dimensiones dé una esfera
