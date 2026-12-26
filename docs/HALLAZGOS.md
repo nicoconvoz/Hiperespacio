@@ -1098,7 +1098,17 @@ capas tienen 0,9 / 1,3 / 1,9 / 2,6 / 3,6 / 5,1 / 7,7 / 12,2 / 21,7 / 43,0 % de l
 mediana, 0,956, es la de una dimensión 3,70, aunque el reparto no es igual al de esa dimensión. El peso de la mitad es una elección: con 0,79 la mediana
 pasa a la de la dimensión 5, y con 0,9 a la de 7,6.
 
-**Control.** numpy vuelve a ubicar los 6.000 puntos por su cuenta en 21 viajes. Ninguno aparece en otra capa, salvo los que están a menos de 0,002
+**Lo que falta.** *"¿Qué falta para completar los espacios vacíos?"* El botón "Completar" agrega en rosa los puntos que necesita cada capa para igualar a
+la más llena, y así muestra la forma del hueco.
+
+![La esfera de nueve dimensiones, completada en rosa](esfera-completar.png)
+
+En nueve dimensiones el hueco está hacia el borde; en tres es todo el interior: 54.000 puntos para una cáscara de 6.000. En cinco no falta nada: los pocos
+rosas que aparecen (510 en la prueba) son la desigualdad del azar. En nueve, con diez capas, faltan unos 14.000; con capas infinitamente finas serían
+20.250, porque una esfera pareja sólo puede tener 8/35 de sus puntos repartidos como los de la novena. Entre las mezclas de 3 a 12 sin la quinta, la más
+pareja usa las dos vecinas de la cinco: 32 % de la cuarta y 68 % de la sexta. Los puntos rosas salen de esta cuenta, no de otra dimensión.
+
+**Control.** numpy vuelve a ubicar los 6.000 puntos por su cuenta en 26 viajes. Ninguno aparece en otra capa, salvo los que están a menos de 0,002
 del radio de una raya, y no falta dibujar ninguno.
 
 **Qué no dice.** Es geometría conocida: el reparto parejo generaliza un resultado de Arquímedes. Que una cáscara de cinco dimensiones dé una esfera

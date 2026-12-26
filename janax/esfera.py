@@ -21,16 +21,18 @@ def lugar(n):
     a = libre; libre += (n+7) & ~7; return a
 MR, PESO, PESO2, ANG, CAPA = lugar(1152), lugar(96), lugar(96), lugar(96), lugar(80)
 SENO, COLOR, APAGADO, TINTA, BOTONES, ROTULOS, GUION, CABEZA, PASO, LIMITES, BARRA = lugar(8*8192), lugar(512), lugar(512), lugar(256), lugar(80*20), lugar(8*80), lugar(40*400), lugar(32), lugar(88), lugar(72), lugar(80)
-PTS = lugar(96*NP); POZO = libre
+PTS, MG, RELLENO, CUBICA = lugar(96*NP), lugar(72), lugar(8*NP), lugar(8*2560); POZO = libre
 BOT, TITULOS = [], [(704, 12, "Puntos en cada capa, del centro al borde"), (704, 32, "Capas de igual volumen; la raya es el 10 %"), (704, 378, "En la mitad central (pareja: 12,5 %)"), (704, 404, "Dimensiones de la esfera")]
 def fila(y, bs, ancho=290):
     b = (ancho - 6*(len(bs)-1))//len(bs)
     for i, (a, v, s) in enumerate(bs): BOT.append((704 + i*(b+6), y, b, 28, a, v, s))
 fila(428, [(0, n, str(n)) for n in range(3, 8)]); fila(462, [(0, n, str(n)) for n in range(8, 13)])
-fila(496, [(4, 1, "Todas juntas"), (4, 2, "Una sola")]); TITULOS.append((704, 542, "Movimiento")); fila(566, [(1, 0, "Abrir de 3 a 12"), (2, 0, "Pausa")]); TITULOS.append((704, 612, "Cómo se ve")); fila(636, [(3, 0, "Cortada al medio"), (3, 1, "Entera")])
-FRASES = ("Hueca: sólo la cáscara", "Abriendo una dimensión", "Cerrando una dimensión", "Llena, más hacia el borde", "Llena y pareja", "Llena, más hacia el centro", "Azul: bajas. Dorado: altas", "Cada una pesa la mitad")
+fila(496, [(4, 1, "Todas juntas"), (4, 2, "Una sola")]); TITULOS.append((704, 542, "Movimiento")); fila(566, [(1, 0, "Abrir de 3 a 12"), (2, 0, "Pausa")]); TITULOS.append((704, 612, "Cómo se ve")); fila(636, [(3, 0, "Cortada"), (3, 1, "Entera"), (5, 0, "Completar")])
+FRASES = ("Hueca: sólo la cáscara", "Abriendo una dimensión", "Cerrando una dimensión", "Llena, más hacia el borde", "Llena y pareja", "Llena, más hacia el centro", "Azul: bajas. Dorado: altas", "Cada una pesa la mitad", "puntos rosas")
 NB, NT = len(BOT), len(TITULOS)
 PUNTOS = np.random.default_rng(12).normal(size=(NP, 12)); PUNTOS = np.round(PUNTOS/np.linalg.norm(PUNTOS, axis=1)[:, None]*32768)/32768
+azar = np.random.default_rng(27); DIRS = azar.normal(size=(NP, 3)); DIRS = np.round(DIRS/np.linalg.norm(DIRS, axis=1)[:, None]*32767).astype(int); HONDO = azar.integers(0, 256, NP)     # to complete a layer: a direction and a depth inside it
+ROSADO = (255, 105, 180)
 def tono(r):                                    # by distance to the centre: gold, green, blue
     t = r*2; e = ((255, 209, 102), (127, 215, 168), (86, 140, 255)); j = min(1, int(t)); return [round(x+(y-x)*(t-j)) for x, y in zip(e[j], e[j+1])]
 def tablas():
@@ -38,6 +40,7 @@ def tablas():
     def letra(s, f):
         w, v = g.letras(s, f); a = pozo[0]; q(a, len(v), *[c << 4 | t for c, t in v]); pozo[0] += 8*(len(v)+1); return w, a
     q(SENO, *[round(2**20*math.sin(2*math.pi*i/8192)) for i in range(8192)]); q(PTS, *np.round(PUNTOS*32768).astype(int).ravel())
+    q(RELLENO, *[int(x+32768) | int(y+32768) << 16 | int(z+32768) << 32 | int(h) << 48 for (x, y, z), h in zip(DIRS, HONDO)]); q(CUBICA, *[round(UNO*((i+.5)/2560)**(1/3)) for i in range(2560)])
     for i in range(64): c = tono(math.sqrt((i+.5)/64)); q(COLOR + 8*i, A4(c, 2)); q(APAGADO + 8*i, A4([x*3//10 for x in c], 1))
     for i in range(16): q(TINTA + 8*i, A4([x + (230-x)*i//15 for x in g.FONDO], 6)); q(TINTA + 128 + 8*i, A4([x + (y-x)*i//15 for x, y in zip(g.ORO, (20, 20, 20))], 6))
     for i in range(10): q(BARRA + 8*i, A4(tono(((i+.5)/10)**(1/3)), 5))
@@ -48,10 +51,10 @@ def tablas():
     e = [[int(x) for x in e.split(',')] for e in argv[3].split(';')] if len(argv) > 3 and argv[3] else []
     for i, v in enumerate(e + [[-1]*5]): q(GUION + 40*i, *v)
     b[CABEZA:CABEZA+32] = g.DATOS[g.CABEZA:g.CABEZA+32]; assert pozo[0] <= 1 << 20, 'Janax reads no more than 1 MiB of data'; return b[:pozo[0]]
-MEMORIA = "limite todas filas tono desde cuantos pk pa pb pr ga gb gang giros pausa cuadros gui resto sucio s meta viaje espera entera centro tx0 ty0 tx1 ty1 tc ancho yaw pitch agarre ux uy et ex ey ee fila tinta vivo bx by bw bh nu nt ancha coma".split()
+MEMORIA = "limite completa tope faltan capa todas filas tono desde cuantos pk pa pb pr ga gb gang giros pausa cuadros gui resto sucio s meta viaje espera entera centro tx0 ty0 tx1 ty1 tc ancho yaw pitch agarre ux uy et ex ey ee fila tinta vivo bx by bw bh nu nt ancha coma".split()
 TITULO = "La esfera que abre sus dimensiones    [flechas o números: dimensiones · arrastrar: mirar · espacio: pausa]".replace("flechas o números", "flechas").encode("latin-1")
 DATOS = tablas(); PINTURA = (len(DATOS) + 0xFFFF) & ~0xFFFF; SALIDA = PINTURA + 8*W*H; CUARTO = (SALIDA + 28 + W*H//8 + 3*W*H + 0xFFFF) & ~0xFFFF
-CONST = {k: v for k, v in globals().items() if k.isupper() and isinstance(v, int)} | {k: g.CONST[k] for k in "ARO FONDO ORO BLANCO".split()} | dict(GRIS=A4(g.ARO, 5), LT=len(TITULO))
+CONST = {k: v for k, v in globals().items() if k.isupper() and isinstance(v, int)} | {k: g.CONST[k] for k in "ARO FONDO ORO BLANCO".split()} | dict(ROSA=A4(ROSADO, 1), ROSABARRA=A4(ROSADO, 5), GRIS=A4(g.ARO, 5), LT=len(TITULO))
 COMUNES = {"pedido", "trazo", "caja", "escribir", "empacar", "aro", "esperar"}
 def program():
     t = Tejedor(CONST, MEMORIA, VARS, VTOPE, PEDIDOS); w = t.w

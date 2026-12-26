@@ -74,11 +74,44 @@ def puntos():                                  # the shadow in our space of cuan
         p += 96; q -= 1
 
 def cifras():                                  # nu with its digits, one tenth of it after the comma if coma; pa..: the size at nt
-    b = 1000
+    b = 10000
     while b > nu and b > 1 + 9*coma: b = b//10
     while b:
         if coma and b == 1: pa = Q[nt+80]; escribir(); bx += ancha//2
         a = nu//b; pa = Q[nt + (a - a//10*10 << 3)]; escribir(); bx += ancha; b = b//10
+
+def completar():                               # the points each layer lacks to equal the fullest one, in pink, still
+    i = 0; tope = 0
+    while i < 10:
+        if Q[CAPA + (i << 3)] > tope: tope = Q[CAPA + (i << 3)]
+        i += 1
+    i = 0
+    while i < 36: Q[MR + (i << 3)] = 0; i += 1
+    Q[MR] = 1 << 20; Q[MR+104] = 1 << 20; Q[MR+208] = 1 << 20
+    ga = 0; gb = 16; gang = yaw; girar(); ga = 8; gang = pitch; girar(); capa = 0; faltan = 0
+    while capa < 10:
+        j = 0
+        while j < 24:                          # every layer sees the same directions from another side, not to repeat them
+            a = j + (capa << 3); b = 1
+            while a >= 24: a -= 24
+            if capa >> (j >> 3) & 1: b = -1
+            Q[MG+j] = Q[MR+a]*b; Q[MG+j+24] = Q[MR+a+96]*b; Q[MG+j+48] = Q[MR+a+192]*b; j += 8
+        q = tope - Q[CAPA + (capa << 3)]; faltan += q; p = RELLENO
+        while q:
+            a = Q[p]; r = Q[CUBICA + ((capa << 8) + (a >> 48) << 3)]; x = (a & 65535) - 32768; y = (a >> 16 & 65535) - 32768; z = (a >> 32 & 65535) - 32768
+            d = (Q[MG+48]*x + Q[MG+56]*y + Q[MG+64]*z >> 20)*r >> 15
+            if d < 0: d = -d
+            if entera or d <= CORTE:
+                b = (Q[MG]*x + Q[MG+8]*y + Q[MG+16]*z >> 20)*r >> 15; c = (Q[MG+24]*x + Q[MG+32]*y + Q[MG+40]*z >> 20)*r >> 15
+                a = PINTURA - 8*W - 8 + ((C - (c*R >> 14))*W + C + (b*R >> 14) << 3); b = 4
+                while b:
+                    if Q[a] < ROSA: Q[a] = ROSA
+                    if Q[a+8] < ROSA: Q[a+8] = ROSA
+                    if Q[a+16] < ROSA: Q[a+16] = ROSA
+                    if Q[a+24] < ROSA: Q[a+24] = ROSA
+                    a += 8*W; b -= 1
+            p += 8; q -= 1
+        capa += 1
 
 def tablero():
     a = ROTULOS + 400; i = NT
@@ -87,6 +120,9 @@ def tablero():
     while i < 10:                              # one bar a layer; the whole of the points is ALTO cells
         bw = 26; bx = BX + 29*i; bh = Q[CAPA + (i << 3)]*ALTO//NP; by = BY-bh; tinta = Q[BARRA + (i << 3)]
         if bh: caja()
+        if completa:
+            a = tope*ALTO//NP; bh = a-bh; by = BY-a; tinta = ROSABARRA
+            if bh: caja()
         i += 1
     bx = BX; by = BY; bw = 287; bh = 1; tinta = GRIS; caja(); by = BY - ALTO//10; i = 24
     while i: bw = 6; bh = 1; tinta = BLANCO; caja(); bx += 12; i -= 1
@@ -99,6 +135,7 @@ def tablero():
         if a == 1 and viaje: c = 1
         if a == 2 and pausa: c = 1
         if a == 3 and b == entera: c = 1
+        if a == 5 and completa: c = 1
         bx = Q[fila]; by = Q[fila+8]; bw = Q[fila+16]; bh = Q[fila+24]; tinta = FONDO
         if c: tinta = ORO
         caja(); tinta = TINTA
@@ -116,6 +153,7 @@ def tablero():
     elif s > 5*4096: i = 5
     if todas: i = 5+todas
     pa = Q[ROTULOS + 208 + (i << 3)]; escribir()
+    if completa: nt = ROTULOS+96; ancha = 9; nu = faltan; bx = 14; by = 74; cifras(); bx += 5; pa = Q[ROTULOS+272]; escribir()
 
 def pintar():
     i = 0
@@ -127,6 +165,7 @@ def pintar():
         s = a
     elif todas: unir(); puntos()
     else: postura(); puntos()
+    if completa: completar()
     aro(); tablero(); empacar(); cuadros += 1; sucio = 0
 
 def avanzar():
@@ -151,6 +190,7 @@ def boton():
         if viaje and s >= 12*4096: s = 3*4096; meta = s
     if et == 2: pausa = pausa ^ 1
     if et == 3: entera = ex
+    if et == 5: completa = completa ^ 1
     if et < 2 or et == 4: pausa = 0
     sucio = 1; resto = 33
 
