@@ -30,8 +30,9 @@ fila(586, [(4, 0, "La torre"), (4, 1, "Desde la tercera")]); fila(656, [(1, 0, "
 FRASES = ("La tercera, llena", "Un hilo por cada punto", "Un hilo sobre otro", "Creciendo un piso", "Recogiendo un piso", "Los hilos no se ven")
 NB, NT = len(BOT), len(TITULOS)
 # An even spread, not a random one: point i sits at i*RED/NP on every coordinate. RED has no factor in common with NP, so each floor is
-# even by itself; it was searched so that every two floors are even together too. r^3, height and turn of the ball; then the threads.
-RED = [1, 2279, 1813, 733, 1663, 209, 649, 761, 2323, 917, 2099, 2621]
+# even by itself; it was searched so that floors are also even two by two, and three by three no worse than chance, while the points move
+# there and back (torre_red.py measures it). Asking for three at a time was Yui's audit. r^3, height and turn of the ball; then the threads.
+RED = [1, 691, 4723, 1633, 4573, 4199, 4079, 4217, 1907, 3181, 1657, 5051]
 PAREJO = (np.arange(NP)[:, None]*RED % NP + .5)/NP
 rr, hh, vv = np.cbrt(PAREJO[:, 0]), 2*PAREJO[:, 1] - 1, 2*np.pi*PAREJO[:, 2]
 PUNTOS = np.round(UNO*np.c_[rr*np.sqrt(1-hh**2)*np.cos(vv), rr*np.sqrt(1-hh**2)*np.sin(vv), rr*hh]).astype(int); FASES = np.floor(131072*PAREJO[:, 3:]).astype(int)

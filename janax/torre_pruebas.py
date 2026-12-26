@@ -18,13 +18,14 @@ def uno(n):
     P = e.PUNTOS/e.UNO; r3 = np.linalg.norm(P, axis=1)**3; todo = np.c_[r3, hilo]; cuenta = np.array([np.histogram(np.clip(c, 0, .9999999), 10, (0, 1))[0] for c in todo.T]); suya = q(e.CUENTA, 100).reshape(10, 10)[:pisos+1]
     dif = int(np.abs(np.cumsum(cuenta - suya, 1)).max()); lleno = e.NP/10/suya.max(1)*100                                                # on a line between two tenths a point may fall to either side
     pares = max((abs(np.histogram2d(np.clip(todo[:, i], 0, .9999999), np.clip(todo[:, j], 0, .9999999), 5, ((0, 1), (0, 1)))[0]/e.NP*25 - 1).max() for i in range(pisos+1) for j in range(i)), default=0)
+    d5 = np.clip(todo*5, 0, 4.999).astype(int); ternas = max((abs(np.bincount(d5[:, i]*25 + d5[:, j]*5 + d5[:, k], minlength=125)*125/e.NP - 1).max() for i in range(pisos+1) for j in range(i) for k in range(j)), default=0)
     a, b = (v(x)/2**32*2*math.pi for x in ('yaw', 'pitch')); V = np.eye(3)
     for k, t in ((0, a), (1, b)): c, h = math.cos(t), math.sin(t); V[:, [k, 2]] = np.c_[c*V[:, k] - h*V[:, 2], h*V[:, k] + c*V[:, 2]]
     x = P@V.T; k = np.abs(x[:, 2]) < e.CORTE/e.UNO - .001; pie = e.C + e.R*x[k][:, :2]*(1, -1); L = e.RUMBOS[v('iguales')][:pisos]/256*np.clip(s - 3 - np.arange(pisos), 0, 1)[:, None]; punta = pie + hilo[k]@L
     i = o.find(b'NUBE\x03', base+e.PTS); T = e.W*e.H; m = np.unpackbits(np.frombuffer(o, 'u1', T//8, i+28), bitorder='little').astype(bool); im = np.zeros((T, 3), 'u1'); im[m] = np.frombuffer(o, 'u1', 3*int(m.sum()), i+28+T//8).reshape(-1, 3); im = im.reshape(e.H, e.W, 3); e.g.Image.fromarray(im).save(f'{S}/t_{n}.png')
     brillo = im.max(2) > 125; ve = lambda z: int((~brillo[np.floor(z[:, 1]).astype(int), np.floor(z[:, 0]).astype(int)]).sum()); faltan = ve(pie) + (0 if v('tercera') else ve(punta))
-    bien = dif <= 3 and pares < .1 and (suya.sum(1) == e.NP).all() and faltan == 0 and (dim is None or s == dim) and v('cuadros') >= min(cuadros, 80) and v('menos') == int(min(100*e.NP//suya.max(1)))
-    return bien, f"{n}: {s:.2f} dimensiones; llenos {lleno.round(1).tolist()}; de a dos pisos, celda más desviada {100*pares:.1f} %; puntos corridos {dif}; sin dibujar {faltan}: {'EXACTO' if bien else 'DISTINTO'}", im[82:, :696]
+    bien = dif <= 3 and pares < .1 and ternas < .74 and (suya.sum(1) == e.NP).all() and faltan == 0 and (dim is None or s == dim) and v('cuadros') >= min(cuadros, 80) and v('menos') == int(min(100*e.NP//suya.max(1)))
+    return bien, f"{n}: {s:.2f} dimensiones; llenos {lleno.round(1).tolist()}; de a dos pisos, celda más desviada {100*pares:.1f} %, de a tres {100*ternas:.1f} %; puntos corridos {dif}; sin dibujar {faltan}: {'EXACTO' if bien else 'DISTINTO'}", im[82:, :696]
 if __name__ == '__main__':
     mal = 0; fotos = {}; V = [n for n in E if not SOLO or n in SOLO]
     with cf.ThreadPoolExecutor(4) as t:

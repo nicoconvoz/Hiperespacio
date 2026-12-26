@@ -1143,10 +1143,35 @@ distinto de la pantalla para poder verlo; esa dirección es un dibujo. Al girar 
 ![La misma torre de doce dimensiones, vista desde la tercera](torre-desde-la-tercera.png)
 
 **Control.** En 19 viajes, numpy ubica los puntos por su cuenta: todos los pisos quedan llenos al 99,8 % o más. De a dos pisos, en una tabla de 5 por 5,
-ninguna celda se aparta más de 4,6 % de su parte. Desde la tercera, la imagen de la torre con 3 dimensiones y con 12 es la misma: **0 celdas distintas**.
+ninguna celda se aparta más de 7,5 % de su parte; de a tres, la red se aparta como el azar (Yui encontró que la primera red era peor). Desde la tercera, la imagen de la torre con 3 dimensiones y con 12 es la misma: **0 celdas distintas**.
 
 **Qué no dice.** El cuerpo es un producto de espacios, una construcción conocida; la física usa productos así para imaginar dimensiones extra pequeñas. La
 torre entera no es una esfera: lo es su sombra en la tercera. Y como esa sombra no cambia, mirar dónde están las cosas no alcanza para saber si hay hilos.
-Habría que buscar una huella del movimiento a lo largo de ellos.
 
 **Reproducir:** `python janax/torre.py <carpeta>`, armar `janax/torre.jsm` con Janax y correr `python janax/torre_pruebas.py <carpeta> <janaxos.exe>`.
+
+### Escuchar los hilos
+
+La forma no delata los hilos, pero el movimiento sí. Simulamos una onda en una torre de hilos cerrados, por diferencias finitas y **sin darle la fórmula**
+([`janax/torre_onda.py`](../janax/torre_onda.py)). Se golpea un punto y se escucha qué notas suenan. En unidades de la nota más grave del primer hilo, el
+cuadrado de cada nota dio:
+
+| Torre | Cuadrados de las notas, hasta 20 |
+|---|---|
+| Un hilo | 1, 4, 9, 16 |
+| Dos hilos, el segundo la mitad | 1, 4, 5, 8, 9, 13, 16, 17, 20 |
+| Tres hilos, cada uno la mitad | 1, 4, 5, 8, 9, 13, 16, 17, 20 |
+| Dos hilos iguales | 1, 2, 4, 5, 8, 9, 10, 13, 16, 17, 18, 20 |
+
+Son todas las que predice Yui (*q* = *n*₁² + 4*n*₂² + 16*n*₃² + ...), sin faltar ni sobrar ninguna, con un error menor que 0,005.
+
+- **La regla de la mitad tiene una firma:** el cuadrado de la nota nunca deja resto 2 ni 3 al dividirlo por 4. Una nota 2 o 3 la descarta.
+- **Aparece √5** apenas hay un segundo hilo de la mitad: es dar una vuelta por cada uno a la vez.
+- **El tercer hilo no agrega notas nuevas hasta 20.** Sólo refuerza las de 16 en adelante. Contar pisos pide medir también la intensidad.
+
+**Desde la tercera, dar vueltas por el hilo se ve como peso.** Cuatro paquetes de onda salen con el mismo empuje y con 0, 1, 2 y 3 vueltas por el hilo.
+Avanzan a 1,000, 0,893, 0,706 y 0,554 de la velocidad máxima; la fórmula da 1, 0,894, 0,707 y 0,555.
+
+**Qué no dice.** Es la física conocida de Kaluza y Klein aplicada a esta torre, en una simulación. Nadie observó estas notas en el universo. El
+experimento de gravedad de [Lee y colaboradores (2020)](https://arxiv.org/abs/2002.11761) limita el radio de la mayor dimensión extra a menos de 30 µm bajo
+sus supuestos; trasladado a un hilo cerrado son unos 0,19 mm de largo. No calculamos si ese límite vale tal cual para la torre.

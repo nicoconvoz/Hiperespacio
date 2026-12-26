@@ -3,6 +3,10 @@
 **De:** Doc, por encargo del Capitán · **Fecha:** 26 de diciembre de 2026
 **Idea:** Nicolás Astorga · **Estado:** geometría demostrada y medida por nosotros. Falta tu revisión. La lectura física es una hipótesis sin prueba.
 
+> **Después de la auditoría de Yui (26 de diciembre de 2026, el mismo día).** La demostración 1 quedó confirmada, con una condición más: volumen y largos
+> finitos y positivos. Hay dos correcciones, marcadas abajo, y su predicción de las notas de la torre ya está
+> [medida en una simulación](HALLAZGOS.md#escuchar-los-hilos).
+
 ## En breve
 
 1. **Tu receta 4+6 es correcta.** La rehicimos con código propio y corregimos nuestro informe anterior, que suponía radio común sin decirlo.
@@ -76,7 +80,8 @@ A y B son las dos salidas posibles, y cada una pierde un piso.
 ### 3. Infinitos pisos en tamaño finito
 
 Con la regla de la mitad, los hilos miden *a*, *a*/2, *a*/4... La distancia mayor que agregan todos juntos es *a*√(1 + 1/4 + 1/16 + ...) = *a*·√(4/3).
-El reparto límite es el producto de los repartos parejos de cada hilo. Cada grupo finito de pisos sigue siendo parejo.
+**Corrección de Yui:** eso vale con hilos sin correr. Con corrimientos cualesquiera la distancia puede ser
+infinita; alcanza con que Σ (sup |*c*ⱼ| + *L*ⱼ/2)² sea finita. El reparto límite es el producto de los repartos parejos de cada hilo. Cada grupo finito de pisos sigue siendo parejo.
 
 ### 4. La forma no puede decidir
 
@@ -90,10 +95,20 @@ Buscamos RED para que los pisos también fueran parejos de a dos, porque con el 
 
 - 19 viajes contra una cuenta aparte en numpy, todos exactos.
 - Llenado de cada piso: 99,8 % o más.
-- De a dos pisos, en una tabla de 5 por 5, ninguna celda se aparta más de 4,6 % de su parte.
+- De a dos pisos, en una tabla de 5 por 5, ninguna celda se aparta más de 7,5 % de su parte.
 - Desde la tercera, 3 contra 12 dimensiones: 0 celdas distintas en la zona de la bola.
 
-No comprobamos los pisos de a tres o más con esos 6.000 puntos. El dibujo de los hilos usa una dirección inventada para cada dimensión.
+**Corrección de Yui:** los pisos de a tres estaban peor que al azar. Su red de 6.250 puntos es exacta de a tres con los puntos quietos, pero en la torre van
+y vuelven por el hilo, y eso le quita la ventaja. Buscamos otra red que cumpla las dos cosas en movimiento. Peor celda en 40 instantes, con diez pisos:
+
+| Red | De a dos | De a tres |
+|---|---:|---:|
+| Primera nuestra | 5,0 % | 150,0 % |
+| La de Yui | 19,2 % | 72,0 % |
+| Al azar | 26,8 % | 74,0 % |
+| **La que quedó** | **7,5 %** | **60,4 %** |
+
+Se mide con [`janax/torre_red.py`](../janax/torre_red.py). No es exacta de a tres, y de a cuatro no la medimos. El dibujo de los hilos usa una dirección inventada para cada dimensión.
 
 ## Qué no afirmamos
 
