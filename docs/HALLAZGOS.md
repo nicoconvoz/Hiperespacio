@@ -1305,6 +1305,9 @@ se mueve**, un golpe da vueltas por la red de 64 × 32 celdas. El oro es la onda
 
 ![La fuente a 0,3 con la nota 2: responde apenas al revés y la onda gira a favor](notas-calladas-fuente.png)
 
+**Se oye.** El grito suena a su altura exacta. Cada eco toca la nota que delata; el del 0, que no tiene altura, repite el grito. Con la fuente en movimiento suena una
+vez por vuelta, más fuerte cuanto más responde y del parlante hacia donde gira la onda. Es una elección para el oído: el eco real vuelve con el ritmo del grito.
+
 **Comprobado en 15 viajes.** numpy corre las mismas ondas por su cuenta y todas las celdas terminan iguales. La respuesta coincide con la suma de los modos de la misma
 red dentro del 3 %. Se repite con `python janax/calladas_pruebas.py <carpeta> <janaxos.exe>`.
 

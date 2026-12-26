@@ -41,8 +41,8 @@ fila(62, [(6, n, str(n)) for n in range(1, 13)], hueco=4); fila(96, [(6, n, str(
 fila(196, [(3, 0, "Los ecos"), (3, 1, "La fuente se mueve")]); fila(296, [(4, v, s) for v, s in ((-1024, "−0,5"), (-614, "−0,3"), (0, "Quieta"), (614, "0,3"), (1024, "0,5"))])
 fila(396, [(1, 0, "Otra vez"), (2, 0, "Pausa")]); fila(496, [(5, 1, "Con sonido"), (5, 0, "Sin sonido")])
 SIEMPRE = [(704, 12, "Qué nota tocar"), (704, 34, "Las de raya azul suenan; las otras son calladas"), (704, 172, "Qué mirar"), (704, 272, "Velocidad de la fuente (la onda va a 1)"), (704, 372, "La onda"), (704, 472, "El sonido")]
-ECOS = [(60, 86, "La tercera: a la izquierda, la torre; a la derecha, la pared. Un renglón por cada nota de los hilos."), (60, 516, "Lo que oye el murciélago en la torre"), (60, 534, "Primero el grito; después, cada eco delata la nota que lo trajo"), (704, 624, "El viaje: hasta el último eco")]
-MUEVE = [(60, 86, "Un punto de la tercera, abierto. Oro: la onda va a la derecha. Azul: a la izquierda. Blanco: la fuente."), (60, 446, "Lo que responde donde está la fuente"), (60, 466, "al revés"), (576, 466, "acompaña"), (60, 526, "El giro de toda la onda"), (60, 546, "a la izquierda"), (562, 546, "a la derecha"), (704, 624, "Asentándose: después, la lectura vale")]
+ECOS = [(60, 86, "La tercera: a la izquierda, la torre; a la derecha, la pared. Un renglón por cada nota de los hilos."), (60, 516, "Lo que oye el murciélago en la torre"), (60, 534, "Primero el grito; después, cada eco delata la nota que lo trajo, y se oye"), (704, 624, "El viaje: hasta el último eco")]
+MUEVE = [(60, 86, "Un punto de la tercera, abierto. Oro: la onda va a la derecha. Azul: a la izquierda. Blanco: la fuente."), (60, 446, "Lo que responde donde está la fuente"), (60, 466, "al revés"), (576, 466, "acompaña"), (60, 526, "El giro de toda la onda: suena de ese lado"), (60, 546, "a la izquierda"), (562, 546, "a la derecha"), (704, 624, "Asentándose: después, la lectura vale")]
 FINOS = {34, 86, 466, 534, 546}
 FRASES = ("Callada: se va por la tercera, y sus ecos cuentan cuáles suenan", "Ésta suena: parte de ella se queda en los hilos", "La fuente da vueltas por el hilo de la cuarta: ¿para dónde gira la onda?")
 NB = len(BOT)
@@ -64,7 +64,7 @@ def tablas():
     assert a <= OYE; e = [[int(x) for x in e.split(',')] for e in argv[3].split(';')] if len(argv) > 3 and argv[3] else []
     for i, v in enumerate(e + [[-1]*5]): q(GUION + 40*i, *v)
     b[CABEZA:CABEZA+32] = g.DATOS[g.CABEZA:g.CABEZA+32]; assert pozo[0] <= 1 << 20, 'Janax reads no more than 1 MiB of data'; return b[:pozo[0]]
-MEMORIA = "limite vista vel nota ahora antes paso_n fase pos cuadro delatadas marcas escala pico fi fq jt et2 jj ee2 pc si sq ra rb agu agy sonido pk pa pb pr giros pausa cuadros gui resto sucio tx0 ty0 tx1 ty1 tc ancho et ex ey ee fila tinta vivo bx by bw bh".split()
+MEMORIA = "limite vista vel nota ahora antes paso_n fase pos cuadro delatadas marcas escala pico fi fq jt et2 jj ee2 pc si sq ra rb agu agy sonido son fuerte lado canal sones pk pa pb pr giros pausa cuadros gui resto sucio tx0 ty0 tx1 ty1 tc ancho et ex ey ee fila tinta vivo bx by bw bh".split()
 TITULO = "Las notas calladas    [tocar una nota · enter: otra vez · espacio: pausa]".encode("latin-1")
 DATOS = tablas(); PINTURA = (len(DATOS) + 0xFFFF) & ~0xFFFF; SALIDA = PINTURA + 8*W*H; RED = (SALIDA + 28 + W*H//8 + 3*W*H + 0xFFFF) & ~0xFFFF; MALLA = RED + 16*LARGO*FILAS; FLUJO = MALLA + 32768; ESTELA = FLUJO + 16384; CUARTO = ESTELA + 16384     # the waves live past the data
 CONST = {k: v for k, v in globals().items() if k.isupper() and isinstance(v, int)} | {k: g.CONST[k] for k in "FONDO ORO BLANCO".split()} | dict(GRIS=A4((110, 138, 162), 5), AZUL=A4((86, 140, 255), 2), LT=len(TITULO))

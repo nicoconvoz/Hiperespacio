@@ -6,33 +6,33 @@ jcall f_todo
 jhalt
 f_pedido:
 jst j1, j2, 256
-jld j11, j2, 1760
+jld j11, j2, 1800
 jst j11, j2, 264
-jld j11, j2, 1768
+jld j11, j2, 1808
 jst j11, j2, 272
-jld j11, j2, 1776
+jld j11, j2, 1816
 jst j11, j2, 280
 jldi j11, 256
 jsys j11, j11
 jld j11, j2, 288
-jst j11, j2, 1784
+jst j11, j2, 1824
 jret
 f_caja:
-jld j11, j2, 1952
+jld j11, j2, 1992
 jldi j12, 1000
 jmul j12, j11, j12
-jld j11, j2, 1944
+jld j11, j2, 1984
 jadd j11, j12, j11
 jldi j12, 3
 jshl j12, j11, j12
 jldi j11, 7
 jshi j11, 0
 jadd j6, j11, j12
-jld j7, j2, 1968
-jld j5, j2, 1928
+jld j7, j2, 2008
+jld j5, j2, 1968
 jjmp l2
 l1:
-jld j4, j2, 1960
+jld j4, j2, 2000
 jor j3, j6, j6
 jjmp l5
 l4:
@@ -55,19 +55,19 @@ jjnz j7, l1
 l3:
 jret
 f_escribir:
-jld j11, j2, 1952
+jld j11, j2, 1992
 jldi j12, 1000
 jmul j12, j11, j12
-jld j11, j2, 1944
+jld j11, j2, 1984
 jadd j11, j12, j11
 jldi j12, 3
 jshl j12, j11, j12
 jldi j11, 7
 jshi j11, 0
 jadd j6, j11, j12
-jld j4, j2, 1768
+jld j4, j2, 1808
 jld j5, j4, 0
-jld j7, j2, 1928
+jld j7, j2, 1968
 jldi j12, 8
 jadd j4, j4, j12
 jjmp l9
@@ -257,30 +257,30 @@ l12:
 jjnz j8, l11
 l13:
 jldi j11, 40
-jst j11, j2, 1760
+jst j11, j2, 1800
 jldi j11, 91
 jshi j11, 62976
-jst j11, j2, 1768
+jst j11, j2, 1808
 jldi j11, 91
 jshi j11, 62976
 jsub j11, j4, j11
-jst j11, j2, 1776
-jst j3, j2, 2096
-jst j4, j2, 2072
-jst j5, j2, 2088
-jst j6, j2, 2056
-jst j7, j2, 2064
-jst j8, j2, 2080
+jst j11, j2, 1816
+jst j3, j2, 2136
+jst j4, j2, 2112
+jst j5, j2, 2128
+jst j6, j2, 2096
+jst j7, j2, 2104
+jst j8, j2, 2120
 jcall f_pedido
-jld j3, j2, 2096
-jld j4, j2, 2072
-jld j5, j2, 2088
-jld j6, j2, 2056
-jld j7, j2, 2064
-jld j8, j2, 2080
-jld j11, j2, 1776
-jst j11, j2, 1880
-jld j11, j2, 1784
+jld j3, j2, 2136
+jld j4, j2, 2112
+jld j5, j2, 2128
+jld j6, j2, 2096
+jld j7, j2, 2104
+jld j8, j2, 2120
+jld j11, j2, 1816
+jst j11, j2, 1920
+jld j11, j2, 1824
 jjnn j11, l22
 jhalt
 l22:
@@ -288,93 +288,93 @@ jret
 f_esperar:
 jjmp l24
 l23:
-jld j11, j2, 1816
+jld j11, j2, 1856
 jld j11, j11, 0
 jjn j11, l26
-jld j11, j2, 1808
-jld j12, j2, 1816
+jld j11, j2, 1848
+jld j12, j2, 1856
 jld j12, j12, 0
 jsub j12, j11, j12
 jjn j12, l26
-jld j12, j2, 1816
+jld j12, j2, 1856
 jld j12, j12, 8
-jst j12, j2, 1888
-jld j12, j2, 1816
+jst j12, j2, 1928
+jld j12, j2, 1856
 jld j12, j12, 16
-jst j12, j2, 1896
-jld j12, j2, 1816
+jst j12, j2, 1936
+jld j12, j2, 1856
 jld j12, j12, 24
-jst j12, j2, 1904
-jld j12, j2, 1816
+jst j12, j2, 1944
+jld j12, j2, 1856
 jld j12, j12, 32
-jst j12, j2, 1912
-jld j12, j2, 1816
+jst j12, j2, 1952
+jld j12, j2, 1856
 jldi j11, 40
 jadd j11, j12, j11
-jst j11, j2, 1816
+jst j11, j2, 1856
 jcall f_evento
 jjmp l27
 l26:
 jldi j11, 41
-jst j11, j2, 1760
+jst j11, j2, 1800
 jldi j11, 512
-jst j11, j2, 1768
-jld j11, j2, 1824
-jst j11, j2, 1776
-jld j11, j2, 1800
+jst j11, j2, 1808
+jld j11, j2, 1864
+jst j11, j2, 1816
+jld j11, j2, 1840
 jjnz j11, l29
-jld j11, j2, 1792
+jld j11, j2, 1832
 jjnz j11, l28
 l29:
 jldi j11, -1
-jst j11, j2, 1776
+jst j11, j2, 1816
 l28:
 jcall f_pedido
 jld j11, j2, 280
-jst j11, j2, 1824
-jld j11, j2, 1824
+jst j11, j2, 1864
+jld j11, j2, 1864
 jjnn j11, l30
 jldi j11, 33
-jst j11, j2, 1824
+jst j11, j2, 1864
 l30:
-jld j11, j2, 1784
+jld j11, j2, 1824
 jjnn j11, l31
-jst j2, j2, 1936
+jst j2, j2, 1976
 l31:
-jld j11, j2, 1784
+jld j11, j2, 1824
 jjnz j11, l32
-jld j11, j2, 1800
+jld j11, j2, 1840
 jjnz j11, l34
-jld j11, j2, 1792
+jld j11, j2, 1832
 jjnz j11, l33
 l34:
-jst j2, j2, 1936
+jst j2, j2, 1976
 l33:
 jldi j11, 33
-jst j11, j2, 1824
+jst j11, j2, 1864
 jjmp l25
 l32:
 jld j11, j2, 512
-jst j11, j2, 1888
+jst j11, j2, 1928
 jld j11, j2, 520
-jst j11, j2, 1896
+jst j11, j2, 1936
 jld j11, j2, 528
-jst j11, j2, 1904
+jst j11, j2, 1944
 jld j11, j2, 536
-jst j11, j2, 1912
+jst j11, j2, 1952
 jcall f_evento
 l27:
-jld j11, j2, 1832
+jld j11, j2, 1872
 jjz j11, l35
-jld j11, j2, 1800
+jld j11, j2, 1840
 jjnz j11, l36
-jld j11, j2, 1792
+jld j11, j2, 1832
 jjnz j11, l35
 l36:
 jjmp l25
 l35:
 l24:
-jld j11, j2, 1936
+jld j11, j2, 1976
 jjnz j11, l23
 l25:
 jret
@@ -432,7 +432,7 @@ jst j2, j2, 1616
 jst j2, j2, 1624
 jst j1, j2, 1632
 jst j1, j2, 1640
-jst j1, j2, 1792
+jst j1, j2, 1832
 jst j2, j2, 1648
 jst j2, j2, 1656
 jst j2, j2, 1664
@@ -475,8 +475,8 @@ jadd j11, j13, j11
 jld j11, j11, 0
 jld j13, j2, 1584
 jmul j11, j13, j11
-jst j11, j2, 2168
-jld j11, j2, 2168
+jst j11, j2, 2208
+jld j11, j2, 2208
 jldi j13, 19
 jsar j13, j11, j13
 jldi j11, 2048
@@ -697,27 +697,27 @@ jst j2, j2, 1712
 jldi j3, 20
 jjmp l59
 l58:
-jst j3, j2, 2232
-jst j4, j2, 2248
-jst j5, j2, 2304
-jst j6, j2, 2288
-jst j7, j2, 2264
-jst j8, j2, 2240
-jst j9, j2, 2280
-jst j10, j2, 2256
-jst j0, j2, 2296
-jst j15, j2, 2272
+jst j3, j2, 2272
+jst j4, j2, 2288
+jst j5, j2, 2344
+jst j6, j2, 2328
+jst j7, j2, 2304
+jst j8, j2, 2280
+jst j9, j2, 2320
+jst j10, j2, 2296
+jst j0, j2, 2336
+jst j15, j2, 2312
 jcall f_onda
-jld j3, j2, 2232
-jld j4, j2, 2248
-jld j5, j2, 2304
-jld j6, j2, 2288
-jld j7, j2, 2264
-jld j8, j2, 2240
-jld j9, j2, 2280
-jld j10, j2, 2256
-jld j0, j2, 2296
-jld j15, j2, 2272
+jld j3, j2, 2272
+jld j4, j2, 2288
+jld j5, j2, 2344
+jld j6, j2, 2328
+jld j7, j2, 2304
+jld j8, j2, 2280
+jld j9, j2, 2320
+jld j10, j2, 2296
+jld j0, j2, 2336
+jld j15, j2, 2312
 jsub j3, j3, j1
 l59:
 jjnz j3, l58
@@ -774,27 +774,27 @@ jmul j12, j4, j4
 jmul j13, j10, j10
 jadd j13, j12, j13
 jst j13, j2, 1720
-jst j3, j2, 2232
-jst j4, j2, 2248
-jst j5, j2, 2304
-jst j6, j2, 2288
-jst j7, j2, 2264
-jst j8, j2, 2240
-jst j9, j2, 2280
-jst j10, j2, 2256
-jst j0, j2, 2296
-jst j15, j2, 2272
+jst j3, j2, 2272
+jst j4, j2, 2288
+jst j5, j2, 2344
+jst j6, j2, 2328
+jst j7, j2, 2304
+jst j8, j2, 2280
+jst j9, j2, 2320
+jst j10, j2, 2296
+jst j0, j2, 2336
+jst j15, j2, 2312
 jcall f_raiz
-jld j3, j2, 2232
-jld j4, j2, 2248
-jld j5, j2, 2304
-jld j6, j2, 2288
-jld j7, j2, 2264
-jld j8, j2, 2240
-jld j9, j2, 2280
-jld j10, j2, 2256
-jld j0, j2, 2296
-jld j15, j2, 2272
+jld j3, j2, 2272
+jld j4, j2, 2288
+jld j5, j2, 2344
+jld j6, j2, 2328
+jld j7, j2, 2304
+jld j8, j2, 2280
+jld j9, j2, 2320
+jld j10, j2, 2296
+jld j0, j2, 2336
+jld j15, j2, 2312
 jld j13, j2, 1728
 jld j12, j2, 1608
 jldi j11, 3
@@ -963,30 +963,66 @@ jst j0, j13, 16
 jld j13, j2, 1624
 jadd j13, j13, j1
 jst j13, j2, 1624
-l80:
-jjn j6, l81
 jld j13, j2, 1616
 jshl j11, j1, j6
 jor j11, j13, j11
 jst j11, j2, 1616
+jldi j11, 1
+jshi j11, 14736
+jldi j13, 3
+jshl j13, j6, j13
+jadd j13, j11, j13
+jld j13, j13, 0
+jst j13, j2, 1760
+jldi j13, 110
+jst j13, j2, 1768
+jldi j13, 64
+jst j13, j2, 1776
+l80:
+jjnz j6, l81
+jld j13, j2, 1560
+jst j13, j2, 1760
 l81:
+jjn j6, l82
+jst j3, j2, 2272
+jst j4, j2, 2288
+jst j5, j2, 2344
+jst j6, j2, 2328
+jst j7, j2, 2304
+jst j8, j2, 2280
+jst j9, j2, 2320
+jst j10, j2, 2296
+jst j0, j2, 2336
+jst j15, j2, 2312
+jcall f_tocar
+jld j3, j2, 2272
+jld j4, j2, 2288
+jld j5, j2, 2344
+jld j6, j2, 2328
+jld j7, j2, 2304
+jld j8, j2, 2280
+jld j9, j2, 2320
+jld j10, j2, 2296
+jld j0, j2, 2336
+jld j15, j2, 2312
+l82:
 l73:
 l66:
-jld j11, j2, 1608
-jadd j11, j11, j1
-jst j11, j2, 1608
-jld j11, j2, 1608
-jld j13, j2, 1560
+jld j13, j2, 1608
+jadd j13, j13, j1
+jst j13, j2, 1608
+jld j13, j2, 1608
+jld j11, j2, 1560
 jldi j12, 3
-jshl j12, j13, j12
-jldi j13, 1
-jshi j13, 27896
-jadd j12, j13, j12
+jshl j12, j11, j12
+jldi j11, 1
+jshi j11, 27896
+jadd j12, j11, j12
 jld j12, j12, 0
-jsub j12, j11, j12
-jjn j12, l82
-jst j2, j2, 1792
-l82:
+jsub j12, j13, j12
+jjn j12, l83
+jst j2, j2, 1832
+l83:
 jret
 f_lomas:
 jldi j0, 0
@@ -998,8 +1034,8 @@ jldi j11, 1
 jshi j11, 28496
 jadd j12, j11, j12
 jld j9, j12, 0
-jjmp l84
-l83:
+jjmp l85
+l84:
 jld j12, j2, 1568
 jldi j11, 16064
 jmul j11, j11, j0
@@ -1012,12 +1048,12 @@ jld j11, j2, 1576
 jld j12, j2, 1568
 jsub j8, j11, j12
 jldi j10, 0
-jjmp l87
-l86:
+jjmp l88
+l87:
 jldi j4, 0
 jldi j6, 0
-jjmp l90
-l89:
+jjmp l91
+l90:
 jadd j12, j7, j4
 jld j12, j12, 0
 jldi j11, 14
@@ -1037,36 +1073,36 @@ jadd j3, j11, j12
 jldi j12, 24
 jadd j4, j4, j12
 jsub j12, j6, j3
-jjnn j12, l92
+jjnn j12, l93
 jor j6, j3, j3
-l92:
-l90:
+l93:
+l91:
 jldi j12, 88
 jsub j12, j4, j12
-jjn j12, l89
-l91:
+jjn j12, l90
+l92:
 jst j6, j2, 1720
-jst j3, j2, 2376
-jst j4, j2, 2360
-jst j5, j2, 2384
-jst j6, j2, 2368
-jst j7, j2, 2336
-jst j8, j2, 2344
-jst j9, j2, 2328
-jst j10, j2, 2352
-jst j0, j2, 2312
-jst j15, j2, 2320
+jst j3, j2, 2416
+jst j4, j2, 2400
+jst j5, j2, 2424
+jst j6, j2, 2408
+jst j7, j2, 2376
+jst j8, j2, 2384
+jst j9, j2, 2368
+jst j10, j2, 2392
+jst j0, j2, 2352
+jst j15, j2, 2360
 jcall f_raiz
-jld j3, j2, 2376
-jld j4, j2, 2360
-jld j5, j2, 2384
-jld j6, j2, 2368
-jld j7, j2, 2336
-jld j8, j2, 2344
-jld j9, j2, 2328
-jld j10, j2, 2352
-jld j0, j2, 2312
-jld j15, j2, 2320
+jld j3, j2, 2416
+jld j4, j2, 2400
+jld j5, j2, 2424
+jld j6, j2, 2408
+jld j7, j2, 2376
+jld j8, j2, 2384
+jld j9, j2, 2368
+jld j10, j2, 2392
+jld j0, j2, 2352
+jld j15, j2, 2360
 jld j12, j2, 1728
 jldi j11, 144
 jmul j11, j0, j11
@@ -1079,23 +1115,23 @@ jadd j13, j11, j13
 jst j12, j13, 0
 jld j13, j2, 1728
 jsub j13, j15, j13
-jjnn j13, l93
+jjnn j13, l94
 jld j15, j2, 1728
-l93:
+l94:
 jldi j13, 88
 jadd j7, j7, j13
 jadd j10, j10, j1
-l87:
+l88:
 jldi j13, 144
 jsub j13, j10, j13
-jjn j13, l86
-l88:
+jjn j13, l87
+l89:
 jadd j0, j0, j1
-l84:
+l85:
 jldi j13, 10
 jsub j13, j0, j13
-jjn j13, l83
-l85:
+jjn j13, l84
+l86:
 jld j13, j2, 1632
 jldi j12, 64
 jdiv j12, j13, j12
@@ -1104,24 +1140,24 @@ jsub j12, j13, j12
 jst j12, j2, 1632
 jld j12, j2, 1632
 jsub j12, j12, j15
-jjnn j12, l94
+jjnn j12, l95
 jst j15, j2, 1632
-l94:
+l95:
 jldi j0, 0
 jldi j12, 4
-jst j12, j2, 1960
-jjmp l96
-l95:
+jst j12, j2, 2000
+jjmp l97
+l96:
 jldi j10, 0
 jldi j12, 160
 jldi j13, 38
 jmul j13, j13, j0
 jadd j13, j12, j13
-jst j13, j2, 2392
+jst j13, j2, 2432
 jldi j13, 60
-jst j13, j2, 1944
-jjmp l99
-l98:
+jst j13, j2, 1984
+jjmp l100
+l99:
 jldi j13, 144
 jmul j13, j0, j13
 jadd j13, j13, j10
@@ -1135,98 +1171,98 @@ jldi j13, 34
 jmul j13, j12, j13
 jld j12, j2, 1632
 jdiv j12, j13, j12
-jst j12, j2, 1968
-jld j12, j2, 2392
-jld j13, j2, 1968
+jst j12, j2, 2008
+jld j12, j2, 2432
+jld j13, j2, 2008
 jsub j13, j12, j13
-jst j13, j2, 1952
+jst j13, j2, 1992
 jldi j13, 767
 jshi j13, 35926
-jst j13, j2, 1928
+jst j13, j2, 1968
 jld j13, j2, 1616
 jsar j13, j13, j0
 jand j13, j13, j1
-jjz j13, l101
+jjz j13, l102
 jldi j13, 1596
 jshi j13, 51455
-jst j13, j2, 1928
-l101:
-jld j13, j2, 1968
-jjz j13, l102
-jst j3, j2, 2376
-jst j4, j2, 2360
-jst j5, j2, 2384
-jst j6, j2, 2368
-jst j7, j2, 2336
-jst j8, j2, 2344
-jst j9, j2, 2328
-jst j10, j2, 2352
-jst j0, j2, 2312
-jst j15, j2, 2320
-jcall f_caja
-jld j3, j2, 2376
-jld j4, j2, 2360
-jld j5, j2, 2384
-jld j6, j2, 2368
-jld j7, j2, 2336
-jld j8, j2, 2344
-jld j9, j2, 2328
-jld j10, j2, 2352
-jld j0, j2, 2312
-jld j15, j2, 2320
+jst j13, j2, 1968
 l102:
-jld j13, j2, 1944
+jld j13, j2, 2008
+jjz j13, l103
+jst j3, j2, 2416
+jst j4, j2, 2400
+jst j5, j2, 2424
+jst j6, j2, 2408
+jst j7, j2, 2376
+jst j8, j2, 2384
+jst j9, j2, 2368
+jst j10, j2, 2392
+jst j0, j2, 2352
+jst j15, j2, 2360
+jcall f_caja
+jld j3, j2, 2416
+jld j4, j2, 2400
+jld j5, j2, 2424
+jld j6, j2, 2408
+jld j7, j2, 2376
+jld j8, j2, 2384
+jld j9, j2, 2368
+jld j10, j2, 2392
+jld j0, j2, 2352
+jld j15, j2, 2360
+l103:
+jld j13, j2, 1984
 jldi j12, 4
 jadd j12, j13, j12
-jst j12, j2, 1944
+jst j12, j2, 1984
 jadd j10, j10, j1
-l99:
+l100:
 jldi j12, 144
 jsub j12, j10, j12
-jjn j12, l98
-l100:
+jjn j12, l99
+l101:
 jldi j12, 60
-jst j12, j2, 1944
-jld j12, j2, 2392
-jst j12, j2, 1952
+jst j12, j2, 1984
+jld j12, j2, 2432
+jst j12, j2, 1992
 jldi j12, 576
-jst j12, j2, 1960
-jst j1, j2, 1968
+jst j12, j2, 2000
+jst j1, j2, 2008
 jldi j12, 1442
 jshi j12, 35438
-jst j12, j2, 1928
-jst j3, j2, 2376
-jst j4, j2, 2360
-jst j5, j2, 2384
-jst j6, j2, 2368
-jst j7, j2, 2336
-jst j8, j2, 2344
-jst j9, j2, 2328
-jst j10, j2, 2352
-jst j0, j2, 2312
-jst j15, j2, 2320
+jst j12, j2, 1968
+jst j3, j2, 2416
+jst j4, j2, 2400
+jst j5, j2, 2424
+jst j6, j2, 2408
+jst j7, j2, 2376
+jst j8, j2, 2384
+jst j9, j2, 2368
+jst j10, j2, 2392
+jst j0, j2, 2352
+jst j15, j2, 2360
 jcall f_caja
-jld j3, j2, 2376
-jld j4, j2, 2360
-jld j5, j2, 2384
-jld j6, j2, 2368
-jld j7, j2, 2336
-jld j8, j2, 2344
-jld j9, j2, 2328
-jld j10, j2, 2352
-jld j0, j2, 2312
-jld j15, j2, 2320
+jld j3, j2, 2416
+jld j4, j2, 2400
+jld j5, j2, 2424
+jld j6, j2, 2408
+jld j7, j2, 2376
+jld j8, j2, 2384
+jld j9, j2, 2368
+jld j10, j2, 2392
+jld j0, j2, 2352
+jld j15, j2, 2360
 jldi j12, 4
-jst j12, j2, 1960
+jst j12, j2, 2000
 jldi j12, 1
 jshi j12, 6392
-jst j12, j2, 1928
+jst j12, j2, 1968
 jldi j12, 34
-jst j12, j2, 1944
-jld j12, j2, 2392
+jst j12, j2, 1984
+jld j12, j2, 2432
 jldi j13, 18
 jsub j13, j12, j13
-jst j13, j2, 1952
+jst j13, j2, 1992
 jldi j13, 1
 jshi j13, 14736
 jldi j12, 3
@@ -1239,108 +1275,108 @@ jldi j12, 1
 jshi j12, 9848
 jadd j13, j12, j13
 jld j13, j13, 0
-jst j13, j2, 1768
-jst j3, j2, 2376
-jst j4, j2, 2360
-jst j5, j2, 2384
-jst j6, j2, 2368
-jst j7, j2, 2336
-jst j8, j2, 2344
-jst j9, j2, 2328
-jst j10, j2, 2352
-jst j0, j2, 2312
-jst j15, j2, 2320
+jst j13, j2, 1808
+jst j3, j2, 2416
+jst j4, j2, 2400
+jst j5, j2, 2424
+jst j6, j2, 2408
+jst j7, j2, 2376
+jst j8, j2, 2384
+jst j9, j2, 2368
+jst j10, j2, 2392
+jst j0, j2, 2352
+jst j15, j2, 2360
 jcall f_escribir
-jld j3, j2, 2376
-jld j4, j2, 2360
-jld j5, j2, 2384
-jld j6, j2, 2368
-jld j7, j2, 2336
-jld j8, j2, 2344
-jld j9, j2, 2328
-jld j10, j2, 2352
-jld j0, j2, 2312
-jld j15, j2, 2320
+jld j3, j2, 2416
+jld j4, j2, 2400
+jld j5, j2, 2424
+jld j6, j2, 2408
+jld j7, j2, 2376
+jld j8, j2, 2384
+jld j9, j2, 2368
+jld j10, j2, 2392
+jld j0, j2, 2352
+jld j15, j2, 2360
 jld j13, j2, 1616
 jsar j13, j13, j0
 jand j13, j13, j1
-jjz j13, l103
+jjz j13, l104
 jldi j13, 28
-jst j13, j2, 1944
-jld j13, j2, 2392
+jst j13, j2, 1984
+jld j13, j2, 2432
 jldi j12, 20
 jsub j12, j13, j12
-jst j12, j2, 1952
+jst j12, j2, 1992
 jldi j12, 26
-jst j12, j2, 1960
+jst j12, j2, 2000
 jldi j12, 22
-jst j12, j2, 1968
+jst j12, j2, 2008
 jldi j12, 304
 jshi j12, 8216
-jst j12, j2, 1928
-jst j3, j2, 2376
-jst j4, j2, 2360
-jst j5, j2, 2384
-jst j6, j2, 2368
-jst j7, j2, 2336
-jst j8, j2, 2344
-jst j9, j2, 2328
-jst j10, j2, 2352
-jst j0, j2, 2312
-jst j15, j2, 2320
-jcall f_caja
-jld j3, j2, 2376
-jld j4, j2, 2360
-jld j5, j2, 2384
-jld j6, j2, 2368
-jld j7, j2, 2336
-jld j8, j2, 2344
-jld j9, j2, 2328
-jld j10, j2, 2352
-jld j0, j2, 2312
-jld j15, j2, 2320
-jldi j12, 30
-jst j12, j2, 1944
-jld j12, j2, 2392
-jadd j12, j12, j1
-jst j12, j2, 1952
-jldi j12, 22
-jst j12, j2, 1960
-jldi j12, 3
 jst j12, j2, 1968
+jst j3, j2, 2416
+jst j4, j2, 2400
+jst j5, j2, 2424
+jst j6, j2, 2408
+jst j7, j2, 2376
+jst j8, j2, 2384
+jst j9, j2, 2368
+jst j10, j2, 2392
+jst j0, j2, 2352
+jst j15, j2, 2360
+jcall f_caja
+jld j3, j2, 2416
+jld j4, j2, 2400
+jld j5, j2, 2424
+jld j6, j2, 2408
+jld j7, j2, 2376
+jld j8, j2, 2384
+jld j9, j2, 2368
+jld j10, j2, 2392
+jld j0, j2, 2352
+jld j15, j2, 2360
+jldi j12, 30
+jst j12, j2, 1984
+jld j12, j2, 2432
+jadd j12, j12, j1
+jst j12, j2, 1992
+jldi j12, 22
+jst j12, j2, 2000
+jldi j12, 3
+jst j12, j2, 2008
 jldi j12, 1596
 jshi j12, 51455
-jst j12, j2, 1928
-jst j3, j2, 2376
-jst j4, j2, 2360
-jst j5, j2, 2384
-jst j6, j2, 2368
-jst j7, j2, 2336
-jst j8, j2, 2344
-jst j9, j2, 2328
-jst j10, j2, 2352
-jst j0, j2, 2312
-jst j15, j2, 2320
+jst j12, j2, 1968
+jst j3, j2, 2416
+jst j4, j2, 2400
+jst j5, j2, 2424
+jst j6, j2, 2408
+jst j7, j2, 2376
+jst j8, j2, 2384
+jst j9, j2, 2368
+jst j10, j2, 2392
+jst j0, j2, 2352
+jst j15, j2, 2360
 jcall f_caja
-jld j3, j2, 2376
-jld j4, j2, 2360
-jld j5, j2, 2384
-jld j6, j2, 2368
-jld j7, j2, 2336
-jld j8, j2, 2344
-jld j9, j2, 2328
-jld j10, j2, 2352
-jld j0, j2, 2312
-jld j15, j2, 2320
+jld j3, j2, 2416
+jld j4, j2, 2400
+jld j5, j2, 2424
+jld j6, j2, 2408
+jld j7, j2, 2376
+jld j8, j2, 2384
+jld j9, j2, 2368
+jld j10, j2, 2392
+jld j0, j2, 2352
+jld j15, j2, 2360
 jldi j12, 4
-jst j12, j2, 1960
-l103:
+jst j12, j2, 2000
+l104:
 jadd j0, j0, j1
-l96:
+l97:
 jldi j12, 10
 jsub j12, j0, j12
-jjn j12, l95
-l97:
+jjn j12, l96
+l98:
 jldi j4, 0
 jld j12, j2, 1560
 jldi j13, 3
@@ -1349,17 +1385,17 @@ jldi j12, 1
 jshi j12, 27896
 jadd j13, j12, j13
 jld j13, j13, 0
-jst j13, j2, 2400
-jst j1, j2, 1960
-jjmp l105
-l104:
-jld j13, j2, 2400
+jst j13, j2, 2440
+jst j1, j2, 2000
+jjmp l106
+l105:
+jld j13, j2, 2440
 jmul j13, j4, j13
 jldi j12, 576
 jdiv j3, j13, j12
 jld j12, j2, 1608
 jsub j12, j3, j12
-jjnn j12, l107
+jjnn j12, l108
 jldi j12, 1
 jshi j12, 56648
 jldi j13, 3
@@ -1372,89 +1408,89 @@ jldi j13, 80
 jmul j13, j12, j13
 jld j12, j2, 1640
 jdiv j12, j13, j12
-jst j12, j2, 1968
+jst j12, j2, 2008
 jldi j12, 80
-jld j13, j2, 1968
+jld j13, j2, 2008
 jsub j13, j12, j13
-jjnn j13, l108
+jjnn j13, l109
 jldi j13, 80
-jst j13, j2, 1968
-l108:
+jst j13, j2, 2008
+l109:
 jldi j13, 60
 jadd j13, j13, j4
-jst j13, j2, 1944
+jst j13, j2, 1984
 jldi j13, 640
-jld j12, j2, 1968
+jld j12, j2, 2008
 jsub j12, j13, j12
-jst j12, j2, 1952
+jst j12, j2, 1992
 jldi j12, 767
 jshi j12, 35926
-jst j12, j2, 1928
-jld j12, j2, 1968
-jjz j12, l109
-jst j3, j2, 2376
-jst j4, j2, 2360
-jst j5, j2, 2384
-jst j6, j2, 2368
-jst j7, j2, 2336
-jst j8, j2, 2344
-jst j9, j2, 2328
-jst j10, j2, 2352
-jst j0, j2, 2312
-jst j15, j2, 2320
+jst j12, j2, 1968
+jld j12, j2, 2008
+jjz j12, l110
+jst j3, j2, 2416
+jst j4, j2, 2400
+jst j5, j2, 2424
+jst j6, j2, 2408
+jst j7, j2, 2376
+jst j8, j2, 2384
+jst j9, j2, 2368
+jst j10, j2, 2392
+jst j0, j2, 2352
+jst j15, j2, 2360
 jcall f_caja
-jld j3, j2, 2376
-jld j4, j2, 2360
-jld j5, j2, 2384
-jld j6, j2, 2368
-jld j7, j2, 2336
-jld j8, j2, 2344
-jld j9, j2, 2328
-jld j10, j2, 2352
-jld j0, j2, 2312
-jld j15, j2, 2320
-l109:
-l107:
+jld j3, j2, 2416
+jld j4, j2, 2400
+jld j5, j2, 2424
+jld j6, j2, 2408
+jld j7, j2, 2376
+jld j8, j2, 2384
+jld j9, j2, 2368
+jld j10, j2, 2392
+jld j0, j2, 2352
+jld j15, j2, 2360
+l110:
+l108:
 jadd j4, j4, j1
-l105:
+l106:
 jldi j12, 576
 jsub j12, j4, j12
-jjn j12, l104
-l106:
+jjn j12, l105
+l107:
 jldi j12, 60
-jst j12, j2, 1944
+jst j12, j2, 1984
 jldi j12, 640
-jst j12, j2, 1952
+jst j12, j2, 1992
 jldi j12, 576
-jst j12, j2, 1960
-jst j1, j2, 1968
+jst j12, j2, 2000
+jst j1, j2, 2008
 jldi j12, 1442
 jshi j12, 35438
-jst j12, j2, 1928
-jst j3, j2, 2376
-jst j4, j2, 2360
-jst j5, j2, 2384
-jst j6, j2, 2368
-jst j7, j2, 2336
-jst j8, j2, 2344
-jst j9, j2, 2328
-jst j10, j2, 2352
-jst j0, j2, 2312
-jst j15, j2, 2320
+jst j12, j2, 1968
+jst j3, j2, 2416
+jst j4, j2, 2400
+jst j5, j2, 2424
+jst j6, j2, 2408
+jst j7, j2, 2376
+jst j8, j2, 2384
+jst j9, j2, 2368
+jst j10, j2, 2392
+jst j0, j2, 2352
+jst j15, j2, 2360
 jcall f_caja
-jld j3, j2, 2376
-jld j4, j2, 2360
-jld j5, j2, 2384
-jld j6, j2, 2368
-jld j7, j2, 2336
-jld j8, j2, 2344
-jld j9, j2, 2328
-jld j10, j2, 2352
-jld j0, j2, 2312
-jld j15, j2, 2320
+jld j3, j2, 2416
+jld j4, j2, 2400
+jld j5, j2, 2424
+jld j6, j2, 2408
+jld j7, j2, 2376
+jld j8, j2, 2384
+jld j9, j2, 2368
+jld j10, j2, 2392
+jld j0, j2, 2352
+jld j15, j2, 2360
 jldi j4, 0
-jjmp l111
-l110:
+jjmp l112
+l111:
 jldi j12, 2
 jshi j12, 4712
 jldi j13, 24
@@ -1463,53 +1499,53 @@ jadd j3, j12, j13
 jld j13, j3, 0
 jldi j12, 576
 jmul j12, j13, j12
-jld j13, j2, 2400
+jld j13, j2, 2440
 jdiv j13, j12, j13
 jldi j12, 60
 jadd j6, j12, j13
 jld j13, j3, 8
-jst j13, j2, 2408
-jld j13, j2, 2408
-jjn j13, l113
-jst j6, j2, 1944
+jst j13, j2, 2448
+jld j13, j2, 2448
+jjn j13, l114
+jst j6, j2, 1984
 jldi j13, 556
-jst j13, j2, 1952
-jst j1, j2, 1960
+jst j13, j2, 1992
+jst j1, j2, 2000
 jldi j13, 84
-jst j13, j2, 1968
+jst j13, j2, 2008
 jldi j13, 1596
 jshi j13, 51455
-jst j13, j2, 1928
-jst j3, j2, 2376
-jst j4, j2, 2360
-jst j5, j2, 2384
-jst j6, j2, 2368
-jst j7, j2, 2336
-jst j8, j2, 2344
-jst j9, j2, 2328
-jst j10, j2, 2352
-jst j0, j2, 2312
-jst j15, j2, 2320
+jst j13, j2, 1968
+jst j3, j2, 2416
+jst j4, j2, 2400
+jst j5, j2, 2424
+jst j6, j2, 2408
+jst j7, j2, 2376
+jst j8, j2, 2384
+jst j9, j2, 2368
+jst j10, j2, 2392
+jst j0, j2, 2352
+jst j15, j2, 2360
 jcall f_caja
-jld j3, j2, 2376
-jld j4, j2, 2360
-jld j5, j2, 2384
-jld j6, j2, 2368
-jld j7, j2, 2336
-jld j8, j2, 2344
-jld j9, j2, 2328
-jld j10, j2, 2352
-jld j0, j2, 2312
-jld j15, j2, 2320
+jld j3, j2, 2416
+jld j4, j2, 2400
+jld j5, j2, 2424
+jld j6, j2, 2408
+jld j7, j2, 2376
+jld j8, j2, 2384
+jld j9, j2, 2368
+jld j10, j2, 2392
+jld j0, j2, 2352
+jld j15, j2, 2360
 jldi j13, 5
 jsub j13, j6, j13
-jst j13, j2, 1944
+jst j13, j2, 1984
 jldi j13, 644
-jst j13, j2, 1952
+jst j13, j2, 1992
 jldi j13, 1
 jshi j13, 6392
-jst j13, j2, 1928
-jld j13, j2, 2408
+jst j13, j2, 1968
+jld j13, j2, 2448
 jldi j12, 3
 jshl j12, j13, j12
 jldi j13, 1
@@ -1522,35 +1558,35 @@ jldi j12, 1
 jshi j12, 9848
 jadd j13, j12, j13
 jld j13, j13, 0
-jst j13, j2, 1768
-jst j3, j2, 2376
-jst j4, j2, 2360
-jst j5, j2, 2384
-jst j6, j2, 2368
-jst j7, j2, 2336
-jst j8, j2, 2344
-jst j9, j2, 2328
-jst j10, j2, 2352
-jst j0, j2, 2312
-jst j15, j2, 2320
+jst j13, j2, 1808
+jst j3, j2, 2416
+jst j4, j2, 2400
+jst j5, j2, 2424
+jst j6, j2, 2408
+jst j7, j2, 2376
+jst j8, j2, 2384
+jst j9, j2, 2368
+jst j10, j2, 2392
+jst j0, j2, 2352
+jst j15, j2, 2360
 jcall f_escribir
-jld j3, j2, 2376
-jld j4, j2, 2360
-jld j5, j2, 2384
-jld j6, j2, 2368
-jld j7, j2, 2336
-jld j8, j2, 2344
-jld j9, j2, 2328
-jld j10, j2, 2352
-jld j0, j2, 2312
-jld j15, j2, 2320
-l113:
+jld j3, j2, 2416
+jld j4, j2, 2400
+jld j5, j2, 2424
+jld j6, j2, 2408
+jld j7, j2, 2376
+jld j8, j2, 2384
+jld j9, j2, 2368
+jld j10, j2, 2392
+jld j0, j2, 2352
+jld j15, j2, 2360
+l114:
 jadd j4, j4, j1
-l111:
+l112:
 jld j13, j2, 1624
 jsub j13, j4, j13
-jjn j13, l110
-l112:
+jjn j13, l111
+l113:
 jret
 f_malla:
 jld j11, j2, 1592
@@ -1563,7 +1599,7 @@ jand j12, j11, j12
 jldi j11, 3
 jshl j11, j12, j11
 jld j11, j11, 6144
-jst j11, j2, 2416
+jst j11, j2, 2456
 jldi j10, 0
 jst j2, j2, 1680
 jst j2, j2, 1688
@@ -1571,8 +1607,8 @@ jld j11, j2, 1600
 jldi j12, 12
 jsar j12, j11, j12
 jst j12, j2, 1696
-jjmp l115
-l114:
+jjmp l116
+l115:
 jld j12, j2, 1568
 jldi j11, 9
 jshl j11, j10, j11
@@ -1595,7 +1631,7 @@ jldi j12, 9
 jshl j12, j11, j12
 jld j11, j2, 1568
 jadd j12, j11, j12
-jst j12, j2, 2456
+jst j12, j2, 2496
 jldi j12, 2
 jadd j12, j10, j12
 jldi j11, 31
@@ -1604,7 +1640,7 @@ jldi j12, 9
 jshl j12, j11, j12
 jld j11, j2, 1568
 jadd j12, j11, j12
-jst j12, j2, 2464
+jst j12, j2, 2504
 jldi j12, 2
 jsub j12, j10, j12
 jldi j11, 31
@@ -1613,16 +1649,16 @@ jldi j12, 9
 jshl j12, j11, j12
 jld j11, j2, 1568
 jadd j12, j11, j12
-jst j12, j2, 2472
+jst j12, j2, 2512
 jldi j3, 0
 jldi j12, 131
 jshi j12, 26368
 jldi j11, 9
 jshl j11, j10, j11
 jadd j11, j12, j11
-jst j11, j2, 2488
-jjmp l118
-l117:
+jst j11, j2, 2528
+jjmp l119
+l118:
 jldi j11, 8
 jadd j11, j3, j11
 jldi j12, 511
@@ -1641,7 +1677,7 @@ jadd j11, j6, j8
 jadd j12, j15, j3
 jld j12, j12, 0
 jadd j12, j11, j12
-jld j11, j2, 2456
+jld j11, j2, 2496
 jadd j11, j11, j3
 jld j11, j11, 0
 jadd j11, j12, j11
@@ -1661,11 +1697,11 @@ jand j12, j11, j12
 jadd j12, j9, j12
 jld j12, j12, 0
 jsub j12, j13, j12
-jld j13, j2, 2464
+jld j13, j2, 2504
 jadd j13, j13, j3
 jld j13, j13, 0
 jsub j13, j12, j13
-jld j12, j2, 2472
+jld j12, j2, 2512
 jadd j12, j12, j3
 jld j12, j12, 0
 jsub j12, j13, j12
@@ -1699,7 +1735,7 @@ jldi j13, 19
 jsar j8, j11, j13
 jadd j13, j15, j3
 jld j13, j13, 0
-jld j11, j2, 2456
+jld j11, j2, 2496
 jadd j11, j11, j3
 jld j11, j11, 0
 jsub j11, j13, j11
@@ -1725,7 +1761,7 @@ jshl j11, j13, j11
 jsub j11, j3, j11
 jldi j13, 511
 jand j13, j11, j13
-jld j11, j2, 2488
+jld j11, j2, 2528
 jadd j4, j11, j13
 jld j13, j4, 0
 jsub j13, j6, j13
@@ -1736,41 +1772,41 @@ jadd j11, j13, j11
 jst j11, j4, 0
 jldi j11, 8
 jadd j3, j3, j11
-l118:
+l119:
 jldi j11, 512
 jsub j11, j3, j11
-jjn j11, l117
-l119:
+jjn j11, l118
+l120:
 jadd j10, j10, j1
-l115:
+l116:
 jldi j11, 32
 jsub j11, j10, j11
-jjn j11, l114
-l116:
+jjn j11, l115
+l117:
 jldi j10, -8
-jst j2, j2, 2536
-jjmp l121
-l120:
+jst j2, j2, 2576
+jjmp l122
+l121:
 jldi j3, -8
-jjmp l124
-l123:
+jjmp l125
+l124:
 jld j11, j2, 1600
 jldi j13, 4095
 jand j13, j11, j13
 jldi j11, 12
 jshl j11, j3, j11
 jsub j4, j11, j13
-jjnn j4, l126
+jjnn j4, l127
 jsub j4, j2, j4
-l126:
+l127:
 jldi j13, 0
 jshi j13, 32768
 jsub j13, j4, j13
-jjnn j13, l127
+jjnn j13, l128
 jor j5, j10, j10
-jjnn j5, l128
+jjnn j5, l129
 jsub j5, j2, j5
-l128:
+l129:
 jldi j13, 5
 jsar j13, j4, j13
 jldi j11, 3
@@ -1805,10 +1841,10 @@ jld j11, j11, 0
 jldi j12, 20
 jsar j12, j11, j12
 jmul j12, j5, j12
-jld j11, j2, 2536
+jld j11, j2, 2576
 jadd j12, j11, j12
-jst j12, j2, 2536
-jld j12, j2, 2416
+jst j12, j2, 2576
+jld j12, j2, 2456
 jmul j12, j5, j12
 jldi j11, 20
 jsar j11, j12, j11
@@ -1821,25 +1857,25 @@ jadd j12, j11, j12
 jld j11, j2, 1576
 jadd j11, j11, j7
 jst j12, j11, 0
-l127:
+l128:
 jadd j3, j3, j1
-l124:
+l125:
 jldi j11, 9
 jsub j11, j3, j11
-jjn j11, l123
-l125:
+jjn j11, l124
+l126:
 jadd j10, j10, j1
-l121:
+l122:
 jldi j11, 9
 jsub j11, j10, j11
-jjn j11, l120
-l122:
-jld j11, j2, 2536
+jjn j11, l121
+l123:
+jld j11, j2, 2576
 jldi j12, 20
 jsar j12, j11, j12
-jst j12, j2, 2536
-jld j12, j2, 2536
-jld j11, j2, 2416
+jst j12, j2, 2576
+jld j12, j2, 2576
+jld j11, j2, 2456
 jmul j11, j12, j11
 jldi j12, 20
 jsar j12, j11, j12
@@ -1852,7 +1888,7 @@ jsar j11, j12, j11
 jldi j12, 3
 jshl j12, j11, j12
 jld j12, j12, 6144
-jld j11, j2, 2536
+jld j11, j2, 2576
 jmul j12, j11, j12
 jldi j11, 20
 jsar j11, j12, j11
@@ -1908,15 +1944,22 @@ f_mover:
 jst j2, j2, 1704
 jst j2, j2, 1712
 jldi j3, 8
-jjmp l130
-l129:
-jst j3, j2, 2544
-jcall f_malla
-jld j3, j2, 2544
-jsub j3, j3, j1
+jld j4, j2, 1600
+jjmp l131
 l130:
-jjnz j3, l129
+jst j3, j2, 2584
+jst j4, j2, 2592
+jst j5, j2, 2600
+jst j6, j2, 2608
+jcall f_malla
+jld j3, j2, 2584
+jld j4, j2, 2592
+jld j5, j2, 2600
+jld j6, j2, 2608
+jsub j3, j3, j1
 l131:
+jjnz j3, l130
+l132:
 jld j11, j2, 1704
 jldi j12, 8
 jshl j12, j11, j12
@@ -1940,22 +1983,96 @@ jst j11, j2, 1656
 jld j11, j2, 1608
 jadd j11, j11, j1
 jst j11, j2, 1608
+jld j11, j2, 1600
+jsub j4, j4, j11
+jjnn j4, l133
+jsub j4, j2, j4
+l133:
+jld j11, j2, 1552
+jjnz j11, l134
+jld j11, j2, 1608
+jldi j12, 60
+jdiv j12, j11, j12
+jldi j11, 60
+jmul j11, j12, j11
+jld j12, j2, 1608
+jsub j11, j12, j11
+jjnz j11, l134
+jldi j4, 1
+jshi j4, 0
+jshi j4, 0
+l134:
+jldi j11, 2
+jshi j11, 0
+jsub j11, j11, j4
+jjnn j11, l135
+jld j11, j2, 1648
+jldi j12, 8
+jsar j5, j11, j12
+jld j12, j2, 1656
+jldi j11, 8
+jsar j6, j12, j11
+jmul j11, j5, j5
+jmul j12, j6, j6
+jadd j12, j11, j12
+jst j12, j2, 1720
+jst j3, j2, 2584
+jst j4, j2, 2592
+jst j5, j2, 2600
+jst j6, j2, 2608
+jcall f_raiz
+jld j3, j2, 2584
+jld j4, j2, 2592
+jld j5, j2, 2600
+jld j6, j2, 2608
+jld j12, j2, 1560
+jst j12, j2, 1760
+jldi j12, 80
+jld j11, j2, 1728
+jmul j11, j12, j11
+jld j12, j2, 1728
+jldi j13, 32
+jshi j13, 0
+jadd j13, j12, j13
+jdiv j13, j11, j13
+jldi j11, 40
+jadd j13, j11, j13
+jst j13, j2, 1768
+jld j13, j2, 1664
+jldi j11, 63
+jmul j11, j13, j11
+jld j13, j2, 1672
+jadd j13, j13, j1
+jdiv j13, j11, j13
+jldi j11, 64
+jadd j13, j11, j13
+jst j13, j2, 1776
+jst j3, j2, 2584
+jst j4, j2, 2592
+jst j5, j2, 2600
+jst j6, j2, 2608
+jcall f_tocar
+jld j3, j2, 2584
+jld j4, j2, 2592
+jld j5, j2, 2600
+jld j6, j2, 2608
+l135:
 jret
 f_aguja:
 jldi j11, 60
-jst j11, j2, 1944
+jst j11, j2, 1984
 jldi j11, 576
-jst j11, j2, 1960
+jst j11, j2, 2000
 jldi j11, 18
-jst j11, j2, 1968
+jst j11, j2, 2008
 jld j11, j2, 1744
-jst j11, j2, 1952
+jst j11, j2, 1992
 jldi j11, 304
 jshi j11, 8216
-jst j11, j2, 1928
-jst j3, j2, 2552
+jst j11, j2, 1968
+jst j3, j2, 2616
 jcall f_caja
-jld j3, j2, 2552
+jld j3, j2, 2616
 jld j11, j2, 1736
 jldi j12, 288
 jmul j12, j11, j12
@@ -1963,67 +2080,67 @@ jldi j11, 10
 jsar j3, j12, j11
 jldi j11, 1596
 jshi j11, 51455
-jst j11, j2, 1928
-jjnn j3, l132
+jst j11, j2, 1968
+jjnn j3, l136
 jsub j3, j2, j3
 jldi j11, 348
 jsub j11, j11, j3
-jst j11, j2, 1944
+jst j11, j2, 1984
 jldi j11, 767
 jshi j11, 35926
-jst j11, j2, 1928
-jjmp l133
-l132:
+jst j11, j2, 1968
+jjmp l137
+l136:
 jldi j11, 348
-jst j11, j2, 1944
-l133:
-jst j3, j2, 1960
-jjz j3, l134
-jst j3, j2, 2552
+jst j11, j2, 1984
+l137:
+jst j3, j2, 2000
+jjz j3, l138
+jst j3, j2, 2616
 jcall f_caja
-jld j3, j2, 2552
-l134:
+jld j3, j2, 2616
+l138:
 jldi j11, 347
-jst j11, j2, 1944
+jst j11, j2, 1984
 jldi j11, 2
-jst j11, j2, 1960
+jst j11, j2, 2000
 jld j11, j2, 1744
 jldi j12, 4
 jsub j12, j11, j12
-jst j12, j2, 1952
+jst j12, j2, 1992
 jldi j12, 26
-jst j12, j2, 1968
+jst j12, j2, 2008
 jldi j12, 1726
 jshi j12, 57835
-jst j12, j2, 1928
-jst j3, j2, 2552
+jst j12, j2, 1968
+jst j3, j2, 2616
 jcall f_caja
-jld j3, j2, 2552
+jld j3, j2, 2616
 jret
 f_mapa:
 jldi j8, 0
 jldi j6, 1
 jldi j7, 131
 jshi j7, 26368
-jjmp l136
-l135:
+jjmp l140
+l139:
 jldi j11, 3
 jshl j11, j8, j11
 jadd j11, j7, j11
 jld j3, j11, 0
-jjnn j3, l138
+jjnn j3, l142
 jsub j3, j2, j3
-l138:
+l142:
 jsub j11, j6, j3
-jjnn j11, l139
+jjnn j11, l143
 jor j6, j3, j3
-l139:
+l143:
 jadd j8, j8, j1
-l136:
+l140:
 jldi j11, 2048
 jsub j11, j8, j11
-jjn j11, l135
-l137:
+jjn j11, l139
+l141:
 jld j11, j2, 1632
 jldi j12, 64
 jdiv j12, j11, j12
@@ -2032,16 +2149,16 @@ jsub j12, j11, j12
 jst j12, j2, 1632
 jld j12, j2, 1632
 jsub j12, j12, j6
-jjnn j12, l140
+jjnn j12, l144
 jst j6, j2, 1632
-l140:
+l144:
 jldi j8, 0
 jldi j12, 130
-jst j12, j2, 1952
+jst j12, j2, 1992
 jldi j12, 9
-jst j12, j2, 1960
+jst j12, j2, 2000
 jldi j12, 9
-jst j12, j2, 1968
+jst j12, j2, 2008
 jld j12, j2, 1632
 jldi j11, 15
 jdiv j11, j12, j11
@@ -2050,11 +2167,11 @@ jld j11, j2, 1600
 jldi j12, 12
 jsar j12, j11, j12
 jst j12, j2, 1696
-jjmp l142
-l141:
+jjmp l146
+l145:
 jldi j4, 0
 jldi j12, 60
-jst j12, j2, 1944
+jst j12, j2, 1984
 jldi j12, 131
 jshi j12, 26368
 jldi j11, 9
@@ -2065,8 +2182,8 @@ jshi j11, 42752
 jldi j12, 9
 jshl j12, j8, j12
 jadd j5, j11, j12
-jjmp l145
-l144:
+jjmp l149
+l148:
 jld j3, j5, 0
 jld j12, j2, 1696
 jsub j12, j4, j12
@@ -2092,46 +2209,46 @@ jldi j12, 1
 jshi j12, 6264
 jadd j11, j12, j11
 jld j11, j11, 0
-jst j11, j2, 1928
-jst j3, j2, 2584
-jst j4, j2, 2592
-jst j5, j2, 2600
-jst j6, j2, 2568
-jst j7, j2, 2576
-jst j8, j2, 2560
-jst j9, j2, 2608
-jst j10, j2, 2616
+jst j11, j2, 1968
+jst j3, j2, 2648
+jst j4, j2, 2656
+jst j5, j2, 2664
+jst j6, j2, 2632
+jst j7, j2, 2640
+jst j8, j2, 2624
+jst j9, j2, 2672
+jst j10, j2, 2680
 jcall f_caja
-jld j3, j2, 2584
-jld j4, j2, 2592
-jld j5, j2, 2600
-jld j6, j2, 2568
-jld j7, j2, 2576
-jld j8, j2, 2560
-jld j9, j2, 2608
-jld j10, j2, 2616
-jld j11, j2, 1944
+jld j3, j2, 2648
+jld j4, j2, 2656
+jld j5, j2, 2664
+jld j6, j2, 2632
+jld j7, j2, 2640
+jld j8, j2, 2624
+jld j9, j2, 2672
+jld j10, j2, 2680
+jld j11, j2, 1984
 jldi j12, 9
 jadd j12, j11, j12
-jst j12, j2, 1944
+jst j12, j2, 1984
 jldi j12, 8
 jadd j5, j5, j12
 jadd j4, j4, j1
-l145:
+l149:
 jldi j12, 64
 jsub j12, j4, j12
-jjn j12, l144
-l146:
-jld j12, j2, 1952
+jjn j12, l148
+l150:
+jld j12, j2, 1992
 jldi j11, 9
 jadd j11, j12, j11
-jst j11, j2, 1952
+jst j11, j2, 1992
 jadd j8, j8, j1
-l142:
+l146:
 jldi j11, 32
 jsub j11, j8, j11
-jjn j11, l141
-l143:
+jjn j11, l145
+l147:
 jldi j11, 9
 jld j12, j2, 1696
 jmul j12, j11, j12
@@ -2139,33 +2256,33 @@ jldi j11, 60
 jadd j12, j11, j12
 jldi j11, 2
 jadd j11, j12, j11
-jst j11, j2, 1944
+jst j11, j2, 1984
 jldi j11, 276
-jst j11, j2, 1952
+jst j11, j2, 1992
 jldi j11, 5
-jst j11, j2, 1960
+jst j11, j2, 2000
 jldi j11, 5
-jst j11, j2, 1968
+jst j11, j2, 2008
 jldi j11, 1726
 jshi j11, 57835
-jst j11, j2, 1928
-jst j3, j2, 2584
-jst j4, j2, 2592
-jst j5, j2, 2600
-jst j6, j2, 2568
-jst j7, j2, 2576
-jst j8, j2, 2560
-jst j9, j2, 2608
-jst j10, j2, 2616
+jst j11, j2, 1968
+jst j3, j2, 2648
+jst j4, j2, 2656
+jst j5, j2, 2664
+jst j6, j2, 2632
+jst j7, j2, 2640
+jst j8, j2, 2624
+jst j9, j2, 2672
+jst j10, j2, 2680
 jcall f_caja
-jld j3, j2, 2584
-jld j4, j2, 2592
-jld j5, j2, 2600
-jld j6, j2, 2568
-jld j7, j2, 2576
-jld j8, j2, 2560
-jld j9, j2, 2608
-jld j10, j2, 2616
+jld j3, j2, 2648
+jld j4, j2, 2656
+jld j5, j2, 2664
+jld j6, j2, 2632
+jld j7, j2, 2640
+jld j8, j2, 2624
+jld j9, j2, 2672
+jld j10, j2, 2680
 jld j11, j2, 1648
 jldi j12, 8
 jsar j9, j11, j12
@@ -2176,51 +2293,51 @@ jmul j11, j9, j9
 jmul j12, j10, j10
 jadd j12, j11, j12
 jst j12, j2, 1720
-jst j3, j2, 2584
-jst j4, j2, 2592
-jst j5, j2, 2600
-jst j6, j2, 2568
-jst j7, j2, 2576
-jst j8, j2, 2560
-jst j9, j2, 2608
-jst j10, j2, 2616
+jst j3, j2, 2648
+jst j4, j2, 2656
+jst j5, j2, 2664
+jst j6, j2, 2632
+jst j7, j2, 2640
+jst j8, j2, 2624
+jst j9, j2, 2672
+jst j10, j2, 2680
 jcall f_raiz
-jld j3, j2, 2584
-jld j4, j2, 2592
-jld j5, j2, 2600
-jld j6, j2, 2568
-jld j7, j2, 2576
-jld j8, j2, 2560
-jld j9, j2, 2608
-jld j10, j2, 2616
+jld j3, j2, 2648
+jld j4, j2, 2656
+jld j5, j2, 2664
+jld j6, j2, 2632
+jld j7, j2, 2640
+jld j8, j2, 2624
+jld j9, j2, 2672
+jld j10, j2, 2680
 jst j2, j2, 1736
 jldi j12, 494
 jst j12, j2, 1744
 jld j12, j2, 1728
-jjz j12, l147
+jjz j12, l151
 jldi j12, 10
 jshl j12, j9, j12
 jld j11, j2, 1728
 jdiv j11, j12, j11
 jst j11, j2, 1736
-l147:
-jst j3, j2, 2584
-jst j4, j2, 2592
-jst j5, j2, 2600
-jst j6, j2, 2568
-jst j7, j2, 2576
-jst j8, j2, 2560
-jst j9, j2, 2608
-jst j10, j2, 2616
+l151:
+jst j3, j2, 2648
+jst j4, j2, 2656
+jst j5, j2, 2664
+jst j6, j2, 2632
+jst j7, j2, 2640
+jst j8, j2, 2624
+jst j9, j2, 2672
+jst j10, j2, 2680
 jcall f_aguja
-jld j3, j2, 2584
-jld j4, j2, 2592
-jld j5, j2, 2600
-jld j6, j2, 2568
-jld j7, j2, 2576
-jld j8, j2, 2560
-jld j9, j2, 2608
-jld j10, j2, 2616
+jld j3, j2, 2648
+jld j4, j2, 2656
+jld j5, j2, 2664
+jld j6, j2, 2632
+jld j7, j2, 2640
+jld j8, j2, 2624
+jld j9, j2, 2672
+jld j10, j2, 2680
 jld j11, j2, 1664
 jldi j12, 10
 jshl j12, j11, j12
@@ -2230,23 +2347,23 @@ jdiv j11, j12, j11
 jst j11, j2, 1736
 jldi j11, 574
 jst j11, j2, 1744
-jst j3, j2, 2584
-jst j4, j2, 2592
-jst j5, j2, 2600
-jst j6, j2, 2568
-jst j7, j2, 2576
-jst j8, j2, 2560
-jst j9, j2, 2608
-jst j10, j2, 2616
+jst j3, j2, 2648
+jst j4, j2, 2656
+jst j5, j2, 2664
+jst j6, j2, 2632
+jst j7, j2, 2640
+jst j8, j2, 2624
+jst j9, j2, 2672
+jst j10, j2, 2680
 jcall f_aguja
-jld j3, j2, 2584
-jld j4, j2, 2592
-jld j5, j2, 2600
-jld j6, j2, 2568
-jld j7, j2, 2576
-jld j8, j2, 2560
-jld j9, j2, 2608
-jld j10, j2, 2616
+jld j3, j2, 2648
+jld j4, j2, 2656
+jld j5, j2, 2664
+jld j6, j2, 2632
+jld j7, j2, 2640
+jld j8, j2, 2624
+jld j9, j2, 2672
+jld j10, j2, 2680
 jret
 f_tablero:
 jld j11, j2, 1544
@@ -2263,32 +2380,32 @@ jldi j12, 1
 jshi j12, 28696
 jadd j11, j12, j11
 jld j6, j11, 8
-jjmp l149
-l148:
+jjmp l153
+l152:
 jldi j11, 1
 jshi j11, 6392
-jst j11, j2, 1928
+jst j11, j2, 1968
 jld j11, j3, 0
-jst j11, j2, 1768
+jst j11, j2, 1808
 jld j11, j3, 8
-jst j11, j2, 1944
+jst j11, j2, 1984
 jld j11, j3, 16
-jst j11, j2, 1952
-jst j3, j2, 2624
-jst j4, j2, 2648
-jst j5, j2, 2640
-jst j6, j2, 2632
+jst j11, j2, 1992
+jst j3, j2, 2688
+jst j4, j2, 2712
+jst j5, j2, 2704
+jst j6, j2, 2696
 jcall f_escribir
-jld j3, j2, 2624
-jld j4, j2, 2648
-jld j5, j2, 2640
-jld j6, j2, 2632
+jld j3, j2, 2688
+jld j4, j2, 2712
+jld j5, j2, 2704
+jld j6, j2, 2696
 jldi j11, 24
 jadd j3, j3, j11
 jsub j6, j6, j1
-l149:
-jjnz j6, l148
-l150:
+l153:
+jjnz j6, l152
+l154:
 jld j11, j2, 1560
 jldi j12, 3
 jshl j12, j11, j12
@@ -2297,438 +2414,484 @@ jshi j11, 27896
 jadd j12, j11, j12
 jld j3, j12, 0
 jld j12, j2, 1544
-jjz j12, l151
+jjz j12, l155
 jldi j3, 318
-l151:
+l155:
 jldi j12, 704
-jst j12, j2, 1944
+jst j12, j2, 1984
 jldi j12, 648
-jst j12, j2, 1952
+jst j12, j2, 1992
 jldi j12, 290
-jst j12, j2, 1960
+jst j12, j2, 2000
 jldi j12, 8
-jst j12, j2, 1968
+jst j12, j2, 2008
 jldi j12, 304
 jshi j12, 8216
-jst j12, j2, 1928
-jst j3, j2, 2624
-jst j4, j2, 2648
-jst j5, j2, 2640
-jst j6, j2, 2632
+jst j12, j2, 1968
+jst j3, j2, 2688
+jst j4, j2, 2712
+jst j5, j2, 2704
+jst j6, j2, 2696
 jcall f_caja
-jld j3, j2, 2624
-jld j4, j2, 2648
-jld j5, j2, 2640
-jld j6, j2, 2632
+jld j3, j2, 2688
+jld j4, j2, 2712
+jld j5, j2, 2704
+jld j6, j2, 2696
 jldi j12, 290
 jld j11, j2, 1608
 jmul j11, j12, j11
 jdiv j11, j11, j3
-jst j11, j2, 1960
+jst j11, j2, 2000
 jldi j11, 1596
 jshi j11, 51455
-jst j11, j2, 1928
+jst j11, j2, 1968
 jldi j11, 290
-jld j12, j2, 1960
+jld j12, j2, 2000
 jsub j12, j11, j12
-jjnn j12, l152
+jjnn j12, l156
 jldi j12, 290
-jst j12, j2, 1960
-l152:
-jld j12, j2, 1960
-jjz j12, l153
-jst j3, j2, 2624
-jst j4, j2, 2648
-jst j5, j2, 2640
-jst j6, j2, 2632
+jst j12, j2, 2000
+l156:
+jld j12, j2, 2000
+jjz j12, l157
+jst j3, j2, 2688
+jst j4, j2, 2712
+jst j5, j2, 2704
+jst j6, j2, 2696
 jcall f_caja
-jld j3, j2, 2624
-jld j4, j2, 2648
-jld j5, j2, 2640
-jld j6, j2, 2632
-l153:
+jld j3, j2, 2688
+jld j4, j2, 2712
+jld j5, j2, 2704
+jld j6, j2, 2696
+l157:
 jldi j12, 1
 jshi j12, 6648
-jst j12, j2, 1920
+jst j12, j2, 1960
 jldi j6, 35
-jjmp l155
-l154:
-jld j12, j2, 1920
+jjmp l159
+l158:
+jld j12, j2, 1960
 jld j3, j12, 32
-jld j12, j2, 1920
+jld j12, j2, 1960
 jld j5, j12, 40
 jldi j4, 0
 jldi j12, 2
 jsub j12, j3, j12
-jjnz j12, l157
-jld j12, j2, 1800
-jjz j12, l157
-jldi j4, 1
-l157:
-jldi j12, 3
-jsub j12, j3, j12
-jjnz j12, l158
-jld j12, j2, 1544
-jsub j12, j5, j12
-jjnz j12, l158
-jldi j4, 1
-l158:
-jldi j12, 4
-jsub j12, j3, j12
-jjnz j12, l159
-jld j12, j2, 1552
-jsub j12, j5, j12
-jjnz j12, l159
-jld j12, j2, 1544
-jjz j12, l159
-jldi j4, 1
-l159:
-jldi j12, 5
-jsub j12, j3, j12
-jjnz j12, l160
-jld j12, j2, 1752
-jsub j12, j5, j12
-jjnz j12, l160
-jldi j4, 1
-l160:
-jldi j12, 6
-jsub j12, j3, j12
 jjnz j12, l161
-jld j12, j2, 1560
-jsub j12, j5, j12
-jjnz j12, l161
+jld j12, j2, 1840
+jjz j12, l161
 jldi j4, 1
 l161:
-jld j12, j2, 1920
-jld j12, j12, 0
-jst j12, j2, 1944
-jld j12, j2, 1920
-jld j12, j12, 8
-jst j12, j2, 1952
-jld j12, j2, 1920
-jld j12, j12, 16
-jst j12, j2, 1960
-jld j12, j2, 1920
-jld j12, j12, 24
-jst j12, j2, 1968
-jldi j12, 304
-jshi j12, 8216
-jst j12, j2, 1928
-jjz j4, l162
-jldi j12, 1596
-jshi j12, 51455
-jst j12, j2, 1928
+jldi j12, 3
+jsub j12, j3, j12
+jjnz j12, l162
+jld j12, j2, 1544
+jsub j12, j5, j12
+jjnz j12, l162
+jldi j4, 1
 l162:
-jst j3, j2, 2624
-jst j4, j2, 2648
-jst j5, j2, 2640
-jst j6, j2, 2632
-jcall f_caja
-jld j3, j2, 2624
-jld j4, j2, 2648
-jld j5, j2, 2640
-jld j6, j2, 2632
-jldi j12, 1
-jshi j12, 6392
-jst j12, j2, 1928
-jldi j12, 6
+jldi j12, 4
 jsub j12, j3, j12
 jjnz j12, l163
+jld j12, j2, 1552
+jsub j12, j5, j12
+jjnz j12, l163
+jld j12, j2, 1544
+jjz j12, l163
+jldi j4, 1
+l163:
+jldi j12, 5
+jsub j12, j3, j12
+jjnz j12, l164
+jld j12, j2, 1752
+jsub j12, j5, j12
+jjnz j12, l164
+jldi j4, 1
+l164:
+jldi j12, 6
+jsub j12, j3, j12
+jjnz j12, l165
+jld j12, j2, 1560
+jsub j12, j5, j12
+jjnz j12, l165
+jldi j4, 1
+l165:
+jld j12, j2, 1960
+jld j12, j12, 0
+jst j12, j2, 1984
+jld j12, j2, 1960
+jld j12, j12, 8
+jst j12, j2, 1992
+jld j12, j2, 1960
+jld j12, j12, 16
+jst j12, j2, 2000
+jld j12, j2, 1960
+jld j12, j12, 24
+jst j12, j2, 2008
+jldi j12, 304
+jshi j12, 8216
+jst j12, j2, 1968
+jjz j4, l166
+jldi j12, 1596
+jshi j12, 51455
+jst j12, j2, 1968
+l166:
+jst j3, j2, 2688
+jst j4, j2, 2712
+jst j5, j2, 2704
+jst j6, j2, 2696
+jcall f_caja
+jld j3, j2, 2688
+jld j4, j2, 2712
+jld j5, j2, 2704
+jld j6, j2, 2696
+jldi j12, 1
+jshi j12, 6392
+jst j12, j2, 1968
+jldi j12, 6
+jsub j12, j3, j12
+jjnz j12, l167
 jldi j12, 19
 jshi j12, 9010
 jsar j12, j12, j5
 jand j12, j12, j1
-jjz j12, l163
-jjnz j4, l163
-jld j12, j2, 1952
+jjz j12, l167
+jjnz j4, l167
+jld j12, j2, 1992
 jldi j11, 25
 jadd j11, j12, j11
-jst j11, j2, 1952
+jst j11, j2, 1992
 jldi j11, 3
-jst j11, j2, 1968
+jst j11, j2, 2008
 jldi j11, 767
 jshi j11, 35926
-jst j11, j2, 1928
-jst j3, j2, 2624
-jst j4, j2, 2648
-jst j5, j2, 2640
-jst j6, j2, 2632
+jst j11, j2, 1968
+jst j3, j2, 2688
+jst j4, j2, 2712
+jst j5, j2, 2704
+jst j6, j2, 2696
 jcall f_caja
-jld j3, j2, 2624
-jld j4, j2, 2648
-jld j5, j2, 2640
-jld j6, j2, 2632
+jld j3, j2, 2688
+jld j4, j2, 2712
+jld j5, j2, 2704
+jld j6, j2, 2696
 jldi j11, 1
 jshi j11, 6392
-jst j11, j2, 1928
-l163:
-jjz j4, l164
+jst j11, j2, 1968
+l167:
+jjz j4, l168
 jldi j11, 1
 jshi j11, 6520
-jst j11, j2, 1928
-l164:
-jld j11, j2, 1920
+jst j11, j2, 1968
+l168:
+jld j11, j2, 1960
 jld j11, j11, 56
-jst j11, j2, 1944
-jld j11, j2, 1920
+jst j11, j2, 1984
+jld j11, j2, 1960
 jld j11, j11, 64
-jst j11, j2, 1952
-jld j11, j2, 1920
+jst j11, j2, 1992
+jld j11, j2, 1960
 jld j11, j11, 48
-jst j11, j2, 1768
-jst j3, j2, 2624
-jst j4, j2, 2648
-jst j5, j2, 2640
-jst j6, j2, 2632
+jst j11, j2, 1808
+jst j3, j2, 2688
+jst j4, j2, 2712
+jst j5, j2, 2704
+jst j6, j2, 2696
 jcall f_escribir
-jld j3, j2, 2624
-jld j4, j2, 2648
-jld j5, j2, 2640
-jld j6, j2, 2632
-jld j11, j2, 1920
+jld j3, j2, 2688
+jld j4, j2, 2712
+jld j5, j2, 2704
+jld j6, j2, 2696
+jld j11, j2, 1960
 jldi j12, 80
 jadd j12, j11, j12
-jst j12, j2, 1920
+jst j12, j2, 1960
 jsub j6, j6, j1
-l155:
-jjnz j6, l154
-l156:
+l159:
+jjnz j6, l158
+l160:
 jldi j12, 1
 jshi j12, 6392
-jst j12, j2, 1928
+jst j12, j2, 1968
 jldi j12, 14
-jst j12, j2, 1944
+jst j12, j2, 1984
 jldi j12, 52
-jst j12, j2, 1952
+jst j12, j2, 1992
 jldi j12, 19
 jshi j12, 9010
 jld j11, j2, 1560
 jsar j11, j12, j11
 jand j6, j11, j1
 jld j11, j2, 1544
-jjz j11, l165
+jjz j11, l169
 jldi j6, 2
-l165:
+l169:
 jldi j11, 1
 jshi j11, 10056
 jldi j12, 3
 jshl j12, j6, j12
 jadd j12, j11, j12
 jld j12, j12, 0
-jst j12, j2, 1768
-jst j3, j2, 2624
-jst j4, j2, 2648
-jst j5, j2, 2640
-jst j6, j2, 2632
+jst j12, j2, 1808
+jst j3, j2, 2688
+jst j4, j2, 2712
+jst j5, j2, 2704
+jst j6, j2, 2696
 jcall f_escribir
-jld j3, j2, 2624
-jld j4, j2, 2648
-jld j5, j2, 2640
-jld j6, j2, 2632
+jld j3, j2, 2688
+jld j4, j2, 2712
+jld j5, j2, 2704
+jld j6, j2, 2696
 jret
 f_pintar:
 jld j11, j2, 1544
-jjz j11, l166
+jjz j11, l170
 jcall f_mapa
-jjmp l167
-l166:
+jjmp l171
+l170:
 jcall f_lomas
-l167:
+l171:
 jcall f_tablero
 jcall f_empacar
-jld j11, j2, 1808
+jld j11, j2, 1848
 jadd j11, j11, j1
-jst j11, j2, 1808
-jst j2, j2, 1832
+jst j11, j2, 1848
+jst j2, j2, 1872
 jret
 f_tocar:
+jld j11, j2, 1792
+jadd j11, j11, j1
+jst j11, j2, 1792
 jld j11, j2, 1752
-jjz j11, l168
+jjz j11, l172
 jldi j11, 24
-jld j12, j2, 1560
+jld j12, j2, 1760
 jmul j12, j11, j12
 jldi j11, 1
 jshi j11, 14136
-jadd j3, j11, j12
-jldi j12, 44
-jst j12, j2, 1760
-jst j2, j2, 1776
-jldi j12, 3008
-jst j12, j2, 1768
-jst j3, j2, 2656
-jcall f_pedido
-jld j3, j2, 2656
-jld j12, j3, 8
-jldi j11, 8
-jshl j11, j12, j11
-jldi j12, 224
-jor j11, j12, j11
-jst j11, j2, 1768
-jst j3, j2, 2656
-jcall f_pedido
-jld j3, j2, 2656
-jld j11, j3, 0
-jldi j12, 8
-jshl j12, j11, j12
-jldi j11, 144
+jadd j4, j11, j12
+jld j12, j2, 1784
+jadd j12, j12, j1
+jldi j11, 7
+jand j11, j12, j11
+jst j11, j2, 1784
+jld j3, j2, 1784
+jldi j11, 44
+jst j11, j2, 1800
+jst j2, j2, 1816
+jldi j11, 192
+jor j11, j11, j3
+jldi j12, 2816
 jor j12, j11, j12
-jldi j11, 100
-jshi j11, 0
-jor j11, j12, j11
-jst j11, j2, 1768
-jst j3, j2, 2656
+jst j12, j2, 1808
+jst j3, j2, 2728
+jst j4, j2, 2720
 jcall f_pedido
-jld j3, j2, 2656
-l168:
+jld j3, j2, 2728
+jld j4, j2, 2720
+jldi j12, 176
+jor j12, j12, j3
+jldi j11, 2560
+jor j11, j12, j11
+jld j12, j2, 1776
+jldi j13, 16
+jshl j13, j12, j13
+jor j13, j11, j13
+jst j13, j2, 1808
+jst j3, j2, 2728
+jst j4, j2, 2720
+jcall f_pedido
+jld j3, j2, 2728
+jld j4, j2, 2720
+jld j13, j4, 8
+jldi j11, 8
+jshl j11, j13, j11
+jldi j13, 224
+jor j13, j13, j3
+jor j11, j13, j11
+jst j11, j2, 1808
+jst j3, j2, 2728
+jst j4, j2, 2720
+jcall f_pedido
+jld j3, j2, 2728
+jld j4, j2, 2720
+jld j11, j4, 0
+jldi j13, 8
+jshl j13, j11, j13
+jldi j11, 144
+jor j11, j11, j3
+jor j13, j11, j13
+jld j11, j2, 1768
+jldi j12, 16
+jshl j12, j11, j12
+jor j12, j13, j12
+jst j12, j2, 1808
+jst j3, j2, 2728
+jst j4, j2, 2720
+jcall f_pedido
+jld j3, j2, 2728
+jld j4, j2, 2720
+l172:
+jret
+f_gritar:
+jld j11, j2, 1560
+jst j11, j2, 1760
+jldi j11, 120
+jst j11, j2, 1768
+jldi j11, 64
+jst j11, j2, 1776
+jcall f_tocar
 jret
 f_boton:
-jld j11, j2, 1888
+jld j11, j2, 1928
 jsub j11, j11, j1
-jjnz j11, l169
+jjnz j11, l173
 jcall f_empezar
-jcall f_tocar
-l169:
-jld j11, j2, 1888
+jcall f_gritar
+l173:
+jld j11, j2, 1928
 jldi j12, 2
 jsub j12, j11, j12
-jjnz j12, l170
-jld j12, j2, 1800
+jjnz j12, l174
+jld j12, j2, 1840
 jxor j12, j12, j1
-jst j12, j2, 1800
-l170:
-jld j12, j2, 1888
+jst j12, j2, 1840
+l174:
+jld j12, j2, 1928
 jldi j11, 3
 jsub j11, j12, j11
-jjnz j11, l171
-jld j11, j2, 1896
+jjnz j11, l175
+jld j11, j2, 1936
 jst j11, j2, 1544
 jcall f_empezar
-l171:
-jld j11, j2, 1888
+jcall f_gritar
+l175:
+jld j11, j2, 1928
 jldi j12, 4
 jsub j12, j11, j12
-jjnz j12, l172
-jld j12, j2, 1896
+jjnz j12, l176
+jld j12, j2, 1936
 jst j12, j2, 1552
 jst j1, j2, 1544
 jcall f_empezar
-l172:
-jld j12, j2, 1888
+jcall f_gritar
+l176:
+jld j12, j2, 1928
 jldi j11, 5
 jsub j11, j12, j11
-jjnz j11, l173
-jld j11, j2, 1896
+jjnz j11, l177
+jld j11, j2, 1936
 jst j11, j2, 1752
-l173:
-jld j11, j2, 1888
+l177:
+jld j11, j2, 1928
 jldi j12, 6
 jsub j12, j11, j12
-jjnz j12, l174
-jld j12, j2, 1896
+jjnz j12, l178
+jld j12, j2, 1936
 jst j12, j2, 1560
 jcall f_empezar
-jcall f_tocar
-l174:
-jld j12, j2, 1888
+jcall f_gritar
+l178:
+jld j12, j2, 1928
 jldi j11, 2
 jsub j11, j12, j11
-jjz j11, l175
-jld j11, j2, 1888
+jjz j11, l179
+jld j11, j2, 1928
 jldi j12, 5
 jsub j12, j11, j12
-jjz j12, l175
-jst j2, j2, 1800
-l175:
-jst j1, j2, 1832
+jjz j12, l179
+jst j2, j2, 1840
+l179:
+jst j1, j2, 1872
 jldi j12, 33
-jst j12, j2, 1824
+jst j12, j2, 1864
 jret
 f_evento:
-jld j11, j2, 1888
+jld j11, j2, 1928
 jldi j12, 5
 jsub j12, j11, j12
-jjnz j12, l176
-jst j2, j2, 1936
-l176:
-jld j12, j2, 1888
+jjnz j12, l180
+jst j2, j2, 1976
+l180:
+jld j12, j2, 1928
 jldi j11, 2
 jsub j11, j12, j11
-jjnz j11, l177
+jjnz j11, l181
 jldi j4, 35
 jldi j3, 1
 jshi j3, 6648
-jjmp l179
-l178:
-jld j11, j2, 1896
+jjmp l183
+l182:
+jld j11, j2, 1936
 jld j12, j3, 0
 jsub j12, j11, j12
-jjn j12, l181
-jld j12, j2, 1896
+jjn j12, l185
+jld j12, j2, 1936
 jld j11, j3, 0
 jld j13, j3, 16
 jadd j13, j11, j13
 jsub j13, j12, j13
-jjnn j13, l181
-jld j13, j2, 1904
+jjnn j13, l185
+jld j13, j2, 1944
 jld j12, j3, 8
 jsub j12, j13, j12
-jjn j12, l181
-jld j12, j2, 1904
+jjn j12, l185
+jld j12, j2, 1944
 jld j13, j3, 8
 jld j11, j3, 24
 jadd j11, j13, j11
 jsub j11, j12, j11
-jjnn j11, l181
+jjnn j11, l185
 jld j11, j3, 32
-jst j11, j2, 1888
+jst j11, j2, 1928
 jld j11, j3, 40
-jst j11, j2, 1896
-jst j3, j2, 2672
-jst j4, j2, 2664
+jst j11, j2, 1936
+jst j3, j2, 2744
+jst j4, j2, 2736
 jcall f_boton
-jld j3, j2, 2672
-jld j4, j2, 2664
+jld j3, j2, 2744
+jld j4, j2, 2736
 jldi j4, 1
-l181:
+l185:
 jldi j11, 80
 jadd j3, j3, j11
 jsub j4, j4, j1
-l179:
-jjnz j4, l178
-l180:
-jjmp l182
-l177:
-jld j11, j2, 1888
+l183:
+jjnz j4, l182
+l184:
+jjmp l186
+l181:
+jld j11, j2, 1928
 jldi j12, 4
 jsub j12, j11, j12
-jjnz j12, l183
-jld j12, j2, 1912
+jjnz j12, l187
+jld j12, j2, 1952
 jldi j11, 32
 jsub j11, j12, j11
-jjnz j11, l184
+jjnz j11, l188
 jldi j11, 2
-jst j11, j2, 1888
-jst j3, j2, 2672
-jst j4, j2, 2664
+jst j11, j2, 1928
+jst j3, j2, 2744
+jst j4, j2, 2736
 jcall f_boton
-jld j3, j2, 2672
-jld j4, j2, 2664
-jjmp l185
-l184:
-jld j11, j2, 1912
+jld j3, j2, 2744
+jld j4, j2, 2736
+jjmp l189
+l188:
+jld j11, j2, 1952
 jldi j12, 13
 jsub j12, j11, j12
-jjnz j12, l186
-jst j1, j2, 1888
-jst j3, j2, 2672
-jst j4, j2, 2664
+jjnz j12, l190
+jst j1, j2, 1928
+jst j3, j2, 2744
+jst j4, j2, 2736
 jcall f_boton
-jld j3, j2, 2672
-jld j4, j2, 2664
+jld j3, j2, 2744
+jld j4, j2, 2736
+l190:
+l189:
+l187:
 l186:
-l185:
-l183:
-l182:
 jret
 f_todo:
 jldi j11, 2
@@ -2737,71 +2900,72 @@ jldi j11, 614
 jst j11, j2, 1552
 jst j1, j2, 1752
 jldi j11, 33
-jst j11, j2, 1824
-jst j1, j2, 1936
+jst j11, j2, 1864
+jst j1, j2, 1976
 jldi j11, 1
 jshi j11, 10104
-jst j11, j2, 1816
+jst j11, j2, 1856
 jcall f_empezar
 jcall f_pintar
 jldi j11, 43
-jst j11, j2, 1760
+jst j11, j2, 1800
 jldi j11, 1024
-jst j11, j2, 1768
+jst j11, j2, 1808
 jldi j11, 73
-jst j11, j2, 1776
+jst j11, j2, 1816
 jcall f_pedido
-jjmp l188
-l187:
-jcall f_esperar
-jld j11, j2, 1936
-jjz j11, l190
-jld j11, j2, 1800
-jjnz j11, l191
-jld j11, j2, 1792
-jjz j11, l191
-jld j11, j2, 1544
-jjz j11, l192
-jcall f_mover
-jjmp l193
-l192:
-jcall f_oir
-l193:
+jcall f_gritar
+jjmp l192
 l191:
-jcall f_pintar
-l190:
-jld j11, j2, 1536
+jcall f_esperar
+jld j11, j2, 1976
 jjz j11, l194
-jld j11, j2, 1808
+jld j11, j2, 1840
+jjnz j11, l195
+jld j11, j2, 1832
+jjz j11, l195
+jld j11, j2, 1544
+jjz j11, l196
+jcall f_mover
+jjmp l197
+l196:
+jcall f_oir
+l197:
+l195:
+jcall f_pintar
+l194:
+jld j11, j2, 1536
+jjz j11, l198
+jld j11, j2, 1848
 jld j12, j2, 1536
 jsub j12, j11, j12
-jjn j12, l194
-jst j2, j2, 1936
-l194:
-l188:
-jld j12, j2, 1936
-jjnz j12, l187
-l189:
+jjn j12, l198
+jst j2, j2, 1976
+l198:
+l192:
+jld j12, j2, 1976
+jjnz j12, l191
+l193:
 jld j12, j2, 1536
-jjz j12, l195
-jst j1, j2, 1760
-jst j2, j2, 1768
+jjz j12, l199
+jst j1, j2, 1800
+jst j2, j2, 1808
 jldi j12, 2
 jshi j12, 16808
-jst j12, j2, 1776
+jst j12, j2, 1816
 jcall f_pedido
 jldi j12, 126
 jshi j12, 0
-jst j12, j2, 1768
+jst j12, j2, 1808
 jldi j12, 5
 jshi j12, 59136
-jst j12, j2, 1776
+jst j12, j2, 1816
 jcall f_pedido
 jldi j12, 91
 jshi j12, 62976
-jst j12, j2, 1768
-jld j12, j2, 1880
-jst j12, j2, 1776
+jst j12, j2, 1808
+jld j12, j2, 1920
+jst j12, j2, 1816
 jcall f_pedido
-l195:
+l199:
 jret

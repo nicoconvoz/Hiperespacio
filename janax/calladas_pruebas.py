@@ -50,12 +50,12 @@ def uno(n):
         u, w, s = ecos(z, c); F = lambda a: r(v(a), e.LARGO*e.FILAS).reshape(e.FILAS, e.LARGO); malas = int((u != F('ahora')).sum() + (w != F('antes')).sum() + (s != q(e.OYE, 2*c).reshape(c, 2)).sum()); bien = malas == 0
         L = e.ventana(z); t = np.array([math.hypot(*s[max(0, i-L+1):i+1].sum(0)) for i in range(c)]); y = q(e.FUERZA, c); bien &= np.abs(t-y).max() <= 1; hay = [a for a in e.HAY if a < z]; m = q(e.MARCA, 3*v('marcas')).reshape(-1, 3) if v('marcas') else np.zeros((0, 3), int)
         dice = [round(float(x[2])/64, 2) for x in m]; vistas = [e.HAY[i] for i in range(e.FILAS) if v('delatadas') >> i & 1]; lejos = max([abs(x-e.HAY[int(i)]) for x, i in zip(dice, m[:, 1])], default=0); bien &= lejos <= .52 and (z > 7 or z in e.HAY or c < e.dura(z) or vistas == hay)
-        s = f"nota {z}, {c} cuadros; celdas distintas {malas}; los ecos dicen {dice}; delatadas {vistas} de {hay}; queda en la torre {100*y[min(c-1, e.grito(z)*2)]/y.max():.2f} %"
+        bien &= v('sones') == 2 + len(m) or n in ('vaiven', 'pausa'); s = f"nota {z}, {c} cuadros; sonidos {v('sones')}; celdas distintas {malas}; los ecos dicen {dice}; delatadas {vistas} de {hay}; queda en la torre {100*y[min(c-1, e.grito(z)*2)]/y.max():.2f} %"
     else:
         vel = v('vel'); u, w, fl, fi, fq, jt, et = fuente(z, vel, c); F = lambda a: r(v(a), 2048).reshape(32, 64); malas = int((u != F('ahora')).sum() + (w != F('antes')).sum() + (fl != r(e.FLUJO, 2048).reshape(32, 64)).sum() + sum(a != v(b) for a, b in ((fi, 'fi'), (fq, 'fq'), (jt, 'jt'), (et, 'et2'))))
-        h = complex(v('fi'), v('fq'))/2**30; bien = malas == 0; T = malla(z, vel/2048)
+        pos = np.arange(c+1)*8*vel; vueltas = int((np.diff(pos // 262144) != 0).sum()) if vel else c//60; dio = v('sones')-3; h = complex(v('fi'), v('fq'))/2**30; bien = malas == 0 and abs(dio-vueltas) <= 1; T = malla(z, vel/2048)
         if c > e.ASIENTA: bien &= abs(h-T) < .03*abs(T)+.005
-        s = f"nota {z}, velocidad {vel/2048:+.2f}, {c} cuadros; celdas distintas {malas}; responde {h.real:+.3f} {h.imag:+.3f}i, sumando modos {T.real:+.3f} {T.imag:+.3f}i; giro {v('jt')/v('et2'):+.3f}"
+        s = f"nota {z}, velocidad {vel/2048:+.2f}, {c} cuadros; vueltas {vueltas}, sonidos {dio}; celdas distintas {malas}; responde {h.real:+.3f} {h.imag:+.3f}i, sumando modos {T.real:+.3f} {T.imag:+.3f}i; giro {v('jt')/v('et2'):+.3f}"
     i = o.find(b'NUBE\x03', base+e.POZO+e.CUARTO-e.RED); T = e.W*e.H; m = np.unpackbits(np.frombuffer(o, 'u1', T//8, i+28), bitorder='little').astype(bool); im = np.zeros((T, 3), 'u1'); im[m] = np.frombuffer(o, 'u1', 3*int(m.sum()), i+28+T//8).reshape(-1, 3); e.g.Image.fromarray(im.reshape(e.H, e.W, 3)).save(f'{S}/c_{n}.png')
     return bien, f"{n}: {s}: {'EXACTO' if bien else 'DISTINTO'}"
 if __name__ == '__main__':

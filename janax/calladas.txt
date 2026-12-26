@@ -57,8 +57,9 @@ def oir():                                     # how strong is what is heard; an
                 if x < i and Q[NOTA + (k << 3)] < nota: i = x; e = k
                 k += 1
             if e >= 0 and delatadas >> e & 1: e = -1
-            if e >= 0: Q[MARCA + 24*marcas] = c; Q[MARCA + 24*marcas + 8] = e; Q[MARCA + 24*marcas + 16] = q; marcas += 1
-            if e >= 0: delatadas = delatadas | 1 << e
+            if e >= 0: Q[MARCA + 24*marcas] = c; Q[MARCA + 24*marcas + 8] = e; Q[MARCA + 24*marcas + 16] = q; marcas += 1; delatadas = delatadas | 1 << e; son = Q[NOTA + (e << 3)]; fuerte = 110; lado = 64
+            if e == 0: son = nota              # the 0 has no pitch: that echo repeats the shout
+            if e >= 0: tocar()
     cuadro += 1
     if cuadro >= Q[FIN + (nota << 3)]: giros = 0
 
@@ -127,10 +128,13 @@ def malla():                                   # one instant of the net; on the 
     s = s >> 20; si += s*c >> 20; sq -= s*Q[SENO + ((fase >> 19) << 3)] >> 20; jt += jj - jt >> 9; et2 += ee2 - et2 >> 9
     a = ahora; ahora = antes; antes = a; paso_n += 1; fase = fase + Q[RITMO2 + (nota << 3)] & VUELTA-1; pos = pos + vel & 262143
 
-def mover():
-    si = 0; sq = 0; i = 8
+def mover():                                   # and once a turn the note sounds: louder the more it answers, from the side the wave turns to
+    si = 0; sq = 0; i = 8; p = pos
     while i: malla(); i -= 1
-    fi += ((si << 8) - fi)//64; fq += ((sq << 8) - fq)//64; cuadro += 1
+    fi += ((si << 8) - fi)//64; fq += ((sq << 8) - fq)//64; cuadro += 1; p = p-pos
+    if p < 0: p = -p
+    if vel == 0 and cuadro - cuadro//60*60 == 0: p = VUELTA      # standing still, every two seconds
+    if p > 131072: x = fi >> 8; y = fq >> 8; ra = x*x + y*y; raiz(); son = nota; fuerte = 40 + 80*rb//(rb + 2097152); lado = 64 + (jt*63)//(et2+1); tocar()
 
 def aguja():                                   # a bar from the middle: agu, of 1024, to one side or the other
     bx = IZQ; bw = 576; bh = 18; by = agy; tinta = FONDO; caja(); a = agu*288 >> 10; tinta = ORO
@@ -190,16 +194,21 @@ def pintar():
     else: lomas()
     tablero(); empacar(); cuadros += 1; sucio = 0
 
-def tocar():                                   # the chosen note, aloud, at its exact pitch
-    if sonido: a = CLAVES + 24*nota; pk = 44; pb = 0; pa = 0xC0 | INSTRUMENTO << 8; pedido(); pa = 0xE0 | Q[a+8] << 8; pedido(); pa = 0x90 | Q[a] << 8 | 100 << 16; pedido()
+def tocar():                                   # the note son aloud, at its exact pitch, with this strength and from this side; each one on a channel of its own, so that it does not bend the last
+    sones += 1
+    if sonido:
+        a = CLAVES + 24*son; canal = canal+1 & 7; b = canal; pk = 44; pb = 0; pa = 0xC0 | b | INSTRUMENTO << 8; pedido(); pa = 0xB0 | b | 10 << 8 | lado << 16; pedido()
+        pa = 0xE0 | b | Q[a+8] << 8; pedido(); pa = 0x90 | b | Q[a] << 8 | fuerte << 16; pedido()
+
+def gritar(): son = nota; fuerte = 120; lado = 64; tocar()
 
 def boton():
-    if et == 1: empezar(); tocar()
+    if et == 1: empezar(); gritar()
     if et == 2: pausa = pausa ^ 1
-    if et == 3: vista = ex; empezar()
-    if et == 4: vel = ex; vista = 1; empezar()
+    if et == 3: vista = ex; empezar(); gritar()
+    if et == 4: vel = ex; vista = 1; empezar(); gritar()
     if et == 5: sonido = ex
-    if et == 6: nota = ex; empezar(); tocar()
+    if et == 6: nota = ex; empezar(); gritar()
     if et != 2 and et != 5: pausa = 0
     sucio = 1; resto = 33
 
@@ -216,7 +225,7 @@ def evento():                                  # et: 1 moved, 2 a button down, 3
 
 def todo():
     nota = 2; vel = 614; sonido = 1; resto = 33; vivo = 1; gui = GUION
-    empezar(); pintar(); pk = 43; pa = TIT; pb = LT; pedido()
+    empezar(); pintar(); pk = 43; pa = TIT; pb = LT; pedido(); gritar()
     while vivo:
         esperar()
         if vivo:
