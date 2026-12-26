@@ -1034,3 +1034,17 @@ movimiento se detenga.
 - Es geometría elemental, sin prioridad afirmada, y no muestra que existan otras dimensiones.
 
 **Reproducir:** abrir `vivo/geometria-en-movimiento.html`; `node --test vivo/` y `node vivo/medir.js`.
+
+### En Janax, y con tu propio dibujo
+
+![La geometría en movimiento, en la pantalla de Janax](geometria-en-movimiento.png)
+
+La misma idea corre dentro de Janax ([`janax/geometria.txt`](../janax/geometria.txt)). Nada está grabado: Janax gira la figura, busca cuáles de los
+4.000 puntos toca y los dibuja. Hay nueve botones de figura, entre ellos el cubo, la esfera y el teseracto. En el cuadro de arriba se dibuja la propia:
+Janax busca el centro del trazo, lleva la punta más lejana al borde y calcula la distancia de cada lugar al dibujo.
+
+**Control.** El motor de la página, escrito aparte y con otra aritmética, repite cada viaje paso por paso. En 17 viajes, con toques, teclas y tres
+dibujos a mano, los 4.000 puntos se encienden en el mismo paso, con una tolerancia de 0,006 del radio. En la ventana real usa 12,5 % de un núcleo
+mientras gira y nada en pausa.
+
+**Reproducir:** `python janax/geometria.py <carpeta>`, armar `janax/geometria.jsm` con Janax y correr `python janax/geometria_pruebas.py <carpeta> <janaxos.exe>`.

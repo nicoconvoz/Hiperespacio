@@ -50,7 +50,7 @@ function wire(f){
 }
 function group(id,items,now,pick,off){const g=$(id);g.replaceChildren(...items.map(([v,t])=>{const b=document.createElement('button');b.textContent=t;b.setAttribute('aria-pressed',v===now);b.disabled=!!off?.(v);b.onclick=()=>{pick(v);build();const k=[...$(id).children].find(x=>x.textContent===t);k?.focus()};return b}))}
 function menu(){
-  group('fig',Object.keys(outlines).map(k=>[k,NAMES[k]]),st.o,v=>st.o=v);group('cuerpo',[2,3,4].map(v=>[v,v==2?'2, plana':''+v]),st.k,v=>st.k=v,v=>v>st.n);
+  group('fig',[...Object.keys(outlines).map(k=>[k,NAMES[k]]),['cubo','Cubo'],['esfera','Esfera']],st.k==3&&st.o=='cuadrado'&&st.lift=='recto'?'cubo':st.k==3&&st.o=='disco'&&st.lift=='redondo'?'esfera':st.o,v=>{const s={cuadrado:['cuadrado',2,st.lift],cubo:['cuadrado',3,'recto'],disco:['disco',2,st.lift],esfera:['disco',3,'redondo']}[v]??[v,st.k,st.lift];[st.o,st.k,st.lift]=s;if(st.n<st.k){st.n=st.k;st.t=null}});group('cuerpo',[2,3,4].map(v=>[v,v==2?'2, plana':''+v]),st.k,v=>st.k=v,v=>v>st.n);
   group('sube',Object.entries(UP),st.k>2?st.lift:null,v=>st.lift=v,()=>st.k<3);group('lugar',[[2,'2, el plano'],[3,'3, el espacio'],[4,'4']],st.n,v=>{st.n=v;st.t=null});
   group('giros',Array.from({length:need+1},(_,i)=>[i,i==need?i+' (justos)':''+i]),st.t??need,v=>st.t=v==need?null:v);
 }
@@ -70,7 +70,7 @@ function draw(now){
   c.putImageData(img,0,0);const M=N.pose(w.fig,w.angles);c.lineWidth=1.8*D;c.lineJoin='round';c.strokeStyle='#fff3cf';c.beginPath();
   for(const L of edges)L.forEach((p,i)=>{const y=[0,0,0,1];for(let j=0;j<n;j++){let s=0;for(let k=0;k<n;k++)s+=M[k][j]*p[k];y[j]=s}const[t,u]=pr(...y);i?c.lineTo(t,u):c.moveTo(t,u)});c.stroke();
   const p=100*w.count/w.reach,full=w.count==w.reach,T=full?'100 %':(Math.min(99.9,Math.floor(p*10)/10)).toFixed(1).replace('.',',')+' %',d=w.turns;
-  const g=d==1?'1 giro':d+' giros',who=st.o=='cuadrado'&&(st.k==2||st.lift=='recto')?['Cuadrado','Cubo','Teseracto'][st.k-2]+'. ':'',S=T+'|'+who+(d<need?`Con ${g} no llena ${B[n]}: necesita ${need}.`:F.star?(d?`${g} a la vez ${d==1?'llena':'llenan'} ${B[n]}.`:`Ya es ${B[n]}: no necesita girar.`):`Tu figura no llega derecho del centro a la punta: usa ${g}${F.hole>.05?' y deja un hueco en el medio':''}.`);
+  const g=d==1?'1 giro':d+' giros',who=st.o=='cuadrado'&&(st.k==2||st.lift=='recto')?['Cuadrado','Cubo','Teseracto'][st.k-2]+'. ':'',S=T+'|'+who+(d<need?`Con ${g} no llena ${B[n]}: necesita ${need}.`:F.star?(d?`${g} ${d==1?'llena':'a la vez llenan'} ${B[n]}.`:`Ya es ${B[n]}: no necesita girar.`):`Tu figura no llega derecho del centro a la punta: usa ${g}${F.hole>.05?' y deja un hueco en el medio':''}.`);
   if(S!==shown){shown=S;const[x,y]=S.split('|');$('pct').textContent=x;if($('frase').textContent!==y)$('frase').textContent=y}
   // Asleep when nothing can change on screen: speed at zero and nothing fading.
   awake=pace()>0||w.fade>0;if(awake)requestAnimationFrame(draw);

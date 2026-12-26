@@ -19,6 +19,8 @@ funden. Hiperespacio la lleva once pisos más arriba y mide cada uno.
 > **Una cara entre dos espacios.** El cubo gira de XYZ a XYW en el plano ZW. Una cara queda anclada durante todo el movimiento y se conservan las 28 distancias entre los ocho vértices. Idea de Nicolás Astorga y geometría de Yui; el cuarto de vuelta viene de su otro laboratorio, [LAGA](https://github.com/nicoconvoz/LAGA).
 
 > **Cada dimensión pide un giro más.** Un cuadrado que gira llena su disco con un giro; el cubo llena su bola con dos y el teseracto con tres. Con menos, nunca. Idea de Nicolás Astorga, desde [LAGA](https://github.com/nicoconvoz/LAGA), tejida en Janax. [Verla y medirla](docs/HALLAZGOS.md#la-escalera-de-giros-idea-del-capitán-desde-laga).
+>
+> **La geometría en movimiento.** Todos esos giros a la vez, sin parar, con cualquier figura y también con la que dibujes: un cubo hace la hiperesfera con tres giros; una esfera, con uno. [Verla y medirla](docs/HALLAZGOS.md#la-geometría-en-movimiento-pregunta-del-capitán).
 
 > **El cielo de verdad.** La luz de la estrella WZ Sculptoris tiene al menos cuatro ritmos independientes, pronosticados para 2018 antes de mirar y encontrados allí, y otra vez en 2020. Dos ya se habían publicado en 1980. Son dimensiones de su comportamiento, no del espacio. También se escuchó el eco del Sol, donde el Siete no está, y el de un agujero negro, que no devolvió ninguno. [Ver las mediciones](cielo/README.md).
 

@@ -2,7 +2,7 @@
 // The place decides the turns: n - 1 fill the ball. A figure already round in m + 1 dimensions needs m fewer.
 (function (root) {
   'use strict';
-  const GRAIN = .04, SIDE = 257, REACH = 1.15, LIFTS = ['recto', 'punta', 'redondo'], MAX = 6;
+  const GRAIN = .04, SIDE = 257, REACH = 1.125, LIFTS = ['recto', 'punta', 'redondo'], MAX = 6;
   const ring = (n, f) => Array.from({ length: n }, (_, i) => f(i, i / n * 2 * Math.PI));
   const OUTLINES = {
     cuadrado: { pts: [[1, 1], [-1, 1], [-1, -1], [1, -1]] }, triangulo: { pts: ring(3, (i, a) => [Math.cos(a), Math.sin(a)]) },
@@ -39,8 +39,10 @@
     return g;
   }
   function far(g, x, y) {
-    const a = (x / REACH + 1) / 2 * (SIDE - 1), b = (y / REACH + 1) / 2 * (SIDE - 1), i = a | 0, j = b | 0; if (!(a >= 0 && b >= 0 && i < SIDE - 1 && j < SIDE - 1)) return 9;
-    const u = a - i, v = b - j, k = j * SIDE + i; return (g[k] * (1 - u) + g[k + 1] * u) * (1 - v) + (g[k + SIDE] * (1 - u) + g[k + SIDE + 1] * u) * v;
+    // beyond the net: as far as its border, and the rest of the way
+    const px = Math.max(-REACH, Math.min(REACH, x)), py = Math.max(-REACH, Math.min(REACH, y)), rest = Math.abs(x - px) + Math.abs(y - py);
+    const a = (px / REACH + 1) / 2 * (SIDE - 1), b = (py / REACH + 1) / 2 * (SIDE - 1), i = Math.min(SIDE - 2, a | 0), j = Math.min(SIDE - 2, b | 0);
+    const u = a - i, v = b - j, k = j * SIDE + i; return (g[k] * (1 - u) + g[k + 1] * u) * (1 - v) + (g[k + SIDE] * (1 - u) + g[k + SIDE + 1] * u) * v + rest;
   }
   // k dimensions of body: the drawing (2) and how it goes up into the others: straight, to a point or round.
   function figure(outline, k, lift, n) {

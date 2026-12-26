@@ -1,0 +1,398 @@
+# Geometry in motion, in the small language of tejedor.py. Lengths: UNO = 1. Turns: 2^32 = once around. Cosines: 2^20 = 1.
+
+def pedido():                                  # one request to Janax
+    Q[PEDIDOS] = 1; Q[PEDIDOS+8] = pk; Q[PEDIDOS+16] = pa; Q[PEDIDOS+24] = pb; sys(); pr = Q[PEDIDOS+32]
+
+def girar():                                   # turns gr rows at gm in the plane of the columns ga, gb
+    i = gang >> 19 & 8191; s = Q[SENO + (i << 3)]; c = Q[SENO + ((i+2048 & 8191) << 3)]; a = gm+ga; b = gm+gb; r = gr
+    while r:
+        x = Q[a]; y = Q[b]; Q[a] = c*x - s*y >> 20; Q[b] = s*x + c*y >> 20; a += 32; b += 32; r -= 1
+
+def postura():                                 # MM: the axes of the figure seen from the world, all its turns done
+    a = cfg; b = MM; i = 16
+    while i: Q[b] = Q[a]; a += 8; b += 8; i -= 1
+    a = cfg + 136
+    if not recta: a = cfg + 168
+    i = 0; gm = MM; gr = 4
+    while i < giros: x = Q[a + (i << 3)]; ga = x >> 8; gb = x & 255; gang = Q[ANG + (i << 3)]; girar(); i += 1
+
+def marcar():                                  # lights the points the figure passes over now
+    postura(); p = PTS + (n-2)*(32*NP); h = TOCADO; left = NP; hs = Q[LADOS+8]; ss = Q[LADOS]
+    if k == 4: ss = Q[LADOS+16]; hs = Q[LADOS+24]
+    while left:
+        if Q[h] == 0:
+            a = Q[p]; b = Q[p+8]; c = Q[p+16]; d = Q[p+24]
+            x2 = Q[MM+64]*a + Q[MM+72]*b + Q[MM+80]*c + Q[MM+88]*d >> 20; x3 = Q[MM+96]*a + Q[MM+104]*b + Q[MM+112]*c + Q[MM+120]*d >> 20; o = 0
+            if k < 4: o = x3*x3; x3 = 0
+            if k < 3: o = o + x2*x2; x2 = 0
+            if o <= GRANO2:
+                t = UNO; z = 0
+                if k > 2:
+                    if x2 < 0: x2 = -x2
+                    if x3 < 0: x3 = -x3
+                    if lift == 0:
+                        t = ss
+                        if x2 > hs+GRANO or x3 > hs+GRANO: t = 0
+                    elif lift == 1:
+                        t = UNO-x2-x3
+                        if t >= -GRANO: z = GRANO2
+                    else:
+                        t = UNO*UNO - x2*x2 - x3*x3
+                        if t > -2*GRANO*UNO: z = GRANO2
+                        if t > 0: t = Q[RAIZ + (t+32768 >> 16 << 3)]
+                if t > 16 or z:
+                    x = Q[MM]*a + Q[MM+8]*b + Q[MM+16]*c + Q[MM+24]*d >> 20; y = Q[MM+32]*a + Q[MM+40]*b + Q[MM+48]*c + Q[MM+56]*d >> 20
+                    if z and x*x + y*y <= z: Q[h] = pasos; luces += 1
+                    elif t > 16:
+                        if t != UNO: x = (x << 14)//t; y = (y << 14)//t
+                        x += MITAD; y += MITAD
+                        z = 0
+                        if x < 0: z = -x; x = 0
+                        if y < 0: z -= y; y = 0
+                        if x >= 2*MITAD: z += x-2*MITAD+1; x = 2*MITAD-1
+                        if y >= 2*MITAD: z += y-2*MITAD+1; y = 2*MITAD-1
+                        if z < UNO:            # beyond the net: as far as its border, and the rest of the way
+                            b = RED + ((y >> 8)*LADO + (x >> 8) << 3); x = x & 255; y = y & 255
+                            c = (Q[b]*(256-x) + Q[b+8]*x)*(256-y) + (Q[b+8*LADO]*(256-x) + Q[b+8*LADO+8]*x)*y >> 16
+                            if (c+z)*t <= GRANO*UNO: Q[h] = pasos; luces += 1
+        p += 32; h += 8; left -= 1
+
+def centrar():                                 # CRUDO -> DIB: centre of the smallest circle around it, the farthest tip to the right
+    x0 = 1 << 40; x1 = 0; y0 = x0; y1 = 0; i = 0; p = CRUDO
+    while i < m:
+        x = Q[p]; y = Q[p+8]
+        if x < x0: x0 = x
+        if x > x1: x1 = x
+        if y < y0: y0 = y
+        if y > y1: y1 = y
+        p += 16; i += 1
+    cx0 = x0+x1 << 7; cy0 = y0+y1 << 7; i = 1
+    while i < 4096:                            # a step towards the farthest one, each time shorter
+        lejos(); cx0 = cx0 + (tx0-cx0)//(i+1); cy0 = cy0 + (ty0-cy0)//(i+1); i += 1
+    lejos()
+    if r2 > 0:
+        x0 = tx0-cx0; y0 = cy0-ty0; i = 0; p = CRUDO; o = DIB; d = r2
+        while i <= m:
+            x = (Q[p] << 8) - cx0; y = cy0 - (Q[p+8] << 8); Q[o] = ((x*x0 + y*y0 >> 8) << 14)//(d >> 8); Q[o+8] = ((y*x0 - x*y0 >> 8) << 14)//(d >> 8)
+            p += 16; o += 16; i += 1
+
+def lejos():
+    x = cx0; y = cy0; d = 0; i = m; p = CRUDO; a = 0; b = 0
+    while i:
+        u = (Q[p] << 8) - x; v = (Q[p+8] << 8) - y; e = u*u + v*v
+        if e > d: d = e; a = u; b = v
+        p += 16; i -= 1
+    r2 = d; tx0 = x+a; ty0 = y+b
+
+def red():                                     # the signed distance from every node to the drawing; and whether the way to the tip is inside
+    i = m; p = DIB; s = SEG
+    while i:
+        x = Q[p]; y = Q[p+8]; u = Q[p+16]-x; v = Q[p+24]-y; Q[s] = x; Q[s+8] = y; Q[s+16] = u; Q[s+24] = v; Q[s+32] = u*u + v*v
+        p += 16; s += 40; i -= 1
+    ny = -MITAD; g = RED
+    while ny <= MITAD:
+        nx = -MITAD
+        while nx <= MITAD:
+            d = 1 << 40; w = 0; i = m; s = SEG
+            while i:
+                a = nx - Q[s]; b = ny - Q[s+8]; u = Q[s+16]; v = Q[s+24]
+                if (b ^ b-v) < 0 and (a*v - u*b ^ v) < 0: w = w ^ 1
+                c = a*u + b*v
+                if c > 0:
+                    e = Q[s+32]
+                    if c >= e: a -= u; b -= v
+                    else: c = (c << 14)//e; a -= c*u >> 14; b -= c*v >> 14
+                c = a*a + b*b
+                if c < d: d = c
+                s += 40; i -= 1
+            r = UNO
+            if d:
+                i = 0
+                while i < 24:
+                    e = r + d//r >> 1
+                    if e == r: break
+                    r = e; i += 1
+            else: r = 0
+            if w: r = -r
+            Q[g] = r; g += 8; nx += CELDA
+        ny += CELDA
+    recta = 1; g = RED + 8*(LADO*(LADO//2) + LADO//2); i = 0
+    while i <= 64:
+        if Q[g] > 98: recta = 0
+        g += 8; i += 1
+
+def figura():                                  # a new drawing, in CRUDO
+    Q[CRUDO + (m << 4)] = Q[CRUDO]; Q[CRUDO + (m << 4) + 8] = Q[CRUDO+8]; centrar(); red()
+
+def molde():                                   # one of the drawings that come with the program, or the last one made by hand
+    a = Q[MOLDES + (dib << 3)]; m = Q[a]; i = 2*m; b = CRUDO; a += 8
+    while i: Q[b] = Q[a]; a += 8; b += 8; i -= 1
+    figura()
+
+def empezar():                                 # counts again; the angles stay as they are
+    c = 0
+    if dib == 0: c = 1
+    if dib == 4: c = 2
+    cfg = MARCOS + 256*(((n-2)*9 + (k-2)*3 + lift)*3 + c); justos = Q[cfg+128]
+    if not recta: justos = Q[cfg+160]
+    giros = elegidos
+    if giros > justos: giros = justos
+    a = TOCADO; i = NP
+    while i: Q[a] = 0; a += 8; i -= 1
+    i = 0
+    while i < 6: Q[ANG0 + (i << 3)] = Q[ANG + (i << 3)]; i += 1
+    luces = 0; pasos = 1; sucio = 1; marcar()
+
+def avanzar():                                 # one step: no point of the figure moves more than a grain
+    i = 0
+    if giros:
+        a = PASO + 48*(giros-1)
+        while i < giros: Q[ANG + (i << 3)] = Q[ANG + (i << 3)] + Q[a + (i << 3)] & VUELTA-1; i += 1
+        pasos += 1
+        if luces < NP: marcar()
+
+def trazo():                                   # a line between two places in 256ths of a cell
+    x = tx0; y = ty0; u = tx1-x; v = ty1-y; i = u; e = v; c = tc
+    if i < 0: i = -i
+    if e < 0: e = -e
+    if e > i: i = e
+    i = (i >> 8) + 1; x = x << 8; y = y << 8; u = (u << 8)//i; v = (v << 8)//i
+    while i >= 0:
+        p = PINTURA + ((y >> 16)*W + (x >> 16) << 3)
+        if Q[p] < c: Q[p] = c
+        if Q[p+8] < c: Q[p+8] = c
+        if Q[p+8*W] < c: Q[p+8*W] = c
+        if Q[p+8*W+8] < c: Q[p+8*W+8] = c
+        x += u; y += v; i -= 1
+
+def vista():                                   # MA: how the world is seen; MW: how the figure is seen
+    i = 0
+    while i < 8: Q[MA + (i << 3)] = 0; i += 1
+    Q[MA] = 1 << 20; Q[MA+40] = 1 << 20; gm = MA; gr = 2
+    if n > 2: ga = 0; gb = 16; gang = yaw; girar(); ga = 8; gang = pitch; girar()
+    if n > 3: ga = 0; gb = 24; gang = wa; girar(); ga = 8; gang = wb; girar()
+    i = 0
+    while i < 2:
+        j = 0; a = MA + (i << 5)
+        while j < 4: b = MM + (j << 5); Q[MW + (i << 5) + (j << 3)] = Q[a]*Q[b] + Q[a+8]*Q[b+8] + Q[a+16]*Q[b+16] + Q[a+24]*Q[b+24] >> 20; j += 1
+        i += 1
+
+def puntos():
+    p = PTS + (n-2)*(32*NP); h = TOCADO; i = NP; z = pasos
+    while i:
+        a = Q[p]; b = Q[p+8]; c = Q[p+16]; d = Q[p+24]
+        x = C + ((Q[MA]*a + Q[MA+8]*b + Q[MA+16]*c + Q[MA+24]*d >> 20)*R >> 14); y = C - ((Q[MA+32]*a + Q[MA+40]*b + Q[MA+48]*c + Q[MA+56]*d >> 20)*R >> 14)
+        c = Q[h]
+        if c:
+            c = z-c >> vel
+            if c > 63: c = 63
+            c = Q[COLOR + (c << 3)]
+        else: c = OSCURO
+        a = PINTURA - 8*W - 8 + (y*W + x << 3); b = 4
+        while b:
+            if Q[a] < c: Q[a] = c
+            if Q[a+8] < c: Q[a+8] = c
+            if Q[a+16] < c: Q[a+16] = c
+            if Q[a+24] < c: Q[a+24] = c
+            a += 8*W; b -= 1
+        p += 32; h += 8; i -= 1
+
+def hilos():                                   # the figure: copies of its drawing, joined at some corners
+    f = 0
+    if k > 2: f = 1 + (k-3)*3 + lift
+    f = Q[FORMAS + (f << 3)]; j = 0; o = PROJ; q = f + 16
+    while j < Q[f]:
+        i = 0; p = DIB; c = Q[q+8]; d = Q[q+16]; s = C*256 + (Q[MW+16]*c + Q[MW+24]*d >> 20)*R*256//UNO; r = C*256 - (Q[MW+48]*c + Q[MW+56]*d >> 20)*R*256//UNO; t = Q[q]
+        while i <= m:
+            a = Q[p]*t >> 14; b = Q[p+8]*t >> 14; Q[o] = s + ((Q[MW]*a + Q[MW+8]*b >> 20)*R >> 6); Q[o+8] = r - ((Q[MW+32]*a + Q[MW+40]*b >> 20)*R >> 6)
+            p += 16; o += 16; i += 1
+        q += 24; j += 1
+    tc = HILO; j = Q[f]*(m+1) - 1; o = PROJ; i = m
+    while j > 0:
+        if i: tx0 = Q[o]; ty0 = Q[o+8]; tx1 = Q[o+16]; ty1 = Q[o+24]; trazo(); i -= 1
+        else: i = m
+        o += 16; j -= 1
+    j = 0; s = (m+11)//12
+    while j < Q[f+8]:
+        a = PROJ + (Q[q]*(m+1) << 4); b = PROJ + (Q[q+8]*(m+1) << 4); i = 0
+        while i < m: d = i << 4; tx0 = Q[a+d]; ty0 = Q[a+d+8]; tx1 = Q[b+d]; ty1 = Q[b+d+8]; trazo(); i += s
+        q += 16; j += 1
+    if m <= 10:                                # corners
+        i = Q[f]*(m+1); o = PROJ; tinta = PUNTA; bw = 7; bh = 7
+        while i: bx = (Q[o] >> 8) - 3; by = (Q[o+8] >> 8) - 3; caja(); o += 16; i -= 1
+
+def aro():
+    i = 0; tc = ARO; tx0 = C+R+4 << 8; ty0 = C << 8; r = R+4
+    while i < 96: i += 1; a = 8192*i//96; tx1 = (C << 8) + (Q[SENO + ((a+2048 & 8191) << 3)]*r >> 12); ty1 = (C << 8) + (Q[SENO + ((a & 8191) << 3)]*r >> 12); trazo(); tx0 = tx1; ty0 = ty1
+
+def caja():                                    # a filled box
+    a = PINTURA + (by*W + bx << 3); y = bh; c = tinta
+    while y:
+        x = bw; b = a
+        while x:
+            if Q[b] < c: Q[b] = c
+            b += 8; x -= 1
+        a += 8*W; y -= 1
+
+def escribir():                                # the letters at pa, from the cell (bx, by), with the shades at tinta
+    a = PINTURA + (by*W + bx << 3); p = pa; i = Q[p]; t = tinta; p += 8
+    while i: b = Q[p]; Q[a + (b >> 4 << 3)] = Q[t + ((b & 15) << 3)]; p += 8; i -= 1
+
+def cuentas():                                 # how much is covered, and with how many turns
+    x = luces*1000//NP; tinta = TINTA; by = 6; bx = 14; b = 1000
+    while b:
+        a = x//b
+        if x >= b or b == 1: pa = Q[ROTULOS + (a - a//10*10 << 3)]; escribir(); bx += 21
+        elif b == 10: pa = Q[ROTULOS]; escribir(); bx += 21
+        if b == 10: pa = Q[ROTULOS+80]; escribir(); bx += 10
+        b = b//10
+    bx += 8; pa = Q[ROTULOS+88]; escribir()
+    bx = 14; by = 52; pa = Q[ROTULOS + 96 + (giros << 3)]; escribir(); a = 0
+    if giros < justos: a = 1
+    elif not recta: a = 2
+    by = 74; pa = Q[ROTULOS + 96 + ((7 + 3*(n-2) + a) << 3)]; escribir()
+
+def prendido():                                # bc: whether the button fila is the one chosen
+    a = Q[fila+32]; b = Q[fila+40]; bc = 0
+    if a == 0:
+        b = QFORMA + (b << 5)
+        if Q[b] == dib:
+            if Q[b+24] == 0 or Q[b+8] == k and (k == 2 or Q[b+16] == lift): bc = 1
+    if a == 1 and b == k: bc = 1
+    if a == 2 and b == lift and k > 2: bc = 1
+    if a == 3 and b == n: bc = 1
+    if a == 4:
+        if b == elegidos: bc = 1
+    if a == 5 and b == 0 and pausa: bc = 1
+
+def tablero():
+    fila = BOTONES; i = NB
+    while i:
+        prendido(); bx = Q[fila]; by = Q[fila+8]; bw = Q[fila+16]; bh = Q[fila+24]; tinta = FONDO
+        if bc: tinta = ORO
+        caja(); tinta = TINTA
+        if bc: tinta = TINTA+128
+        bx = Q[fila+56]; by = Q[fila+64]; pa = Q[fila+48]; escribir(); fila += 80; i -= 1
+    a = ROTULOS + 224; i = NT
+    while i: tinta = TINTA; pa = Q[a]; bx = Q[a+8]; by = Q[a+16]; escribir(); a += 24; i -= 1
+    tinta = FONDO; bx = PX; by = PY; bw = PL; bh = PL; caja(); i = m; p = CRUDO; tc = ORO
+    if trazando: tc = BLANCO; i = mc-1
+    while i > 0: tx0 = PX*256 + (Q[p] << 4); ty0 = PY*256 + (Q[p+8] << 4); tx1 = PX*256 + (Q[p+16] << 4); ty1 = PY*256 + (Q[p+24] << 4); trazo(); p += 16; i -= 1
+
+def empacar():                                 # the picture as a cloud; every cell read is left empty for the next one
+    Q[SALIDA] = Q[CABEZA]; Q[SALIDA+8] = Q[CABEZA+8]; Q[SALIDA+16] = Q[CABEZA+16]; Q[SALIDA+24] = Q[CABEZA+24]
+    p = PINTURA; o = SALIDA + 28; b = o + W*H//8; i = W*H//8
+    while i:
+        d = 0; OCHO
+        B[o] = d; o += 1; p += 64; i -= 1
+    pk = 40; pa = SALIDA; pb = b - SALIDA; pedido(); ancho = pb
+    if pr < 0: fin()
+
+def pintar():
+    postura(); vista(); puntos(); aro(); hilos(); tablero(); cuentas(); empacar(); cuadros += 1; sucio = 0
+
+def boton():                                   # what the button (or key) a, b does
+    a = et; b = ex
+    if a == 0:
+        b = QFORMA + (b << 5)
+        a = 9
+        if Q[b] < 5 or Q[MIO]: dib = Q[b]; k = Q[b+8]; lift = Q[b+16]; molde(); a = 1; b = k
+    if a == 1:
+        k = b
+        if n < k: n = k
+        empezar()
+    if a == 2:
+        lift = b
+        if k == 2: k = 3
+        if n < k: n = k
+        empezar()
+    if a == 3:
+        n = b
+        if k > n: k = n
+        empezar()
+    if a == 4: elegidos = b; empezar()
+    if a == 5:
+        if b == 0: pausa = pausa ^ 1
+        if b == 1 and vel > 0: vel -= 1
+        if b == 2 and vel < 5: vel += 1
+    sucio = 1; resto = 33
+
+def anotar():                                  # one more corner of the drawing; if there is no room, every other one stays
+    x = (ex-PX << 4) + 8; y = (ey-PY << 4) + 8
+    if x < 16: x = 16
+    if y < 16: y = 16
+    if x > PL*16-32: x = PL*16-32
+    if y > PL*16-32: y = PL*16-32
+    p = CRUDO + (mc << 4); a = 1
+    if mc:
+        u = x - Q[p-16]; v = y - Q[p-8]
+        if u*u + v*v < sep*sep: a = 0
+    if a:
+        Q[p] = x; Q[p+8] = y; mc += 1; sucio = 1
+        if mc == MAXP:
+            i = 0
+            while i < MAXP//2: a = CRUDO + (i << 5); p = CRUDO + (i << 4); Q[p] = Q[a]; Q[p+8] = Q[a+8]; i += 1
+            mc = MAXP//2; sep = sep << 1
+
+def evento():                                  # et: 1 moved, 2 a button down, 3 up, 4 a key, 5 closed
+    if et == 5: vivo = 0
+    if et == 1:
+        if trazando:
+            if ex >= 0: anotar()
+        elif agarre and ex >= 0:
+            a = (ex-ux) << 22; b = (ey-uy) << 22; ux = ex; uy = ey; sucio = 1
+            if ee & 2: wa = wa+a & VUELTA-1; wb = wb+b & VUELTA-1
+            else: yaw = yaw-a & VUELTA-1; pitch = pitch-b & VUELTA-1
+    if et == 2 and trazando == 0:
+        if ex >= PX and ex < PX+PL and ey >= PY and ey < PY+PL: trazando = 1; mc = 0; sep = 48; anotar()
+        elif ex >= 0 and ex < 696: agarre = 1; ux = ex; uy = ey
+        else:
+            i = NB; a = BOTONES
+            while i:
+                if ex >= Q[a] and ex < Q[a]+Q[a+16] and ey >= Q[a+8] and ey < Q[a+8]+Q[a+24]: et = Q[a+32]; ex = Q[a+40]; boton(); i = 1
+                a += 80; i -= 1
+    elif et == 3:
+        agarre = 0
+        if trazando:
+            trazando = 0; sucio = 1; figurar()
+    elif et == 4:
+        if ee == 32: et = 5; ex = 0; boton()
+        elif ee == 37 or ee == 40: et = 5; ex = 1; boton()
+        elif ee == 39 or ee == 38: et = 5; ex = 2; boton()
+
+def figurar():                                 # the drawing is done; a mere dot is not one: the figure of before comes back
+    c = 0
+    if mc > 2: m = mc; cx0 = Q[CRUDO] << 8; cy0 = Q[CRUDO+8] << 8; lejos(); c = 1
+    if c and r2 >> 16 > 40000:
+        dib = 5; m = mc; Q[MIO] = m; i = 2*m; a = CRUDO; b = MIO+8
+        while i: Q[b] = Q[a]; a += 8; b += 8; i -= 1
+        figura(); empezar()
+    else: molde()
+
+def esperar():                                 # until the next picture is due, or for ever while nothing moves
+    while vivo:
+        if Q[gui] == cuadros:
+            et = Q[gui+8]; ex = Q[gui+16]; ey = Q[gui+24]; ee = Q[gui+32]; gui += 40; evento()
+        else:
+            pk = 41; pa = EV; pb = resto
+            if pausa or giros == 0: pb = -1
+            pedido(); resto = Q[PEDIDOS+24]
+            if pr < 0: vivo = 0
+            if pr == 0:
+                if pausa or giros == 0: vivo = 0
+                resto = 33; break
+            et = Q[EV]; ex = Q[EV+8]; ey = Q[EV+16]; ee = Q[EV+24]; evento()
+        if sucio and (pausa or giros == 0): break
+
+def todo():
+    dib = 0; k = 3; n = 4; elegidos = 9; vel = 1; resto = 33; vivo = 1; gui = GUION; yaw = 300 << 22; pitch = 80 << 22; wa = 0; wb = 0
+    pk = 43; pa = TIT; pb = LT; molde(); empezar(); pintar(); pk = 43; pa = TIT; pb = LT; pedido()
+    while vivo:
+        esperar()
+        if vivo:
+            if pausa == 0:
+                i = 1 << vel
+                while i: avanzar(); i -= 1
+            pintar()
+        if limite and cuadros >= limite: vivo = 0
+    if limite: pk = 1; pa = 0; pb = PTS; pedido(); pa = SALIDA; pb = ancho; pedido()
