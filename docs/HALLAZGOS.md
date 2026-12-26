@@ -1411,7 +1411,8 @@ sentido contrario. No falta ni sobra nada: en 150 vueltas el total cambia menos 
 | 6 | 52 % | 1,2 % | 52 %, en la 1 |
 | 10 | 13 % | 0,3 % | 13 %, en la 1 |
 
-Con tres pisos vuelve porque catorce veces cada nota da casi un número entero. Con más pisos los restos siguen todos ahí, repartidos.
+Con tres pisos vuelve porque catorce veces cada nota da casi un número entero. Sus notas tienen fórmula, cos(*w*π/2) = −2/9 y 1/9, y por eso nunca vuelve
+exacta aunque se acerque tanto como se quiera: está en [el informe para Yui](hormiga-para-yui.md). Con más pisos los restos siguen todos ahí, repartidos.
 
 **Alimentada, se queda quieta.** Si en cada vuelta pierde un décimo de la altura (número elegido, no medido) y recibe una hormiga nueva, llega a una forma que se repite, y lo que entra es igual a lo
 que sale. Si se le saca un bocado, en diez vueltas le falta la octava parte del daño, y en cuarenta casi nada. Sin comida, en cuarenta vueltas le queda 0,02 %. Con diez pisos la forma
