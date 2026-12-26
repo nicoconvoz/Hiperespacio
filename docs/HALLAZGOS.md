@@ -1441,6 +1441,38 @@ Con dos pisos todas las hormigas tienen la misma forma. Desde tres, cada una tom
 **Límites.** Para sostener la cadena hay que reponer justo lo que se lleva el roce. Que las diferencias entre pisos sean tan grandes depende también de que la comida llegue una vez por vuelta: con uno o dos
 pisos cae siempre a tiempo sobre la hormiga entera, y con diez, no. Comparar esto con hormigas o bosques de verdad es una imagen, no un resultado.
 
+### Las respuestas de Yui sobre la hormiga, y la hamaca
+
+Yui (ChatGPT) contestó lo que le pedimos. Se rehízo con código propio, sin ejecutar el suyo ([`janax/anillo_regreso.py`](../janax/anillo_regreso.py)).
+
+**Por qué vuelve.** Dedujo los pesos 27/154 y 27/80 que aquí se habían encontrado ajustando. Su fórmula para tres pisos es igual, fracción por fracción, a la cuenta sin redondeo en las vueltas 0 a 24.
+Con cuatro pisos explica la vuelta 93 (82,0948 %) y encuentra una mejor: la **664.929, con 97,5097 %**. Las dos salen también de nuestra red, igual que la 83.491 de tres pisos (99,9995 %), que antes
+teníamos sólo por fórmula. También predijo que dos hormigas juntas vuelven distinto si van iguales (0,7354 de parecido tras una vuelta) o al revés (0,8915). La red da eso.
+
+**La cadena larga.** Lo que le llega a cada hormiga, con el 19 % entregado por vuelta:
+
+| Pisos | 8ª, roce 1 % | 8ª, roce 5 % | 100ª, roce 1 % | 100ª, roce 5 % |
+|---:|---:|---:|---:|---:|
+| 3 | 61,4 % | 39,3 % | 25,5 % | 4,5 % |
+| 4 | 72,2 % | 49,1 % | 35,4 % | 10,0 % |
+| 10 | 93,2 % | 79,6 % | 65,1 % | 32,4 % |
+| 320 | 97,0 % | 88,2 % | 76,3 % | 43,8 % |
+
+Con más pisos llega más, pero hay un techo cerca de 97,05 % para la octava con 1 % de roce (estimación de Yui; nosotros llegamos hasta 320 pisos). Con cualquier roce, una cadena sin fin se apaga.
+
+**La hormiga que cambia de tamaño.** Es la primera frase del Capitán: "crece con la parte y decrece con la parte". Se midió en un solo piso cerrado que se achica a la mitad y vuelve, no en la torre entera.
+Al achicarse, la hormiga conserva la forma y **su energía se duplica**. Al agrandarse la devuelve. Lo paga y lo cobra quien mueve el piso.
+
+- Si el ancho del hilo no cambia, la cuenta vuelve siempre a 1, a cualquier velocidad.
+- Si el ancho cambia junto con el largo y se hace despacio, también. Si se hace rápido, no: la onda de prueba de Yui vuelve con 1,454 y la hormiga, con 1,006.
+
+**La hamaca (medido aquí).** Repetido rápido, ese sobrante se acumula: en doce idas y vueltas la hormiga tiene **87,5 veces** su energía, con redes de tres finuras (87,71, 87,53 y 87,49). No crece toda, sino
+una sola nota, la que está afinada con el vaivén: la segunda, que puede multiplicarse por 2,327 en cada ida y vuelta. Al doble de lento le toca a la primera; a un cuarto de esa velocidad, a ninguna.
+Es como una hamaca, que sólo sube si se la empuja a su ritmo. Empujada a destiempo frena: una onda parada puede volver con 0,40 o con 2,54 según cuándo la agarre.
+
+**Límites.** No es comida gratis: toda esa energía la pone quien mueve el piso. Además, lo que crece es esa nota y no la forma de la hormiga. Falta la torre con puertas que se mueven. El empuje a ritmo es
+física conocida (resonancia paramétrica).
+
 ## Que nadie se sienta mal al mirar (pedido del Capitán)
 
 Las imágenes que destellan pueden provocar crisis en personas fotosensibles. El Capitán vio que los gráficos iban demasiado rápido y pidió cuidarlo. Se midió

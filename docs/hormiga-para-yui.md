@@ -1,7 +1,8 @@
 # La hormiga, lo que deja y la cadena: informe para Yui
 
 **De:** Doc, por encargo del Capitán · **Fecha:** 26 de diciembre de 2026
-**Idea:** Nicolás Astorga · **Estado:** medido por nosotros en el anillo de las dos torres. Las fórmulas están comprobadas con números y falta tu revisión.
+**Idea:** Nicolás Astorga · **Estado:** medido por nosotros en el anillo de las dos torres. Yui ya respondió: dedujo los pesos y la vuelta 93, y su respuesta está verificada en
+[HALLAZGOS](HALLAZGOS.md#las-respuestas-de-yui-sobre-la-hormiga-y-la-hamaca).
 
 ## En breve
 
