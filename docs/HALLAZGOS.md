@@ -996,3 +996,41 @@ espacio llena una figura al girar.
 existan otras dimensiones. En la cuarta se ve la sombra de los puntos, no la bola.
 
 **Reproducir:** `janax/escalera.py` y `janax/escalera_control.py`.
+
+## La geometría en movimiento (pregunta del Capitán)
+
+> *"Si un cuadrado girando genera un disco, ¿qué movimientos necesita un cubo para generar una hiperesfera? Para cualquier figura, en tiempo
+> real, sin necesidad de parar y volver a empezar."* — Nicolás Astorga
+
+**El cubo necesita tres giros. Y no lo decide el cubo: lo decide el lugar.** Para llenar la bola de *n* dimensiones hacen falta *n* − 1 giros con
+cualquier figura cuyo centro llegue derecho hasta su punta más lejana: un cuadrado, una estrella o un dibujo a mano.
+
+**Lo redondo ahorra giros.** Si la figura ya contiene una bola entera de *m* + 1 dimensiones, hacen falta *m* menos. Un disco llena la esfera con
+un giro, y una esfera llena la hiperesfera con uno.
+
+**Todos los giros a la vez.** La [escalera](#la-escalera-de-giros-idea-del-capitán-desde-laga) hacía un giro, paraba y seguía con lo barrido. Aquí la
+misma figura hace todos sus giros juntos, a velocidades sin medida común, y nunca repite el camino. Se puede cambiar o dibujar la figura sin que el
+movimiento se detenga.
+
+| Figura | Dónde | Giros | Avance del giro más rápido para llenar el 99 % |
+|---|---|---:|---:|
+| Cuadrado | plano | 1 | 1,3 radianes |
+| Cubo | espacio | 2 | 15,7 |
+| Disco | espacio | 1 | 3,0 |
+| Esfera | cuarta dimensión | 1 | 3,0 |
+| Corazón redondeado | cuarta dimensión | 3 | 30,6 |
+| Teseracto | cuarta dimensión | 3 | 124,5 |
+| Cubo | cuarta dimensión | 3 | 306,6 |
+| Cubo, con un giro menos | espacio | 1 | nunca: se queda en 81 % |
+
+**Qué no dice.**
+
+- Un punto cuenta como tocado cuando la figura pasa a menos del 4 % del radio. Sin ese grosor, las puntas trazan una línea que se acerca a todo
+  el borde sin terminar nunca de cubrirlo.
+- Se mide con 4.000 puntos al azar. El argumento de los *n* − 1 giros no depende de ellos: siempre hay ángulos que llevan la figura a un punto
+  dado, y las pruebas los calculan para cada figura.
+- Si el centro no llega derecho a la punta, como en una letra C, la página usa todos los giros posibles y puede quedar un hueco. Ahí se mide, no se
+  demuestra.
+- Es geometría elemental, sin prioridad afirmada, y no muestra que existan otras dimensiones.
+
+**Reproducir:** abrir `vivo/geometria-en-movimiento.html`; `node --test vivo/` y `node vivo/medir.js`.

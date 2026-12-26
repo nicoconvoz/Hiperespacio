@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>La geometría en movimiento</title>
+<style>
+:root{--f:#0b0f16;--p:#131a25;--l:#263245;--t:#e6ebf2;--s:#93a1b5;--o:#ffc53d}
+*{box-sizing:border-box}html,body{margin:0;height:100%}body{background:var(--f);color:var(--t);font:15px/1.45 system-ui,sans-serif;display:flex}
+#vista{flex:1;min-width:0;position:relative}#lienzo{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}
+#dato{position:absolute;left:20px;top:16px;pointer-events:none}#pct{font-size:clamp(32px,5vw,54px);font-weight:650;font-variant-numeric:tabular-nums;line-height:1.05}#frase{color:var(--s);max-width:34em}
+aside{width:320px;padding:18px;background:var(--p);border-left:1px solid var(--l);overflow:auto}
+h1{font-size:19px;margin:0 0 4px}h2{font-size:14px;margin:18px 0 7px;font-weight:600}p{margin:0 0 8px;color:var(--s)}
+.g{display:flex;flex-wrap:wrap;gap:6px}button{font:inherit;color:var(--t);background:transparent;border:1px solid var(--l);border-radius:7px;padding:6px 11px;min-height:36px;cursor:pointer}
+button:hover{border-color:var(--s)}button[aria-pressed=true]{background:var(--o);border-color:var(--o);color:#17120a;font-weight:600}button:disabled{opacity:.35;cursor:default}:focus-visible{outline:2px solid var(--o);outline-offset:2px}
+#pad{width:100%;aspect-ratio:1;display:block;border:1px solid var(--l);border-radius:7px;touch-action:none;cursor:crosshair;background:var(--f)}input{width:100%;accent-color:var(--o)}
+@media(max-width:760px){body{flex-direction:column;height:auto}#vista{flex:none;height:62vh}aside{width:auto;border-left:0;border-top:1px solid var(--l)}#pad{max-width:320px}#dato{left:14px;top:10px;right:14px}}
+</style></head><body>
+<div id="vista"><canvas id="lienzo" aria-label="La figura girando dentro de la bola que va llenando"></canvas><div id="dato"><div id="pct">0 %</div><div id="frase"></div></div></div>
+<aside><h1>La geometría en movimiento</h1><p>La figura gira sin parar y pinta todo lo que toca. Cambiá lo que quieras: el movimiento sigue.</p>
+<h2>Figura</h2><div class="g" id="fig"></div>
+<h2>Dibujá la tuya</h2><canvas id="pad" width="560" height="560" aria-label="Lugar para dibujar una figura con el dedo o el mouse"></canvas>
+<h2>Dimensiones de la figura</h2><div class="g" id="cuerpo"></div>
+<h2>Cómo toma cuerpo</h2><div class="g" id="sube"></div>
+<h2>Dónde gira</h2><div class="g" id="lugar"></div>
+<h2>Giros a la vez</h2><div class="g" id="giros"></div>
+<h2><label for="vel">Velocidad</label></h2><input id="vel" type="range" min="0" max="100" value="45">
+<p style="margin-top:14px">Arrastrá la bola para mirarla de otro lado. En la cuarta dimensión se ve su sombra. Un punto cuenta como tocado cuando la figura pasa a menos del 4 % del radio.</p>
+<p>Idea de Nicolás Astorga.</p></aside>
+<script src="nucleo.js"></script>
+<script>
+const N=Nucleo,$=i=>document.getElementById(i),C=$('lienzo'),c=C.getContext('2d'),P=$('pad'),q=P.getContext('2d'),B={2:'el disco',3:'la esfera',4:'la hiperesfera'};
+const NAMES={cuadrado:'Cuadrado',triangulo:'Triángulo',estrella:'Estrella',corazon:'Corazón',disco:'Disco',mia:'La mía'},UP={recto:'Derecho',punta:'En punta',redondo:'Redondo'};
+const st={o:'cuadrado',k:3,lift:'recto',n:4,t:null},worlds={},outlines={...N.OUTLINES};let w,F,need,rx=-.45,ry=.6,edges=[],W,H,D,img;
+const pace=()=>{const v=+$('vel').value;return v?.3*(120**(v/100)):0};
+function build(){
+  const old=w;st.k=Math.min(st.k,st.n);w=worlds[st.n]??=N.world(st.n,st.n==2?5000:9000,7);if(old&&old!==w)w.angles.set(old.angles);
+  F=N.figure(outlines[st.o],st.k,st.lift,st.n);need=F.turns.length;if(st.t!==null&&st.t>=need)st.t=null;const before=w.fig&&old===w?w.hit.slice():null,was=w.time;
+  N.setFigure(w,F,st.t??need);w.old=before;w.fade=before?1:0;edges=wire(w.fig);menu();
+}
+// Lines of the figure in its own coordinates.
+function wire(f){
+  const L=[],n=f.n,z=f.k-2,p=f.pts,pt=(a,s,h)=>{const x=Array(n).fill(0);x[0]=a[0]*s;x[1]=a[1]*s;h.forEach((v,i)=>x[2+i]=v);return x},loop=(s,h)=>L.push([...p,p[0]].map(a=>pt(a,s,h)));
+  let tips=f.round?p.filter((_,i)=>i%12==0):p.filter((a,i)=>{const b=p[(i+p.length-1)%p.length],d=p[(i+1)%p.length],u=Math.atan2(a[1]-b[1],a[0]-b[0]),v=Math.atan2(d[1]-a[1],d[0]-a[0]);return Math.abs(Math.atan2(Math.sin(v-u),Math.cos(v-u)))>.45});
+  if(tips.length<3||tips.length>24)tips=p.filter((_,i)=>i%Math.ceil(p.length/10)==0);
+  if(!z){loop(1,[]);return L}
+  if(f.H){const c=[...Array(2**z)].map((_,b)=>[...Array(z)].map((_,i)=>b>>i&1?f.H:-f.H));c.forEach((h,b)=>{loop(1,h);for(let i=0;i<z;i++)if(!(b>>i&1))for(const a of tips)L.push([pt(a,1,h),pt(a,1,c[b|1<<i])])});return L}
+  loop(1,Array(z).fill(0));const e=(i,v)=>Array.from({length:z},(_,j)=>j==i?v:0),arc=[...Array(17)].map((_,i)=>(i/8-1)*Math.PI/2),R=f.lift=='redondo';
+  for(let i=0;i<z;i++)for(const a of tips)L.push(R?arc.map(t=>pt(a,Math.cos(t),e(i,Math.sin(t)))):[pt(a,0,e(i,-1)),a.length?pt(a,1,e(i,0)):0,pt(a,0,e(i,1))]);
+  if(R)for(const h of[-.6,.6])for(let i=0;i<z;i++)loop(.8,e(i,h));
+  if(z==2)if(R)L.push([...Array(33)].map((_,i)=>pt([0,0],0,[Math.cos(i*Math.PI/16),Math.sin(i*Math.PI/16)])));else L.push([[1,0],[0,1],[-1,0],[0,-1],[1,0]].map(h=>pt([0,0],0,h)));
+  return L;
+}
+function group(id,items,now,pick,off){const g=$(id);g.replaceChildren(...items.map(([v,t])=>{const b=document.createElement('button');b.textContent=t;b.setAttribute('aria-pressed',v===now);b.disabled=!!off?.(v);b.onclick=()=>{pick(v);build();const k=[...$(id).children].find(x=>x.textContent===t);k?.focus()};return b}))}
+function menu(){
+  group('fig',Object.keys(outlines).map(k=>[k,NAMES[k]]),st.o,v=>st.o=v);group('cuerpo',[2,3,4].map(v=>[v,v==2?'2, plana':''+v]),st.k,v=>st.k=v,v=>v>st.n);
+  group('sube',Object.entries(UP),st.k>2?st.lift:null,v=>st.lift=v,()=>st.k<3);group('lugar',[[2,'2, el plano'],[3,'3, el espacio'],[4,'4']],st.n,v=>{st.n=v;st.t=null});
+  group('giros',Array.from({length:need+1},(_,i)=>[i,i==need?i+' (justos)':''+i]),st.t??need,v=>st.t=v==need?null:v);
+}
+function size(){D=Math.min(devicePixelRatio||1,2);W=C.width=Math.round(C.clientWidth*D);H=C.height=Math.round(C.clientHeight*D);img=c.createImageData(W,H)}
+const RAMP=[[58,68,84],[255,224,130],[64,196,190],[82,140,240]];
+let frames=0,last=0,shown='';
+function draw(now){
+  const dt=Math.min(.05,(now-last)/1000||0);last=now;if(pace())N.advance(w,dt,pace());if(w.fade)w.fade=Math.max(0,w.fade-dt/1.2);
+  const n=w.n,px=new Uint32Array(img.data.buffer);px.fill(0xff160f0b);const R=Math.min(W,H)*(n==4?.40:.43),X=W/2,Y=H/2+(H>W?20*D:0),a=Math.cos(ry),b=Math.sin(ry),e=Math.cos(rx),f=Math.sin(rx),flat=n==2;
+  const pr=(x,y,z,v)=>{const s=n==4?1.6/(1.6+.35*(1-v)):1;x*=s;y*=s;z*=s;if(flat)return[X+x*R,Y-y*R,0];const u=a*x+b*z,t=a*z-b*x;return[X+u*R,Y-(e*y-f*t)*R,f*y+e*t]};
+  const s2=Math.max(1,Math.round(D*(n==2?2.6:2.5)));
+  for(let i=0,o=0;i<w.N;i++,o+=n){
+    const h=w.hit[i],[x,y,z]=pr(w.P[o],w.P[o+1],n>2?w.P[o+2]:0,n>3?w.P[o+3]:1);let k;
+    if(h){const g=(w.time-h)*pace()/3;k=g<.5?RAMP[1]:RAMP[1].map((v,j)=>{const m=Math.min(1,(g-.5)/2);return m<.5?v+(RAMP[2][j]-v)*m*2:RAMP[2][j]+(RAMP[3][j]-RAMP[2][j])*(m*2-1)})}else{k=RAMP[0];if(w.fade&&w.old?.[i])k=k.map((v,j)=>v+(RAMP[3][j]-v)*w.fade)}
+    const m=flat?1:.62+.38*z,v=0xff000000|(k[2]*m&255)<<16|(k[1]*m&255)<<8|k[0]*m&255,x0=x|0,y0=y|0;for(let j=0;j<s2;j++)for(let l=0;l<s2;l++)if(x0+l>=0&&x0+l<W&&y0+j>=0&&y0+j<H)px[(y0+j)*W+x0+l]=v;
+  }
+  c.putImageData(img,0,0);const M=N.pose(w.fig,w.angles);c.lineWidth=1.8*D;c.lineJoin='round';c.strokeStyle='#fff3cf';c.beginPath();
+  for(const L of edges)L.forEach((p,i)=>{const y=[0,0,0,1];for(let j=0;j<n;j++){let s=0;for(let k=0;k<n;k++)s+=M[k][j]*p[k];y[j]=s}const[t,u]=pr(...y);i?c.lineTo(t,u):c.moveTo(t,u)});c.stroke();
+  const p=100*w.count/w.reach,full=w.count==w.reach,T=full?'100 %':(Math.min(99.9,Math.floor(p*10)/10)).toFixed(1).replace('.',',')+' %',d=w.turns;
+  const g=d==1?'1 giro':d+' giros',who=st.o=='cuadrado'&&(st.k==2||st.lift=='recto')?['Cuadrado','Cubo','Teseracto'][st.k-2]+'. ':'',S=T+'|'+who+(d<need?`Con ${g} no llena ${B[n]}: necesita ${need}.`:F.star?(d?`${g} a la vez ${d==1?'llena':'llenan'} ${B[n]}.`:`Ya es ${B[n]}: no necesita girar.`):`Tu figura no llega derecho del centro a la punta: usa ${g}${F.hole>.05?' y deja un hueco en el medio':''}.`);
+  if(S!==shown){shown=S;const[x,y]=S.split('|');$('pct').textContent=x;if($('frase').textContent!==y)$('frase').textContent=y}
+  // Asleep when nothing can change on screen: speed at zero and nothing fading.
+  awake=pace()>0||w.fade>0;if(awake)requestAnimationFrame(draw);
+}
+let awake=true;const wake=()=>{if(!awake){awake=true;last=performance.now();requestAnimationFrame(draw)}};
+new ResizeObserver(()=>{size();wake()}).observe(C);$('vel').oninput=wake;document.querySelector('aside').addEventListener('click',wake);
+let hold=null;C.onpointerdown=v=>{hold=[v.clientX,v.clientY];C.setPointerCapture(v.pointerId)};C.onpointermove=v=>{if(!hold)return;ry+=(v.clientX-hold[0])*.008;rx=Math.max(-1.5,Math.min(1.5,rx-(v.clientY-hold[1])*.008));hold=[v.clientX,v.clientY];wake()};C.onpointerup=C.onpointercancel=()=>hold=null;
+let ink=null;function pad(){q.clearRect(0,0,560,560);q.lineWidth=5;q.lineJoin=q.lineCap='round';const l=ink??outlines.mia?.raw;if(!l){q.fillStyle='#93a1b5';q.font='26px system-ui';q.textAlign='center';q.fillText('Dibujá acá, de un solo trazo',280,288);return}q.strokeStyle='#ffc53d';q.beginPath();l.forEach((p,i)=>i?q.lineTo(...p):q.moveTo(...p));if(!ink)q.closePath();q.stroke()}
+const at=v=>{const r=P.getBoundingClientRect();return[(v.clientX-r.left)/r.width*560,(v.clientY-r.top)/r.height*560]};
+P.onpointerdown=v=>{ink=[at(v)];P.setPointerCapture(v.pointerId);pad()};
+P.onpointermove=v=>{if(!ink)return;const p=at(v),l=ink.at(-1);if(Math.hypot(p[0]-l[0],p[1]-l[1])>7){ink.push(p);pad();if(ink.length>8&&ink.length%6==0)mine()}};
+P.onpointerup=P.onpointercancel=()=>{if(ink?.length>5)mine();ink=null;pad();wake()};
+function mine(){const x=ink.map(p=>p[0]),y=ink.map(p=>p[1]);if(Math.max(...x)-Math.min(...x)<25||Math.max(...y)-Math.min(...y)<25)return;const s=Math.ceil(ink.length/140);outlines.mia={raw:[...ink],pts:ink.filter((_,i)=>i%s==0).map(p=>[p[0]/280-1,1-p[1]/280])};st.o='mia';build();wake()}
+size();build();pad();requestAnimationFrame(draw);
+</script></body></html>
