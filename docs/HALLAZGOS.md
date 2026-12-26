@@ -1252,6 +1252,48 @@ nunca, por más hilos que se agreguen, porque ninguna nota deja resto 2 o 3 al d
 **Límites.** Es una simulación de física de ondas conocida (guías de onda y resonancia), no una señal del universo. Que cuatro hilos iguales alcancen para
 todas las notas, sin límite, es el teorema de los cuatro cuadrados de Lagrange. Aquí sólo se escuchó hasta la 24, y no se afirma prioridad.
 
+### La torre empujada por algo que se mueve (idea del Capitán, modelo de Yui)
+
+El Capitán preguntó si las respuestas a favor, al revés y nula siguen ahí cuando la fuente se mueve. Yui lo resolvió en un modelo reducido de tres amplitudes,
+con el emisor girando por el primer hilo a velocidad *v* y escuchando en el mismo lugar. Aquí se rehizo con otro código, sin ejecutar el suyo
+([`janax/torre_movimiento.py`](../janax/torre_movimiento.py)), y se probó lo que dejó pendiente.
+
+**Lo de Yui se confirma.** En 17 casos la simulación coincide con su fórmula. El peor error baja de 0,0028 a 0,0007 y a 0,0002 al reducir el paso a la mitad dos
+veces, como pedía su ensayo. El movimiento parte una resonancia en dos, aparece un segundo silencio, y girar al revés deja la misma lectura. En un anillo de
+celdas, con ondas libres, la circulación se conserva: +1, −1 y 0, y en un caso intermedio de 0,80 varía 0,0002 con 128 celdas.
+
+**En la torre entera también vale, y con una regla general.** Cada nota de ritmo *E* con *n* vueltas en el primer hilo se parte en (*E* − *nv*)² y (*E* + *nv*)², con
+pesos (*E* ∓ *nv*)/2*E*. Si *v* es menor que 1 los dos pesos son positivos, porque *E* nunca es menor que *n*. Entonces la respuesta sólo crece entre nota y nota, y hay
+**exactamente un silencio entre cada nota y la siguiente**, quieta o en movimiento. Contados hasta 24, sin pérdidas:
+
+| Velocidad | Notas | Silencios |
+|---:|---:|---:|
+| 0 | 10 | 9 |
+| 0,1 | 26 | 25 |
+| 0,2 | 25 | 24 |
+| 0,3 | 28 | 27 |
+| 0,5 | 33 | 32 |
+
+La 4 y la 16 siguen siempre en su lugar: también las da el segundo hilo solo, que no siente el movimiento. La red de 64 × 32 celdas, con un golpe que de verdad se
+desplaza, coincide con esta cuenta en ocho casos, con diferencias de 0,05 a 2,6 %.
+
+**Las cifras del modelo reducido no son las de la torre entera.** En reposo, el ritmo 2 va al revés en el modelo reducido y acompaña en la torre. En la torre pasa a ir
+al revés a velocidad 0,3 y vuelve a acompañar a 0,5. El silencio de 2,5 baja a 2,0 al agregar dos vueltas, y a 1,87 con cuatro.
+
+**El oído no distingue el sentido, pero la circulación sí.** Es un agregado a lo de Yui. En su modelo, con pérdidas de 0,04, la lectura es idéntica para *v* y −*v*. En
+cambio el giro que la fuente le da a la onda cambia de signo:
+
+| Ritmo | Lectura con ±0,5 | Giro con +0,5 | Giro con −0,5 |
+|---:|---:|---:|---:|
+| 2 | 2,852 − 1,171*i* | −7,01 | +7,01 |
+| 3 | −0,076 − 0,319*i* | −1,07 | +1,07 |
+
+En esos ritmos la onda gira **en contra** de la fuente. En el silencio de abajo (0,586) gira a favor (+0,78) y en el de arriba (3,039) en contra (−0,98): aunque la parte
+en fase casi se anula, la onda sigue circulando.
+
+**Límites.** Es una simulación de ondas y del efecto Doppler, física conocida. La velocidad está impuesta. Ni el signo de la respuesta ni el del giro son una carga
+eléctrica, ni identifican partículas, como ya advierte Yui.
+
 ## Que nadie se sienta mal al mirar (pedido del Capitán)
 
 Las imágenes que destellan pueden provocar crisis en personas fotosensibles. El Capitán vio que los gráficos iban demasiado rápido y pidió cuidarlo. Se midió
