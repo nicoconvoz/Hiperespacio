@@ -51,3 +51,23 @@ diferencia entre ambos y 2,4 para su promedio pesado.
 
 **La apuesta de Doc:** cambio propio, 55 %; pista a favor, 15 %; silencio, 10 %; sin decidir, 20 %. Es criterio, no medición. Lo apoya que el
 ritmo de 15,207 ya cambió de fuerza entre 2018 y 2026.
+
+## El resultado: cambio propio
+
+La curva de 2020 (sector 30) se bajó y se abrió después de guardar el pronóstico (commit `27b86f9`).
+
+| Reloj | Corrimiento en 2020 | Error esperado |
+|---:|---:|---:|
+| 10,424 | +7,8 s | 3 s |
+| 15,207 | −31,4 s | 4 s |
+
+Difieren 39 segundos y van para lados opuestos. Según la tabla escrita antes: **la estrella cambia sola, y esta prueba no dice nada del
+compañero**. Ni lo confirma ni lo descarta. Las cuentas de vueltas cayeron a 0,025 de un número entero o menos, así que no se perdió ninguna.
+
+- **El ritmo de 15,207 no es un reloj parejo.** Si su período creciera de manera constante, serían 1,7 partes en diez millones por año, un valor
+  común en estas estrellas. También crece en fuerza: 1.091, 1.164 y 1.393 partes por millón. Otra explicación posible, sin comprobar, es que
+  sean dos ritmos tan juntos que cada curva sola no los separa.
+- **El de 10,424 se corrió +7,8 segundos**, parecido a lo que pediría la órbita de Gaia. No cuenta como pista: queda a 2,6 errores de cero, es un
+  solo reloj, y el otro mostró que en esta estrella los relojes se corren solos.
+
+Huella SHA-256 de la curva: `dc52a93c95cc170ceb4013ff66ff4b2b32ff15b14c7ec219317c956bc62ff11f`.

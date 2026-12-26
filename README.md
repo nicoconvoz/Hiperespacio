@@ -20,7 +20,7 @@ funden. Hiperespacio la lleva once pisos más arriba y mide cada uno.
 
 > **Cada dimensión pide un giro más.** Un cuadrado que gira llena su disco con un giro; el cubo llena su bola con dos y el teseracto con tres. Con menos, nunca. Idea de Nicolás Astorga, desde [LAGA](https://github.com/nicoconvoz/LAGA), tejida en Janax. [Verla y medirla](docs/HALLAZGOS.md#la-escalera-de-giros-idea-del-capitán-desde-laga).
 
-> **El cielo de verdad.** La luz de la estrella WZ Sculptoris tiene al menos cuatro ritmos independientes, pronosticados para 2018 antes de mirar y encontrados allí. Dos ya se habían publicado en 1980. Son dimensiones de su comportamiento, no del espacio. También se escuchó el eco del Sol, donde el Siete no está, y el de un agujero negro, que no devolvió ninguno. [Ver las mediciones](cielo/README.md).
+> **El cielo de verdad.** La luz de la estrella WZ Sculptoris tiene al menos cuatro ritmos independientes, pronosticados para 2018 antes de mirar y encontrados allí, y otra vez en 2020. Dos ya se habían publicado en 1980. Son dimensiones de su comportamiento, no del espacio. También se escuchó el eco del Sol, donde el Siete no está, y el de un agujero negro, que no devolvió ninguno. [Ver las mediciones](cielo/README.md).
 
 ## Los pisos
 

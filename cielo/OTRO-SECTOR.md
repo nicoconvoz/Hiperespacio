@@ -75,4 +75,8 @@ confirmado**, y sus autores avisan que será difícil. Es un hallazgo de Gaia, n
 
 **Reproducir.** Bajar `tess2018263035959-s0003-0000000070489756-0123-s_lc.fits` del archivo MAST (2 MB) y correr
 `python otro_sector.py <archivo>`. Huella SHA-256: `911274520c785f22ac34dc716aaa3aa46be745a06e286bfb2c943a821b19b75b`.
-El sector 30 (2020) también la observó y queda sin mirar, en reserva.
+
+
+**Tercera época: 2020 (sector 30, abierto el 2026-12-25).** Los cuatro ritmos volvieron a aparecer: 10,4239 · 15,2080 · 9,6869 · 12,3304. Son otra
+vez los cuatro más fuertes, en el mismo orden, a 0,03 anchos de línea o menos de su lugar. Un acierto por azar de los cuatro sería de uno en
+un millón. **Los cuatro están en 2018, 2020 y 2026.** También volvieron 9,726 y 11,292.
