@@ -1,33 +1,42 @@
 # The tower that sounds, in the small language of tejedor.py. pedido, caja, escribir, empacar and esperar come from geometria.txt.
-# What lies over one single point of the third: a closed thread of the fourth, 64 cells across, and one of the fifth, ny cells up.
+# What lies over one single point of the third: a closed thread of the fourth, 64 cells across, one of the fifth, ny cells up,
+# and one of the sixth, nz planes deep, that is heard but not shown.
 # The wave that is heard runs fast and is not shown; the one on the picture is the same in slow motion, so that nothing flashes.
 # A tap leaves a bump there; the wave runs along both, and its notes come out of what is heard at the tapped cell. Nothing knows the formula.
 
-def golpear():                                 # the threads at rest, but for a bump at the cell (golx, goly)
+def golpear():                                 # the threads at rest, but for a bump at the cell (golx, goly) of the first plane
     i = 0; muestras = 0; pasos = 0; binario = PRIMERO; nm = 0; hecho = 0; prendidas = 0; pico = 1
-    while i < 8*64*64: Q[ONDA1+i] = 0; Q[ONDA2+i] = 0; Q[ONDA3+i] = 0; Q[ONDA4+i] = 0; i += 8
+    while i < 8*CELDAS: Q[ONDA1+i] = 0; Q[ONDA2+i] = 0; Q[ONDA3+i] = 0; Q[ONDA4+i] = 0; i += 8
     ahora = ONDA1; antes = ONDA2; ver = ONDA3; veran = ONDA4; vistos = 0; maximo = 0; i = 0
     while i < BINES: Q[ESPEC + (i << 3)] = 0; i += 1
-    i = 0
-    while i < ny:
-        a = i - goly & ny-1; j = 0
-        if a > ny >> 1: a = ny - a
-        while j < 64:
-            b = j - golx & 63
-            if b > 32: b = 64 - b
-            c = a*a + b*b
-            if c < 64: c = Q[GOLPE + (c << 3)]; Q[ONDA1 + ((i << 6) + j << 3)] = c; Q[ONDA2 + ((i << 6) + j << 3)] = c; Q[ONDA3 + ((i << 6) + j << 3)] = c; Q[ONDA4 + ((i << 6) + j << 3)] = c
-            j += 1
-        i += 1
+    k = 0
+    while k < nz:
+        d = k; i = 0
+        if d > nz >> 1: d = nz - d
+        while i < ny:
+            a = i - goly & ny-1; j = 0
+            if a > ny >> 1: a = ny - a
+            while j < 64:
+                b = j - golx & 63
+                if b > 32: b = 64 - b
+                c = a*a + b*b + d*d
+                if c < 64: c = Q[GOLPE + (c << 3)]; b = (k << 14) + ((i << 6) + j << 3); Q[ONDA1+b] = c; Q[ONDA2+b] = c; Q[ONDA3+b] = c; Q[ONDA4+b] = c
+                j += 1
+            i += 1
+        k += 1
 
-def paso():                                    # one instant of the wave equation: each cell with two neighbours to each side
-    i = 0
-    while i < ny:
-        f = ahora + (i << 9); g = antes + (i << 9); a = ahora + ((i+1 & ny-1) << 9); b = ahora + ((i-1 & ny-1) << 9); c = ahora + ((i+2 & ny-1) << 9); d = ahora + ((i-2 & ny-1) << 9); j = 0
-        while j < 512:
-            e = 16*(Q[f + (j+8 & 511)] + Q[f + (j-8 & 511)] + Q[a+j] + Q[b+j]) - Q[f + (j+16 & 511)] - Q[f + (j-16 & 511)] - Q[c+j] - Q[d+j] - 60*Q[f+j]
-            Q[g+j] = 2*Q[f+j] - Q[g+j] + e//48; j += 8
-        i += 1
+def paso():                                    # one instant of the wave equation: each cell with two neighbours to each side, along each thread
+    k = 0
+    while k < nz:
+        i = 0; z = ahora + (k << 14); za = ahora + ((k+1 & nz-1) << 14); zb = ahora + ((k-1 & nz-1) << 14); zc = ahora + ((k+2 & nz-1) << 14); zd = ahora + ((k-2 & nz-1) << 14)
+        while i < ny:
+            f = z + (i << 9); g = antes + (k << 14) + (i << 9); a = z + ((i+1 & ny-1) << 9); b = z + ((i-1 & ny-1) << 9); c = z + ((i+2 & ny-1) << 9); d = z + ((i-2 & ny-1) << 9); j = 0
+            while j < 512:
+                e = 16*(Q[f + (j+8 & 511)] + Q[f + (j-8 & 511)] + Q[a+j] + Q[b+j]) - Q[f + (j+16 & 511)] - Q[f + (j-16 & 511)] - Q[c+j] - Q[d+j] - 60*Q[f+j]
+                if nz > 1: e = e + 16*(Q[za+j] + Q[zb+j]) - Q[zc+j] - Q[zd+j] - 30*Q[f+j]
+                Q[g+j] = 2*Q[f+j] - Q[g+j] + e//48; j += 8
+            za += 512; zb += 512; zc += 512; zd += 512; i += 1
+        k += 1
     a = ahora; ahora = antes; antes = a; pasos += 1
 
 def tocar():                                   # the note whose square is nota: its own channel, bent to its exact pitch
@@ -64,7 +73,7 @@ def repasar():
         if a > pico: pico = a
         i += 1
     i = 1
-    while i <= 20:                             # a note counts when the listening was long enough to tell it from the next one
+    while i <= NOTAS:                             # a note counts when the listening was long enough to tell it from the next one
         p = ESPEC + 56*i; a = Q[p]
         if Q[p-8] > a: a = Q[p-8]
         if Q[p+8] > a: a = Q[p+8]
@@ -94,7 +103,7 @@ def tablero():
     while i: tinta = TINTA; pa = Q[a]; bx = Q[a+8]; by = Q[a+16]; escribir(); a += 24; i -= 1
     i = PRIMERO
     while i < BINES:                           # the spectrum, by the square of the note
-        bw = 2; bh = Q[ESPEC + (i << 3)]*ALTO//pico; bx = BX + 2*(i-PRIMERO); by = BY-bh; tinta = GRIS
+        bw = 2; bh = Q[ESPEC + (i << 3)]*ALTO//pico; bx = BX + 12*(i-PRIMERO)//7; by = BY-bh; tinta = GRIS
         a = (i+3)//7
         if prendidas >> a & 1: tinta = ORO
         if bh: caja()
@@ -105,7 +114,7 @@ def tablero():
     while i:
         a = Q[fila+32]; b = Q[fila+40]; c = 0
         if a == 2 and pausa: c = 1
-        if a == 3 and b == ny: c = 1
+        if a == 3 and b == modo: c = 1
         if a == 5 and b == sonido: c = 1
         if a == 6 and prendidas >> b & 1: c = 1
         bx = Q[fila]; by = Q[fila+8]; bw = Q[fila+16]; bh = Q[fila+24]; tinta = FONDO
@@ -114,8 +123,9 @@ def tablero():
         if c: tinta = TINTA+128
         bx = Q[fila+56]; by = Q[fila+64]; pa = Q[fila+48]; escribir(); fila += 80; i -= 1
     tinta = TINTA; bx = 14; by = 52; i = 0
-    if ny == 32: i = 1
-    if ny == 64: i = 2
+    if modo == 32: i = 1
+    if modo == 64: i = 2
+    if modo == 16: i = 3
     pa = Q[ROTULOS + 208 + (i << 3)]; escribir()
 
 def pintar(): mapa(); tablero(); empacar(); cuadros += 1; sucio = 0
@@ -123,7 +133,7 @@ def pintar(): mapa(); tablero(); empacar(); cuadros += 1; sucio = 0
 def avanzar():
     i = 8
     while i and muestras < MUESTRAS: Q[OIDO + (muestras << 3)] = Q[ahora + ((goly << 6) + golx << 3)]; muestras += 1; paso(); paso(); i -= 1
-    a = ahora; b = antes; c = pasos; ahora = ver; antes = veran; paso(); ver = ahora; veran = antes; vistos += 1; ahora = a; antes = b; pasos = c     # one instant a frame for the eye
+    if nz == 1 or cuadros & 1: a = ahora; b = antes; c = pasos; ahora = ver; antes = veran; paso(); ver = ahora; veran = antes; vistos += 1; ahora = a; antes = b; pasos = c     # one instant a frame for the eye; half with three threads, that beat faster
     if hecho == 0: analizar()
     if acorde:                                 # the notes that were heard, one after the other, from low to high
         espera -= 1
@@ -132,10 +142,15 @@ def avanzar():
             while acorde and (prendidas >> acorde & 1) == 0: acorde = acorde+1 & 31
             if acorde: nota = acorde; tocar(); acorde = acorde+1 & 31
 
+def hilos():                                   # 1: one thread; 32: the second is a half; 16: and the third, a quarter; 64: two alike
+    ny = modo; nz = 1
+    if modo == 16: ny = 32; nz = 16
+    goly = ny >> 1
+
 def boton():
     if et == 1: golpear()
     if et == 2: pausa = pausa ^ 1
-    if et == 3: ny = ex; goly = ny >> 1; golpear()
+    if et == 3: modo = ex; hilos(); golpear()
     if et == 4: acorde = 1; espera = 1
     if et == 5: sonido = ex
     if et == 6 and prendidas >> ex & 1: nota = ex; tocar()
@@ -156,7 +171,7 @@ def evento():                                  # et: 1 moved, 2 a button down, 3
         elif ee == 13: et = 1; boton()
 
 def todo():
-    ny = 32; golx = 20; goly = 16; sonido = 1; resto = 33; vivo = 1; giros = 1; gui = GUION
+    modo = 32; hilos(); golx = 20; sonido = 1; resto = 33; vivo = 1; giros = 1; gui = GUION
     golpear(); pintar(); pk = 43; pa = TIT; pb = LT; pedido()
     while vivo:
         esperar()
@@ -164,4 +179,4 @@ def todo():
             if pausa == 0: avanzar()
             pintar()
         if limite and cuadros >= limite: vivo = 0
-    if limite: pk = 1; pa = 0; pb = POZO; pedido(); pa = SALIDA; pb = ancho; pedido()
+    if limite: pk = 1; pa = 0; pb = POZO; pedido(); pa = ONDA1; pb = 32*CELDAS; pedido(); pa = SALIDA; pb = ancho; pedido()

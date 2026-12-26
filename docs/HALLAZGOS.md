@@ -1175,8 +1175,8 @@ Son todas las que predice Yui (*q* = *n*₁² + 4*n*₂² + 16*n*₃² + ...), s
 y a lo alto el de la quinta. Se golpea con un toque, la onda corre, y las notas se prenden cuando se escuchó lo suficiente para separarlas de su vecina. Cada una
 suena por los parlantes a su altura exacta; que la más grave sea un La de 110 Hz es una elección. El programa no conoce la fórmula: mide.
 
-Se comprobó en 8 viajes. numpy corre la misma onda por su cuenta y las 2.048 o 4.096 celdas terminan iguales, número por número; el espectro difiere menos
-de 0,2 %; y las notas prendidas son las esperadas con un hilo, con la mitad y con dos iguales. Se repite con `python janax/suena_pruebas.py <carpeta> <janaxos.exe>`.
+Se comprobó en 10 viajes. numpy corre la misma onda por su cuenta y todas las celdas, hasta 32.768, terminan iguales, número por número; el espectro difiere menos
+de 0,2 %; y las notas prendidas son las esperadas con uno, dos y tres hilos, y con dos iguales. Se repite con `python janax/suena_pruebas.py <carpeta> <janaxos.exe>`.
 
 **Desde la tercera, dar vueltas por el hilo se ve como peso.** Cuatro paquetes de onda salen con el mismo empuje y con 0, 1, 2 y 3 vueltas por el hilo.
 Avanzan a 1,000, 0,893, 0,706 y 0,554 de la velocidad máxima; la fórmula da 1, 0,894, 0,707 y 0,555.
@@ -1198,6 +1198,11 @@ Se probó con la onda, que no conoce la fórmula ([`janax/torre_contar.py`](../j
 | 2 | nada (0,0003) | nada (0,0003) |
 | 3 | **suena** (0,40) | nada (0,0004) |
 | 4 | **suena** (0,23) | **suena** (0,19) |
+
+![La ventana con tres hilos: la 21 y la 24 encendidas](torre-tres-hilos.png)
+
+**En la ventana de Janax** el botón "Tres" suma el hilo de la sexta. No entra en el dibujo, pero se oye: se prenden la 21 y la 24, que con dos hilos quedan
+siempre apagadas. Llega hasta la 24, así que la 112 sólo está en el programa de arriba.
 
 **Del quinto hilo en adelante no aparece ninguna nota nueva.** Contadas todas hasta un millón, los hilos agregan 1.000, 161.406, 264.680, 10.414, y después
 0, 0 y 0. Con cuatro hilos ya suena todo lo que la regla de la mitad permite: los cuadrados con resto 1 al dividir por 4, y los que son 4 veces un número
