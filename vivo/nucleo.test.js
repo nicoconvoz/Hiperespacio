@@ -3,6 +3,12 @@ const test = require('node:test'), ok = require('node:assert'), N = require('./n
 const world = (o, k, lift, n, turns) => { const w = N.world(n, 1500, 7); N.setFigure(w, N.figure(o, k, lift, n), turns); return w; };
 const run = (w, s) => { for (let i = 0; i < s * 30; i++) N.advance(w, 1 / 30, 2); return w.count / w.reach; };
 const S = N.OUTLINES;
+test('the turns a round figure does not need still move it, and it fills all the same', () => {
+  for (const [k, n] of [[3, 3], [3, 4], [2, 3], [4, 4]]) {
+    const f = N.figure(N.OUTLINES.disco, k, k > 2 ? 'redondo' : 'recto', n); ok.equal(f.turns.length + f.extra.length, n - 1);
+    const w = N.world(n, 800, 5); N.setFigure(w, f, n - 1); for (let i = 0; i < 3000 && w.count < w.reach; i++) N.advance(w, .04, 1); ok.equal(w.count, w.reach); ok.ok(w.angles.slice(0, n - 1).every(a => a > 0));
+  }
+});
 test('how many turns: the place decides, and roundness saves turns', () => {
   const t = (o, k, l, n) => N.figure(S[o], k, l, n).turns.length;
   ok.equal(t('cuadrado', 2, 'recto', 2), 1); ok.equal(t('cuadrado', 3, 'recto', 3), 2); ok.equal(t('cuadrado', 3, 'recto', 4), 3);

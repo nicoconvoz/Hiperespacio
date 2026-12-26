@@ -11,7 +11,7 @@ from tejedor import Tejedor
 AQUI = os.path.dirname(os.path.abspath(__file__))
 W, H, C, R, NP = 1000, 696, 348, 306, 4000     # screen, centre and radius of the ball, points
 UNO, CELDA, LADO = 16384, 256, 145              # one unit of length; the net of distances: a node every 1/64
-GRANO, MAXP = round(.04*UNO), 96                # a point counts as touched this near; corners a drawing may keep
+GRANO, MAXP, NIVELES = round(.04*UNO), 96, 13                # a point counts as touched this near; corners a drawing may keep
 PX, PY, PL = 728, 8, 248                        # the pad: place and side
 DIBUJOS = ('cuadrado', 'triangulo', 'estrella', 'corazon', 'disco', 'mia'); CLASE = (1, 0, 0, 0, 2, 0)
 FONDO, HILO, ARO, PUNTA, OSCURO = (24, 32, 48), (235, 225, 190), (70, 98, 122), (255, 255, 255), (74, 36, 48)
@@ -23,7 +23,7 @@ def lugar(n):
     global libre
     a = libre; libre += (n+7) & ~7; return a
 MA, MM, MW, ANG, ANG0 = lugar(64), lugar(128), lugar(64), lugar(48), lugar(48)
-DIB, SEG, CRUDO, PROJ, MIO = lugar(16*(MAXP+1)), lugar(40*MAXP), lugar(16*(MAXP+1)), lugar(16*(MAXP+1)*9), lugar(16*(MAXP+1))
+DIB, SEG, CRUDO, PROJ, MIO = lugar(16*(MAXP+1)), lugar(40*MAXP), lugar(16*(MAXP+1)), lugar(16*(MAXP+1)*NIVELES), lugar(16*(MAXP+1))
 TOCADO, RED = lugar(8*NP), lugar(8*LADO*LADO)
 QUIETO = libre                                  # from here on, what the data bring
 SENO = lugar(8*8192); RAIZ = lugar(8*4100); PASO = lugar(8*6*7); MARCOS = lugar(256*81); PTS = lugar(32*NP*3); LADOS = lugar(32)
@@ -54,7 +54,7 @@ FORMA = [(0, 2, 0, 1), (0, 3, 0, 1), (0, 4, 0, 1), (4, 2, 0, 1), (4, 3, 2, 1), (
 TITULOS = [(704, 260, "Dibujá tu figura en el cuadro, o elegí una")]
 for i, l in enumerate((((0, "Cuadrado"), (1, "Cubo"), (2, "Teseracto")), ((3, "Disco"), (4, "Esfera"), (5, "Triángulo")), ((6, "Estrella"), (7, "Corazón"), (8, "Mi dibujo")))): fila(282 + 32*i, 0, l)
 for y, a, t, l in ((382, 1, "Dimensiones de la figura", ((2, "2, plana"), (3, "3, cuerpo"), (4, "4"))), (440, 2, "Cómo toma cuerpo", ((0, "Derecha"), (1, "En punta"), (2, "Redonda"))),
-                   (498, 3, "Dónde gira", ((2, "Plano"), (3, "Espacio"), (4, "Cuarta"))), (556, 4, "Giros a la vez", ((1, "1"), (2, "2"), (3, "3"), (9, "Los justos"))),
+                   (498, 3, "Dónde gira", ((2, "Plano"), (3, "Espacio"), (4, "Cuarta"))), (556, 4, "Giros a la vez", ((1, "1"), (2, "2"), (3, "3"), (8, "Justos"), (9, "Todos"))),
                    (614, 5, "Velocidad", ((0, "Pausa"), (1, "Más lento"), (2, "Más rápido")))): TITULOS.append((704, y, t)); fila(y+22, a, l)
 LUGAR = ("el disco", "la esfera", "la hiperesfera")
 RENGLON = [("Sin girar" if d == 0 else "1 giro" if d == 1 else f"{d} giros a la vez") for d in range(7)] + [s for l in LUGAR for s in (f"Llena {l}", "No alcanza", "Puede quedar un hueco")]
@@ -63,13 +63,13 @@ def tablas():
     def guarda(v): a = pozo[0]; q(a, *v); pozo[0] += 8*len(v); return a
     q(SENO, *[round(2**20*math.sin(2*math.pi*i/8192)) for i in range(8192)]); q(RAIZ, *[round(UNO*math.sqrt(min(i, 4096)/4096)) for i in range(4100)])
     for i, v in enumerate(T['veloz']): q(PASO + 48*i, *[round(.04*x/sum(v)/2/math.pi*2**32) for x in v])
-    for i, m in enumerate(T['marcos']): q(MARCOS + 256*i, *[round(2**20*x) for x in m['m']], *[v for l, z in ((m['si'], 3), (m['no'], 6)) for v in ([len(l)] + [8*x << 8 | 8*y for x, y in l] + [0]*(z-len(l)))])
+    for i, m in enumerate(T['marcos']): q(MARCOS + 256*i, *[round(2**20*x) for x in m['m']], *[v for l, z, c in ((m['si'], 3, m['justos']), (m['no'], 6, len(m['no']))) for v in ([c] + [8*x << 8 | 8*y for x, y in l] + [0]*(z-len(l)))])
     for i, p in enumerate(T['puntos']): q(PTS + 32*NP*i, *[round(UNO*x) for y in p for x in y])
     q(LADOS, *[round(UNO*x) for v in T['lados'] for x in v])
     for i, p in enumerate(T['dibujos']):
         a0, a1 = ((min(z) + max(z))/2 for z in zip(*p)); s = 108*16/max(math.hypot(x-a0, y-a1) for x, y in p); q(MOLDES + 8*i, guarda([len(p)] + [round(v) for x, y in p for v in ((PL/2*16 + s*(x-a0)), PL/2*16 - s*(y-a1))]))
     q(MOLDES + 40, MIO)                         # the last one drawn by hand
-    for i, (k, l) in enumerate([(2, 0)] + [(k, l) for k in (3, 4) for l in range(3)]): v, u = niveles(k, l); q(FORMAS + 8*i, guarda([len(v), len(u)] + [round(UNO*x) for y in v for x in y] + [x for y in u for x in y]))
+    for i, (k, l) in enumerate([(2, 0)] + [(k, l) for k in (3, 4) for l in range(3)]): v, u = niveles(k, l); assert len(v) <= NIVELES; q(FORMAS + 8*i, guarda([len(v), len(u)] + [round(UNO*x) for y in v for x in y] + [x for y in u for x in y]))
     for i in range(64):                         # just touched: gold; later green and blue
         t = i/21; e = ((255, 209, 102), (127, 215, 168), (86, 150, 245), (76, 128, 232)); j = min(2, int(t)); t = min(1, t-j); q(COLOR + 8*i, A4([round(x+(y-x)*t) for x, y in zip(e[j], e[j+1])], 2))
     for i in range(16): q(TINTA + 8*i, A4([x + (230-x)*i//15 for x in FONDO], 6)); q(TINTA + 128 + 8*i, A4([x + (y-x)*i//15 for x, y in zip(ORO, (20, 20, 20))], 6))

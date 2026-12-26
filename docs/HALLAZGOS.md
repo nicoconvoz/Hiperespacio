@@ -1008,6 +1008,8 @@ cualquier figura cuyo centro llegue derecho hasta su punta más lejana: un cuadr
 **Lo redondo ahorra giros.** Si la figura ya contiene una bola entera de *m* + 1 dimensiones, hacen falta *m* menos. Un disco llena la esfera con
 un giro, y una esfera llena la hiperesfera con uno.
 
+Por defecto las ventanas hacen todos los giros del lugar, también con las figuras redondas, para que se las vea girar; "Justos" deja sólo los necesarios.
+
 **Todos los giros a la vez.** La [escalera](#la-escalera-de-giros-idea-del-capitán-desde-laga) hacía un giro, paraba y seguía con lo barrido. Aquí la
 misma figura hace todos sus giros juntos, a velocidades sin medida común, y nunca repite el camino. Se puede cambiar o dibujar la figura sin que el
 movimiento se detenga.
@@ -1043,7 +1045,7 @@ La misma idea corre dentro de Janax ([`janax/geometria.txt`](../janax/geometria.
 4.000 puntos toca y los dibuja. Hay nueve botones de figura, entre ellos el cubo, la esfera y el teseracto. En el cuadro de arriba se dibuja la propia:
 Janax busca el centro del trazo, lleva la punta más lejana al borde y calcula la distancia de cada lugar al dibujo.
 
-**Control.** El motor de la página, escrito aparte y con otra aritmética, repite cada viaje paso por paso. En 17 viajes, con toques, teclas y tres
+**Control.** El motor de la página, escrito aparte y con otra aritmética, repite cada viaje paso por paso. En 20 viajes, con toques, teclas y varios
 dibujos a mano, los 4.000 puntos se encienden en el mismo paso, con una tolerancia de 0,006 del radio. En la ventana real usa 12,5 % de un núcleo
 mientras gira y nada en pausa.
 

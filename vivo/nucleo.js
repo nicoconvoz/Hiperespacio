@@ -62,7 +62,9 @@
     }
     for (let i = 0; frame.length < n; i++) { const w = unit(i); for (const f of frame) { const d = w.reduce((a, x, j) => a + x * f[j], 0); for (let j = 0; j < n; j++) w[j] -= d * f[j]; } const l = Math.hypot(...w); if (l > .1) frame.push(w.map(x => x / l)); }
     const turns = []; if (star) for (let j = m; j < n - 1; j++) turns.push([j, j + 1]); else for (let d = 1; d < n; d++) for (let j = 0; j + d < n; j++) turns.push([j, j + d]);
-    return { pts: p, k, n, lift, H, s, g, star, frame, turns, hole: star ? 0 : Math.max(0, far(g, 0, 0)), round: !!outline.round, m };
+    // the turns a round figure does not need: they carry it over itself, and are there to be seen
+    const extra = star ? Array.from({ length: m }, (_, j) => [j, j + 1]) : [];
+    return { pts: p, k, n, lift, H, s, g, star, frame, turns, extra, hole: star ? 0 : Math.max(0, far(g, 0, 0)), round: !!outline.round, m };
   }
   function inside(f, x, e) {
     let q = 0, o = 0; for (let i = f.k; i < f.n; i++) o += x[i] * x[i]; if (o > e * e) return false;
@@ -91,7 +93,7 @@
     return { n, N, P, hit: new Float64Array(N), angles: new Float64Array(MAX), time: 0, count: 0, reach: N, fig: null, turns: 0 };
   }
   function setFigure(w, f, turns) {
-    const d = Math.min(turns ?? f.turns.length, f.turns.length); w.fig = { ...f, turns: f.turns.slice(0, d) }; w.turns = d; w.speed = speeds(Math.max(1, d)); w.hit.fill(0); w.count = 0; w.time = 0; w.reach = 0;
+    const all = [...f.turns, ...f.extra], d = Math.min(turns ?? f.turns.length, all.length); w.fig = { ...f, turns: all.slice(0, d) }; w.turns = d; w.speed = speeds(Math.max(1, d)); w.hit.fill(0); w.count = 0; w.time = 0; w.reach = 0;
     for (let i = 0; i < w.N; i++) if (Math.hypot(...w.P.subarray(i * w.n, i * w.n + w.n)) >= f.hole - GRAIN) w.reach++;
   }
   function mark(w) {

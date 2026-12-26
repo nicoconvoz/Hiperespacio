@@ -15,8 +15,11 @@ const seg = (x, y) => { let e = 9, s = false; for (let a = 0, b = m - 1; a < m; 
 for (let j = 0; j < 145; j += 3) for (let i = 0; i < 145; i += 2) peorRed = Math.max(peorRed, Math.abs(seg((i - 72) / 64, (j - 72) / 64) - red(j * 145 + i)));
 for (let j = 0; j < 257; j++) for (let i = 0; i < 257; i++) f.g[j * 257 + i] = f.s * seg((i / 128 - 1) * 1.125 / f.s, (j / 128 - 1) * 1.125 / f.s);
 bien &&= peorRed < .002; const recta = v('recta');
-if (Boolean(recta) !== f.star) { bien = false; console.log('derecho a la punta: Janax', recta, 'motor', f.star); }
-bien &&= justos === f.turns.length || dib === 5; f.turns = f.turns.slice(0, giros); const vel = M.speeds(Math.max(1, giros)), suma = vel.reduce((a, b) => a + b), ang0 = Array.from({ length: 6 }, (_, i) => q(d.ANG0 + 8 * i) / 2 ** 32 * 2 * Math.PI);
+// two tips may be equally far, and only one of them straight from the centre: what counts is the one Janax put on the right
+let derecho = true; for (let i = 0; i <= 64; i++) if (seg(i / 64, 0) > .006) derecho = false;
+if (Boolean(recta) !== derecho) { bien = false; console.log('derecho a la punta: Janax', recta, 'control', derecho); }
+if (derecho !== f.star) { f.turns = []; f.extra = []; for (let c = 1; c < (derecho ? 2 : n); c++) for (let j = 0; j + c < n; j++) f.turns.push([j, j + c]); }
+bien &&= justos === f.turns.length || dib === 5; f.turns = [...f.turns, ...f.extra].slice(0, giros); const vel = M.speeds(Math.max(1, giros)), suma = vel.reduce((a, b) => a + b), ang0 = Array.from({ length: 6 }, (_, i) => q(d.ANG0 + 8 * i) / 2 ** 32 * 2 * Math.PI);
 const N = mapa.np, P = Array.from({ length: N }, (_, i) => Array.from({ length: n }, (_, j) => Number(D.readBigInt64LE(d.PTS + 32 * (N * (n - 2) + i) + 8 * j)) / U)), hit = Array.from({ length: N }, (_, i) => q(d.TOCADO + 8 * i));
 let tarde = 0, falso = 0, luces = 0; const vivos = new Set(P.keys());
 for (let s = 1; s <= pasos && vivos.size; s++) {

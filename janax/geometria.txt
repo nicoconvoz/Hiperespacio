@@ -134,9 +134,11 @@ def empezar():                                 # counts again; the angles stay a
     if dib == 0: c = 1
     if dib == 4: c = 2
     cfg = MARCOS + 256*(((n-2)*9 + (k-2)*3 + lift)*3 + c); justos = Q[cfg+128]
-    if not recta: justos = Q[cfg+160]
+    c = n-1
+    if not recta: justos = Q[cfg+160]; c = justos
     giros = elegidos
-    if giros > justos: giros = justos
+    if giros == 8: giros = justos
+    if giros > c: giros = c
     a = TOCADO; i = NP
     while i: Q[a] = 0; a += 8; i -= 1
     i = 0
@@ -377,6 +379,7 @@ def esperar():                                 # until the next picture is due, 
             pk = 41; pa = EV; pb = resto
             if pausa or giros == 0: pb = -1
             pedido(); resto = Q[PEDIDOS+24]
+            if resto < 0: resto = 33           # it slept without a hurry: the next picture is due as always
             if pr < 0: vivo = 0
             if pr == 0:
                 if pausa or giros == 0: vivo = 0
