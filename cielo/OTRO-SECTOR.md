@@ -59,9 +59,11 @@ astronomía: Eggen (1979), Morris y DuPuy (1980), Zhou (2010) y el catálogo de 
 ritmos es el de 1980. Los cuatro ritmos de esta página están archivados desde el 22 de diciembre de 2026:
 [10.5281/zenodo.25524394](https://doi.org/10.5281/zenodo.25524394).
 
+**Gaia DR4, consultado el mismo día.** Su tabla `vari_short_timescale` publica un solo ritmo para la estrella, 11,471, que no coincide con
+ninguno de los cuatro. No figura en la tabla de estrellas jóvenes con varios ritmos, `vari_pms_oscillator`.
+
 Falta revisar:
 
-- Las tablas de variabilidad de Gaia DR4, `vari_summary` y `vari_short_timescale`, que no respondieron.
 - El [archivo de observaciones sin publicar de 1979 a 1981](https://doi.org/10.1086/130872), que la menciona, y SIMBAD, que no respondía.
 
 Hasta entonces: **no encontrados en dos búsquedas**, que no es lo mismo que nuevos.
