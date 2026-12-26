@@ -1050,3 +1050,36 @@ dibujos a mano, los 4.000 puntos se encienden en el mismo paso, con una toleranc
 mientras gira y nada en pausa.
 
 **Reproducir:** `python janax/geometria.py <carpeta>`, armar `janax/geometria.jsm` con Janax y correr `python janax/geometria_pruebas.py <carpeta> <janaxos.exe>`.
+
+## La esfera que se llena con las otras dimensiones (idea del Capitán)
+
+> *"¿Qué pasa si unís las 12 dimensiones en una esfera? Creo que las dimensiones le terminan de dar todos los puntos y cortes a la esfera
+> internamente, formando la propia esfera otra vez."* — Nicolás Astorga
+
+![Una esfera hueca de 3, 4, 5 y 12 dimensiones, cortada al medio](esfera-dimensiones.png)
+
+Se toma sólo la **cáscara** de una esfera de *n* dimensiones y se mira su sombra en nuestro espacio, con 400.000 puntos al azar:
+
+| Dimensiones | Puntos en la mitad central | Qué se ve |
+|---:|---:|---|
+| 3 | 0,00 % | Hueca |
+| 4 | 5,78 % | Llena, más hacia el borde |
+| 5 | 12,40 % | Llena y pareja (parejo es 12,50 %) |
+| 6 | 19,61 % | Llena, más hacia el centro |
+| 12 | 56,46 % | Llena, más hacia el centro |
+| 100 | 100,00 % | Casi todo cerca del centro |
+
+La sombra es siempre una esfera del mismo radio, y basta una dimensión de más para llenarla. La densidad a distancia *r* del centro es proporcional a
+(1 − *r*²)^((*n* − 5)/2): en cinco dimensiones el exponente es cero y el reparto es exactamente parejo. Los cortes de la bola maciza por nuestro
+espacio también son esferas, de todos los tamaños hasta un punto.
+
+**En Janax** ([`janax/esfera.txt`](../janax/esfera.txt)), 6.000 puntos giran en todos los planos a la vez mientras las dimensiones se abren de a una. Diez
+barras cuentan los puntos de diez capas de igual volumen.
+
+**Control.** numpy vuelve a ubicar los 6.000 puntos por su cuenta en 17 viajes. Ninguno aparece en otra capa, salvo los que están a menos de 0,002
+del radio de una raya, y no falta dibujar ninguno.
+
+**Qué no dice.** Es geometría conocida: el reparto parejo generaliza un resultado de Arquímedes. Que una cáscara de cinco dimensiones dé una esfera
+pareja no prueba que nuestro espacio sea la sombra de otro.
+
+**Reproducir:** `python janax/esfera.py <carpeta>`, armar `janax/esfera.jsm` con Janax y correr `python janax/esfera_pruebas.py <carpeta> <janaxos.exe>`.
