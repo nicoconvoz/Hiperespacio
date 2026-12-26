@@ -23,6 +23,8 @@ funden. Hiperespacio la lleva once pisos más arriba y mide cada uno.
 > **La geometría en movimiento.** Todos esos giros a la vez, sin parar, con cualquier figura y también con la que dibujes: un cubo hace la hiperesfera con tres giros; una esfera, con uno. [Verla y medirla](docs/HALLAZGOS.md#la-geometría-en-movimiento-pregunta-del-capitán).
 >
 > **La esfera se llena con las otras dimensiones.** La sombra de una cáscara de cuatro dimensiones ya es una esfera llena, y la de cinco queda perfectamente pareja. [Verla y medirla](docs/HALLAZGOS.md#la-esfera-que-se-llena-con-las-otras-dimensiones-idea-del-capitán).
+>
+> **La torre de dimensiones.** Cada dimensión se teje sobre toda la anterior con hilos propios, y todos los pisos quedan llenos a la vez. Desde la tercera, la torre de 12 se ve igual que la de 3. [Verla y medirla](docs/HALLAZGOS.md#la-torre-de-dimensiones-idea-del-capitán).
 
 > **El cielo de verdad.** La luz de la estrella WZ Sculptoris tiene al menos cuatro ritmos independientes, pronosticados para 2018 antes de mirar y encontrados allí, y otra vez en 2020. Dos ya se habían publicado en 1980. Son dimensiones de su comportamiento, no del espacio. También se escuchó el eco del Sol, donde el Siete no está, y el de un agujero negro, que no devolvió ninguno. [Ver las mediciones](cielo/README.md).
 

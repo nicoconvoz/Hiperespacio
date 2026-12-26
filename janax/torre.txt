@@ -1,0 +1,118 @@
+# The tower of dimensions, in the small language of tejedor.py. pedido, trazo, caja, escribir, empacar, aro and esperar come
+# from geometria.txt; girar, cifras and evento from esfera.txt. The third dimension is a full ball. Over every one of its points
+# grows a thread that uses the fourth alone; over every point of that, a thread of the fifth alone; and so on up to 12.
+
+def altura():                                  # how far each thread reaches on the screen, by how open its floor is; pisos: the open ones
+    i = 0; pisos = 0
+    while i < 9:
+        a = s - (i+3 << 12)
+        if a > 4096: a = 4096
+        if a > 0: pisos = i+1; Q[LARGO + (i << 4)] = Q[RUMBO + 144*iguales + (i << 4)]*a >> 12; Q[LARGO + (i << 4) + 8] = Q[RUMBO + 144*iguales + (i << 4) + 8]*a >> 12
+        i += 1
+
+def mirar():                                   # the view turns the third only: the threads point out of it
+    i = 0
+    while i < 36: Q[MR + (i << 3)] = 0; i += 1
+    Q[MR] = 1 << 20; Q[MR+104] = 1 << 20; Q[MR+208] = 1 << 20; ga = 0; gb = 16; gang = yaw; girar(); ga = 8; gang = pitch; girar()
+
+def puntos():
+    i = 0
+    while i < 100: Q[CUENTA + (i << 3)] = 0; i += 1
+    p = PTS; q = NP
+    while q:
+        a = Q[p]; b = Q[p+8]; c = Q[p+16]; d = a*a + b*b + c*c; i = 0
+        while i < 9 and d >= Q[LIMITES + (i << 3)]: i += 1
+        Q[CUENTA + (i << 3)] = Q[CUENTA + (i << 3)] + 1
+        i = 0
+        while i < pisos:                       # where the point is on each of its threads: there and back, always at the same pace
+            v = Q[p + 24 + (i << 3)] + Q[TIEMPO + (i << 3)] & 131071
+            if v > 65535: v = 131071 - v
+            Q[LUGAR + (i << 3)] = v; j = CUENTA + 80 + 80*i + (v*10 >> 16 << 3); Q[j] = Q[j] + 1; i += 1
+        x = Q[MR]*a + Q[MR+8]*b + Q[MR+16]*c >> 20; y = Q[MR+96]*a + Q[MR+104]*b + Q[MR+112]*c >> 20; z = Q[MR+192]*a + Q[MR+200]*b + Q[MR+208]*c >> 20
+        if z < 0: z = -z
+        x = (C << 8) + (x*R >> 6); y = (C << 8) - (y*R >> 6)
+        if z > CORTE: bx = x >> 8; by = y >> 8; bw = 2; bh = 1; tinta = LEJOS; caja()
+        else:
+            bx = (x >> 8) - 1; by = (y >> 8) - 1; bw = 4; bh = 4; tinta = BASE; caja()
+            if tercera == 0 and pisos:
+                i = 0; tx0 = x; ty0 = y
+                while i < pisos:
+                    a = Q[LARGO + (i << 4)]; b = Q[LARGO + (i << 4) + 8]; v = Q[LUGAR + (i << 3)]; tc = Q[HEBRA + (i << 3)]
+                    tx1 = tx0 + a; ty1 = ty0 + b; trazo(); tx0 += a*v >> 16; ty0 += b*v >> 16; i += 1
+                bx = (tx0 >> 8) - 1; by = (ty0 >> 8) - 1; bw = 3; bh = 3; tinta = Q[COLOR + (pisos << 3)]; caja()
+        p += 96; q -= 1
+
+def tablero():
+    a = ROTULOS + 400; i = NT
+    while i: tinta = TINTA; pa = Q[a]; bx = Q[a+8]; by = Q[a+16]; escribir(); a += 24; i -= 1
+    i = 0; menos = 1000
+    while i <= pisos:                          # a floor is as full as its even share against its fullest tenth
+        j = 0; a = 0
+        while j < 10:
+            b = Q[CUENTA + 80*i + (j << 3)]
+            if b > a: a = b
+            j += 1
+        a = 100*NP//a
+        if a < menos: menos = a
+        bw = 26; bx = BX + 29*i; bh = a*ALTO//1000; by = BY-bh; tinta = Q[BARRA + (i << 3)]; caja(); i += 1
+    bx = BX; by = BY; bw = 287; bh = 1; tinta = GRIS; caja(); by = BY-ALTO; i = 24
+    while i: bw = 6; bh = 1; tinta = BLANCO; caja(); bx += 12; i -= 1
+    tinta = TINTA; nt = ROTULOS+96; ancha = 9; coma = 1; nu = menos; bx = CX; by = CY; cifras(); bx += 4; pa = Q[ROTULOS+184]; escribir()
+    fila = BOTONES; i = NB
+    while i:
+        a = Q[fila+32]; b = Q[fila+40]; c = 0
+        if a == 0 and b << 12 == meta: c = 1
+        if a == 1 and viaje: c = 1
+        if a == 2 and pausa: c = 1
+        if a == 3 and b == iguales: c = 1
+        if a == 4 and b == tercera: c = 1
+        bx = Q[fila]; by = Q[fila+8]; bw = Q[fila+16]; bh = Q[fila+24]; tinta = FONDO
+        if c: tinta = ORO
+        caja(); tinta = TINTA
+        if c: tinta = TINTA+128
+        bx = Q[fila+56]; by = Q[fila+64]; pa = Q[fila+48]; escribir(); fila += 80; i -= 1
+    tinta = TINTA; nt = ROTULOS; ancha = 21; coma = 0; nu = s >> 12; bx = 14; by = 6; cifras(); bx += 8; pa = Q[ROTULOS+88]; escribir()
+    bx = 14; by = 52; i = 0
+    if s > 3*4096: i = 1
+    if s > 4*4096: i = 2
+    if s & 4095:
+        i = 3
+        if meta < s: i = 4
+    if tercera: i = 5
+    pa = Q[ROTULOS + 208 + (i << 3)]; escribir()
+
+def pintar(): altura(); mirar(); puntos(); aro(); tablero(); empacar(); cuadros += 1; sucio = 0
+
+def avanzar():
+    if s < meta: s += PASITO
+    elif s > meta: s -= PASITO
+    elif viaje:
+        espera -= 1
+        if espera == 0:
+            espera = DESCANSO
+            if meta < 12*4096: meta += 4096
+            else: viaje = 0
+    i = 0
+    while i < 9: Q[TIEMPO + (i << 3)] = Q[TIEMPO + (i << 3)] + Q[PASO + (i << 3)] & 131071; i += 1
+
+def boton():
+    if et == 0: meta = ex << 12; viaje = 0
+    if et == 1:
+        viaje = viaje ^ 1; espera = DESCANSO
+        if viaje and s >= 12*4096: s = 3*4096; meta = s
+    if et == 2: pausa = pausa ^ 1
+    if et == 3: iguales = ex
+    if et == 4: tercera = ex
+    if et < 2: pausa = 0
+    sucio = 1; resto = 33
+
+def todo():
+    s = 3*4096; meta = s; viaje = 1; espera = DESCANSO; resto = 33; vivo = 1; giros = 1; filas = 3; gui = GUION; yaw = 300 << 22; pitch = 80 << 22
+    pintar(); pk = 43; pa = TIT; pb = LT; pedido()
+    while vivo:
+        esperar()
+        if vivo:
+            if pausa == 0: avanzar()
+            pintar()
+        if limite and cuadros >= limite: vivo = 0
+    if limite: pk = 1; pa = 0; pb = PTS; pedido(); pa = SALIDA; pb = ancho; pedido()

@@ -1115,3 +1115,38 @@ del radio de una raya, y no falta dibujar ninguno.
 pareja no prueba que nuestro espacio sea la sombra de otro.
 
 **Reproducir:** `python janax/esfera.py <carpeta>`, armar `janax/esfera.jsm` con Janax y correr `python janax/esfera_pruebas.py <carpeta> <janaxos.exe>`.
+
+## La torre de dimensiones (idea del Capitán)
+
+> *"Y si la tercera teje todo, y la cuarta se teje sobre la tercera toda usando sólo la cuarta, y así con todas... formando una multidimensionalidad
+> plena."* — Nicolás Astorga
+
+![La torre con siete dimensiones](torre-siete.png)
+
+La tercera es una bola llena. De cada uno de sus puntos sale un hilo que usa sólo la cuarta; de cada punto de eso, un hilo de la quinta, y así.
+Comparamos tres maneras de tejerla con 1.000.000 de puntos. "Lleno" es 10 % dividido por la parte de los puntos que tiene la capa más cargada:
+
+| Cómo se teje | La tercera | El piso 12 |
+|---|---:|---:|
+| Redonda, un punto por hilo | 99,4 % | 11,8 % |
+| Redonda, con el piso de arriba lleno | 17,4 % | 99,5 % |
+| Hilos del mismo largo en cada piso | 100 % | 100 % |
+
+Las dos primeras filas son muestras al azar, donde 99,4 % ya es lleno. La tercera es exacta por construcción. Si el cuerpo tiene que ser redondo, queda
+lleno un piso o el otro, porque cerca del borde hay menos lugar para el hilo. Si en cada piso todos los hilos miden lo mismo, **todos los pisos quedan
+llenos a la vez**, para cualquier cantidad de pisos y con cualquier largo. También si cada piso tiene hilos la mitad de largos que el anterior: así
+entran infinitas dimensiones en un cuerpo de tamaño finito.
+
+**En Janax** ([`janax/torre.txt`](../janax/torre.txt)), 6.000 puntos repartidos parejo, no al azar, van y vienen por sus hilos. Cada hilo apunta a un lado
+distinto de la pantalla para poder verlo; esa dirección es un dibujo. Al girar la bola los hilos no giran, porque son perpendiculares a la tercera.
+
+![La misma torre de doce dimensiones, vista desde la tercera](torre-desde-la-tercera.png)
+
+**Control.** En 19 viajes, numpy ubica los puntos por su cuenta: todos los pisos quedan llenos al 99,8 % o más. De a dos pisos, en una tabla de 5 por 5,
+ninguna celda se aparta más de 4,6 % de su parte. Desde la tercera, la imagen de la torre con 3 dimensiones y con 12 es la misma: **0 celdas distintas**.
+
+**Qué no dice.** El cuerpo es un producto de espacios, una construcción conocida; la física usa productos así para imaginar dimensiones extra pequeñas. La
+torre entera no es una esfera: lo es su sombra en la tercera. Y como esa sombra no cambia, mirar dónde están las cosas no alcanza para saber si hay hilos.
+Habría que buscar una huella del movimiento a lo largo de ellos.
+
+**Reproducir:** `python janax/torre.py <carpeta>`, armar `janax/torre.jsm` con Janax y correr `python janax/torre_pruebas.py <carpeta> <janaxos.exe>`.
