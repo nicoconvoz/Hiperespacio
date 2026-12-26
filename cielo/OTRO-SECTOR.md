@@ -44,6 +44,20 @@ multiperiódica. [Barac et al.](https://arxiv.org/abs/2207.00343) publican sólo
 cubrió Gaia DR3, GCVS, VSX, los catálogos de Rodríguez (2000), Antoci (2019) y Barac (2022), y buscadores generales. No se pudo
 consultar ADS ni SIMBAD, así que **no haberlos encontrado no prueba que sean nuevos**.
 
+**Segunda búsqueda (2026-12-25).** Nicolás Astorga buscó por su cuenta y encontró publicados sólo los dos primeros. Se repitió por
+separado, con los nombres WZ Scl, HD 9065, HIP 6888, HR 431 y TIC 70489756, en buscadores generales y en los textos completos de
+OpenAlex: **9,687 y 12,330 tampoco aparecieron**. En la tabla de Barac et al. (2022) la estrella figura con un solo ritmo, 10,42. Sus
+autores aclaran que miden el dominante y no hacen el análisis completo.
+
+Falta revisar:
+
+- Un trabajo de 2026 con los espectros de [4.681 estrellas de este tipo](https://arxiv.org/abs/2609.32418). Su texto no la nombra, pero su
+  [archivo de figuras](https://doi.org/10.5281/zenodo.22064659) no se abrió.
+- El [archivo de observaciones sin publicar de 1979 a 1981](https://doi.org/10.1086/130872), que la menciona.
+- ADS, que pide una comprobación manual, y SIMBAD, que no respondía.
+
+Hasta entonces: **no encontrados en dos búsquedas**, que no es lo mismo que nuevos.
+
 **Reproducir.** Bajar `tess2018263035959-s0003-0000000070489756-0123-s_lc.fits` del archivo MAST (2 MB) y correr
 `python otro_sector.py <archivo>`. Huella SHA-256: `911274520c785f22ac34dc716aaa3aa46be745a06e286bfb2c943a821b19b75b`.
 El sector 30 (2020) también la observó y queda sin mirar, en reserva.
