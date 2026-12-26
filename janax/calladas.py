@@ -24,7 +24,7 @@ def lugar(n):
 R = 8*(NOTAS+1); TOPE = 1700
 SENO, COLOR, TINTA, BOTONES, ROTULOS, GUION, CABEZA, CLAVES, NOTA, PESO, ESPONJA, BULTO = lugar(8*8192), lugar(8*31), lugar(256), lugar(80*40), lugar(8*32), lugar(40*100), lugar(32), lugar(24*(NOTAS+1)), lugar(80), lugar(80), lugar(8*BORDE), lugar(8*1100)
 RITMO, RITMO2, GRITO, SUBE, VENTANA, FIN, PRONTO, CUENTA_ECO, DERIVA = [lugar(R) for _ in range(9)]; LISTAS = lugar(32); LINEAS = lugar(24*30)
-OYE, FUERZA, MARCA, ALTURA = lugar(16*TOPE), lugar(8*TOPE), lugar(24*24), lugar(8*1440); POZO = libre
+OYE, FUERZA, MARCA, ALTURA, TOCADAS = lugar(16*TOPE), lugar(8*TOPE), lugar(24*24), lugar(8*1440), lugar(64); POZO = libre
 FRENA, TIRA, EMPUJE = [round(x) for x in ((1-.04*HB/2)/(1+.04*HB/2)*2**30, 2**30/48/(1+.04*HB/2), HB**2/4*2**20/(1+.04*HB/2))]
 def ritmo(z, d): return 2*math.asin(math.sqrt(z)*d/2)       # the turn of an instant that gives exactly the square z in steps of d
 def grito(z): return round(38*math.sqrt(z)*8/PASOS)         # pictures the shout lasts: long enough not to be taken for the next note

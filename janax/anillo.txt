@@ -86,12 +86,9 @@ def hallar():                                  # the notes it heard, from low to
         i += 1
 
 def cantar():
-    calla -= 1
-    if calla <= 0:
-        calla = 15
-        if canta < hallados:
-            i = Q[HALLA + (canta << 3)]; son = i >> 1; lado = 104 - 80*(i & 1); fuerte = 50 + 65*Q[FUERZA + (i << 3)]//pico; tocar(); canta += 1
-        else: canta = 99; giros = 0
+    if canta < hallados:                       # one each time, and nothing is drawn in between: the time goes by the clock
+        i = Q[HALLA + (canta << 3)]; son = i >> 1; lado = 104 - 80*(i & 1); fuerte = 50 + 65*Q[FUERZA + (i << 3)]//pico; tocar(); canta += 1; resto = COMPAS
+    else: canta = 99; giros = 0
 
 def anillo():
     i = 0; f = ahora+8; b = ESTELA; c = TONO   # each cell goes a quarter of the way to its colour: it leaves a trail and does not flash
@@ -164,12 +161,17 @@ def tablero():
 def pintar(): anillo(); barras(); tablero(); empacar(); cuadros += 1; sucio = 0
 
 def tocar():                                   # the place son of the scale aloud, at its exact pitch, with this strength and from this side
-    sones += 1
+    Q[DIARIO + ((sones & 127) << 3)] = (canal+1 & 7) << 40 | cuadro << 24 | son << 14 | lado << 7 | fuerte; sones += 1
     if sonido:
-        a = CLAVES + (son << 4); canal = canal+1 & 7; b = canal; pk = 44; pb = 0; pa = 0xC0 | b | INSTRUMENTO << 8; pedido(); pa = 0xB0 | b | 10 << 8 | lado << 16; pedido()
+        a = CLAVES + (son << 4); canal = canal+1 & 7; b = canal; pk = 44; pb = 0; pa = 0x80 | b | Q[TOCADAS + (b << 3)] << 8; pedido(); Q[TOCADAS + (b << 3)] = Q[a]; pa = 0xC0 | b | INSTRUMENTO << 8; pedido(); pa = 0xB0 | b | 10 << 8 | lado << 16; pedido()
         pa = 0xE0 | b | Q[a+8] << 8; pedido(); pa = 0x90 | b | Q[a] << 8 | fuerte << 16; pedido()
 
-def gritar(): empezar(); son = 340; fuerte = 120; lado = 64; tocar()
+def soltar():                                  # every note is let go, so that the next melody starts clean and always the same
+    pk = 44; pb = 0; i = 0
+    while i < 8: pa = 0x80 | i | Q[TOCADAS + (i << 3)] << 8; pedido(); i += 1
+    canal = 0
+
+def gritar(): empezar(); soltar(); son = 340; fuerte = 120; lado = 64; tocar()
 
 def boton():
     if et == 1: gritar()
@@ -201,7 +203,7 @@ def todo():
             if pausa == 0 and giros:
                 if cuadro < CUADROS:
                     oir(); espectro()
-                    if cuadro == CUADROS: hallar(); calla = 15
+                    if cuadro == CUADROS: hallar(); resto = 2*COMPAS
                 else: cantar()
             pintar()
         if limite and cuadros >= limite: vivo = 0

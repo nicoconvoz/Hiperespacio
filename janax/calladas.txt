@@ -197,10 +197,15 @@ def pintar():
 def tocar():                                   # the note son aloud, at its exact pitch, with this strength and from this side; each one on a channel of its own, so that it does not bend the last
     sones += 1
     if sonido:
-        a = CLAVES + 24*son; canal = canal+1 & 7; b = canal; pk = 44; pb = 0; pa = 0xC0 | b | INSTRUMENTO << 8; pedido(); pa = 0xB0 | b | 10 << 8 | lado << 16; pedido()
+        a = CLAVES + 24*son; canal = canal+1 & 7; b = canal; pk = 44; pb = 0; pa = 0x80 | b | Q[TOCADAS + (b << 3)] << 8; pedido(); Q[TOCADAS + (b << 3)] = Q[a]; pa = 0xC0 | b | INSTRUMENTO << 8; pedido(); pa = 0xB0 | b | 10 << 8 | lado << 16; pedido()
         pa = 0xE0 | b | Q[a+8] << 8; pedido(); pa = 0x90 | b | Q[a] << 8 | fuerte << 16; pedido()
 
-def gritar(): son = nota; fuerte = 120; lado = 64; tocar()
+def soltar():                                  # every note is let go, so that the next melody starts clean and always the same
+    pk = 44; pb = 0; i = 0
+    while i < 8: pa = 0x80 | i | Q[TOCADAS + (i << 3)] << 8; pedido(); i += 1
+    canal = 0
+
+def gritar(): soltar(); son = nota; fuerte = 120; lado = 64; tocar()
 
 def boton():
     if et == 1: empezar(); gritar()

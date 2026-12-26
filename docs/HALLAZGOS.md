@@ -1365,6 +1365,10 @@ El programa sólo sabe el ancho de cada piso; escucha cinco vueltas y canta las 
 ventana terminan con las mismas celdas que numpy, y cada nota oída cae a menos de 0,035 de la exacta. Destellos: 0,4 % del bloque en el peor de los tres casos
 medidos, contra 25 %. Se midió el volumen en los parlantes. Usa 15 % de un núcleo, y 1 % cuando termina.
 
+**La segunda melodía sonaba distinta.** Lo oyó el Capitán: nunca se soltaban las notas, y las viejas quedaban debajo de las nuevas. Ahora cada melodía suelta todo antes
+de empezar, y una prueba exige que dos gritos iguales den los mismos sonidos. El canto va por tiempo y no por cuadros. Los golpes de cada paso de la onda siguen a la
+pantalla, y entre una vuelta y otra se pueden correr hasta medio segundo.
+
 **Límites.** Es una simulación de ondas en tubos que se angostan, física conocida; no se buscó si alguien ya estudió este anillo. La forma es una construcción nuestra, distinta de la torre
 donde todos los hilos están en cada punto, y no dice que exista en el mundo. Los pisos infinitos no se miden: se deducen de la tendencia y de la suma de estorbos.
 

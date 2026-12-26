@@ -18,7 +18,7 @@ def anillo(N, bat, solo, cuadros):
     return u, v
 def clic(f, a, v): x, y = next((b[0]+5, b[1]+5) for b in e.BOT if b[4:6] == (a, v)); return [(f, 2, x, y, 1), (f, 3, x, y, 1)]
 E = {f'p{N}_b{b}_s{s}': (e.CUADROS+260, clic(2, 3, N) + clic(3, 6, b) + clic(4, 4, s)) for N, b, s in ((1, 128, 1), (2, 64, 0), (3, 64, 1), (6, 128, 1), (10, 64, 0), (10, 64, 1), (4, 0, 1), (10, 0, 0), (10, 512, 0), (6, 896, 1), (8, 192, 1))}
-E['vaiven'] = (300, clic(20, 3, 10) + clic(40, 6, 512) + clic(60, 2, 0) + clic(60, 2, 0) + clic(80, 5, 0) + clic(100, 3, 3) + clic(101, 6, 896)); E['pausa'] = (60, clic(50, 2, 0) + clic(50, 5, 0)); E['cruce'] = (105, [])
+E['vaiven'] = (300, clic(20, 3, 10) + clic(40, 6, 512) + clic(60, 2, 0) + clic(60, 2, 0) + clic(80, 5, 0) + clic(100, 3, 3) + clic(101, 6, 896)); E['pausa'] = (60, clic(50, 2, 0) + clic(50, 5, 0)); E['cruce'] = (105, []); E['dos_vueltas'] = (2000, clic(654, 1, 0))
 def uno(n):
     cuadros, ev = E[n]; d = os.path.join(S, 'a_'+n); os.makedirs(d + '/casa', exist_ok=True)
     subprocess.run([sys.executable, J+'/anillo.py', d, str(cuadros), ';'.join(','.join(map(str, x)) for x in ev)], check=True, capture_output=True); shutil.copy(S+'/anillo.bin', d); mem = json.load(open(d+'/anillo.mapa.json'))
@@ -33,6 +33,8 @@ def uno(n):
             hay = am.notas(N, p); peor = max([abs(hay-w).min() for w in l], default=0); bien &= peor < .035
             fuerte = [w for w in hay if .5 < w < 6.4 and lados <= 192 and abs((np.sin if p else np.cos)(w*lados*np.pi/512)) > .5]; faltan = [round(float(w), 2) for w in fuerte if min([abs(w-z) for z in l], default=9) > .035]; bien &= not faltan; s += f" ; peor {peor:.3f} faltan {faltan}"
         bien &= bool(oro) and (not azul if b in (0, 512) else bool(azul)) and v('giros') == 0
+    if n == 'dos_vueltas':                      # the same shout twice: the same melody, on the same channels
+        t = q(e.DIARIO, 128)[:v('sones')].tolist(); k = len(t)//2; igual = t[:k] == t[k:]; bien &= igual and k > 20; s += f"; dos vueltas de {k} sonidos {'iguales' if igual else 'DISTINTAS'}, pintados {v('cuadros')}"
     i = o.find(b'NUBE\x03', base+e.POZO+e.CUARTO-e.ONDA_A); T = e.W*e.H; m = np.unpackbits(np.frombuffer(o, 'u1', T//8, i+28), bitorder='little').astype(bool); im = np.zeros((T, 3), 'u1'); im[m] = np.frombuffer(o, 'u1', 3*int(m.sum()), i+28+T//8).reshape(-1, 3); e.g.Image.fromarray(im.reshape(e.H, e.W, 3)).save(f'{S}/a_{n}.png')
     return bien, f"{n}: {N} pisos, celda {b}, {c} cuadros, sonidos {v('sones')}; celdas distintas {malas}; {s}: {'EXACTO' if bien else 'DISTINTO'}"
 if __name__ == '__main__':

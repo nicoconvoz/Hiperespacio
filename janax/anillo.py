@@ -10,14 +10,14 @@ import suena
 from suena import g, clave, COMUNES, Tejedor
 sys.argv = argv; AQUI, W, H, A4 = g.AQUI, g.W, g.H, g.A4
 NODOS, PASOS, CUADROS, BINES, UNO = 1024, 8, 640, 576, 1 << 30     # cells of the ring, instants a picture, pictures it listens (five turns), places of the scale
-IZQ, EJE, CX, CY, RADIO, INSTRUMENTO, W0, DW = 60, 610, 330, 320, 170, 11, .4, .0106
+IZQ, EJE, CX, CY, RADIO, INSTRUMENTO, W0, DW, COMPAS = 60, 610, 330, 320, 170, 11, .4, .0106, 770     # a beat of the melody, in thousandths of a second: a choice for the ear
 PEDIDOS, EV, VARS, TIT, VTOPE = 0x100, 0x200, 0x600, 0x400, 0x1800
 libre = VTOPE
 def lugar(n):
     global libre
     a = libre; libre += (n+7) & ~7; return a
 SENO, COLOR, TINTA, BOTONES, ROTULOS, GUION, CABEZA, CLAVES, BULTO, RITMO, VALOR, LUGARES, LINEAS = lugar(8*8192), lugar(8*31), lugar(256), lugar(80*30), lugar(8*32), lugar(40*100), lugar(32), lugar(16*BINES), lugar(8*73), lugar(8*BINES), lugar(8*BINES), lugar(24*8), lugar(24*30)
-ANCHO, HALLA, FUERZA = lugar(8*NODOS), lugar(8*24), lugar(16*BINES); POZO = libre
+ANCHO, HALLA, FUERZA, DIARIO, TOCADAS = lugar(8*NODOS), lugar(8*24), lugar(16*BINES), lugar(8*128), lugar(64); POZO = libre
 def ritmo(i): return W0 + DW*i                              # the ring has radius 1, and the wave runs one radius in a unit of time
 def pixeles():                                  # the right half of the band: cell of the screen, cell of the ring, twice the distance to the middle line, jump to its mirror
     o = []
