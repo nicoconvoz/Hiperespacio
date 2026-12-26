@@ -1329,8 +1329,8 @@ La torre tiene infinitos pisos y mide 1: el primero es la mitad, y todos los dem
 **Lo que se eligió para medir.** Cada piso es un tubo con la mitad de largo **y** la mitad de ancho que el anterior. El ancho del primero también es una
 elección (radio 1/2, con el anillo de radio 1), y cambia los números cuando la onda gira por el hilo. Con un número finito de pisos, el último llega hasta la punta.
 
-**La punta se cierra de a poco.** Como el largo y el ancho bajan juntos, todos los pisos le estorban lo mismo a una onda lenta. Diez pisos estorban diez
-veces lo que uno, y con infinitos el estorbo no tiene fin. Parte de la energía que cruza de una torre a la otra por la punta, onda de ritmo 1:
+**La punta se cierra de a poco.** Como el largo y el ancho bajan juntos, cada piso que se agrega le suma el mismo estorbo a una
+onda lenta, y con infinitos el estorbo no tiene fin. Parte de la energía que cruza de una torre a la otra por la punta, onda de ritmo 1:
 
 | Pisos | 1 | 3 | 6 | 10 | 30 | 100 |
 |---|---:|---:|---:|---:|---:|---:|
@@ -1338,6 +1338,9 @@ veces lo que uno, y con infinitos el estorbo no tiene fin. Parte de la energía 
 
 Baja como 3,93 dividido el cuadrado de los pisos. Un golpe corto pasa mejor (47 % con diez pisos), pero también se corta. En el límite, el círculo cierra para el que
 lo mira y la onda sólo pasa de una torre a la otra **por la base**.
+
+**La mitad es la frontera.** Si el ancho baja más despacio que a la mitad, la punta queda abierta: a 0,6 por piso cruza 13 % aunque haya 60 pisos. A la mitad o más
+rápido, se cierra. El detalle, con los esbozos de demostración, está en [el informe para Yui](anillo-para-yui.md).
 
 **Dos escalas.** Cada nota es de las *parejas* (las dos torres hacen lo mismo) o de las *espejadas* (cuando una sube, la otra baja). Con uno o dos pisos las dos
 escalas coinciden. Desde tres se separan, y con muchos quedan intercaladas:

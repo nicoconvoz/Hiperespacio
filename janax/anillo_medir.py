@@ -55,3 +55,7 @@ if __name__ == '__main__':
         for b in (0, 64, 512):
             y = oir(N, b); e, i = y.sum(1), y[:, 0]-y[:, 1]; p = picos(e); s = 'nada' if np.abs(i).max() < 1e-9 else T(picos(i)); print(f"red, {N} pisos, celda {b}: parejas {T(p)} | espejadas {s}")
     for m in (1, 2): print(f"gira {m} por el hilo, 10 pisos:", T(notas(10, 0, m, 13.)), '|', T(notas(10, 1, m, 13.)))
+    print("si el ancho no baja a la mitad sino a otra parte: cruza la punta (%), ritmo 1, con 3 10 30 60 pisos:"); mitad = pisos
+    for q in (.3, .4, .5, .55, .6, .7, .85, 1.):
+        pisos = lambda N: [(l, .5*q**k) for k, (l, _) in enumerate(mitad(N))]; print(f"{q:.2f}:", T(100*cruza(1, N) for N in (3, 10, 30, 60)))
+    pisos = mitad
