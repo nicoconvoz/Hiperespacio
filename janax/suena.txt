@@ -1,11 +1,12 @@
 # The tower that sounds, in the small language of tejedor.py. pedido, caja, escribir, empacar and esperar come from geometria.txt.
 # What lies over one single point of the third: a closed thread of the fourth, 64 cells across, and one of the fifth, ny cells up.
+# The wave that is heard runs fast and is not shown; the one on the picture is the same in slow motion, so that nothing flashes.
 # A tap leaves a bump there; the wave runs along both, and its notes come out of what is heard at the tapped cell. Nothing knows the formula.
 
 def golpear():                                 # the threads at rest, but for a bump at the cell (golx, goly)
     i = 0; muestras = 0; pasos = 0; binario = PRIMERO; nm = 0; hecho = 0; prendidas = 0; pico = 1
-    while i < 8*64*64: Q[ONDA1+i] = 0; Q[ONDA2+i] = 0; i += 8
-    ahora = ONDA1; antes = ONDA2; i = 0
+    while i < 8*64*64: Q[ONDA1+i] = 0; Q[ONDA2+i] = 0; Q[ONDA3+i] = 0; Q[ONDA4+i] = 0; i += 8
+    ahora = ONDA1; antes = ONDA2; ver = ONDA3; veran = ONDA4; vistos = 0; maximo = 0; i = 0
     while i < BINES: Q[ESPEC + (i << 3)] = 0; i += 1
     i = 0
     while i < ny:
@@ -15,7 +16,7 @@ def golpear():                                 # the threads at rest, but for a 
             b = j - golx & 63
             if b > 32: b = 64 - b
             c = a*a + b*b
-            if c < 64: c = Q[GOLPE + (c << 3)]; Q[ONDA1 + ((i << 6) + j << 3)] = c; Q[ONDA2 + ((i << 6) + j << 3)] = c
+            if c < 64: c = Q[GOLPE + (c << 3)]; Q[ONDA1 + ((i << 6) + j << 3)] = c; Q[ONDA2 + ((i << 6) + j << 3)] = c; Q[ONDA3 + ((i << 6) + j << 3)] = c; Q[ONDA4 + ((i << 6) + j << 3)] = c
             j += 1
         i += 1
 
@@ -75,15 +76,15 @@ def repasar():
 def mapa():                                    # the wave: gold where it goes one way, blue where it goes the other
     alto = 9
     if ny == 1: alto = 36
-    arriba = MEDIO - (ny*alto >> 1); i = 0; m = 1
+    arriba = MEDIO - (ny*alto >> 1); i = 0; m = maximo - maximo//64 + 1       # the strongest place sets the colours, and is let go little by little
     while i < ny << 9:
-        a = Q[ahora+i]
+        a = Q[ver+i]
         if a < 0: a = -a
         if a > m: m = a
         i += 8
-    i = 0; by = arriba; bh = alto; bw = 9; m = m//15 + 1
+    i = 0; by = arriba; bh = alto; bw = 9; maximo = m; m = m//15 + 1
     while i < ny:
-        j = 0; bx = IZQ; f = ahora + (i << 9)
+        j = 0; bx = IZQ; f = ver + (i << 9)
         while j < 64: tinta = Q[COLOR + 120 + (Q[f + (j << 3)]//m << 3)]; caja(); bx += 9; j += 1
         by += alto; i += 1
     bx = IZQ + 9*golx + 3; by = arriba + alto*goly + (alto >> 1) - 1; bw = 3; bh = 3; tinta = BLANCO; caja()
@@ -121,9 +122,8 @@ def pintar(): mapa(); tablero(); empacar(); cuadros += 1; sucio = 0
 
 def avanzar():
     i = 8
-    while i:
-        if muestras < MUESTRAS: Q[OIDO + (muestras << 3)] = Q[ahora + ((goly << 6) + golx << 3)]; muestras += 1
-        paso(); paso(); i -= 1
+    while i and muestras < MUESTRAS: Q[OIDO + (muestras << 3)] = Q[ahora + ((goly << 6) + golx << 3)]; muestras += 1; paso(); paso(); i -= 1
+    a = ahora; b = antes; c = pasos; ahora = ver; antes = veran; paso(); ver = ahora; veran = antes; vistos += 1; ahora = a; antes = b; pasos = c     # one instant a frame for the eye
     if hecho == 0: analizar()
     if acorde:                                 # the notes that were heard, one after the other, from low to high
         espera -= 1

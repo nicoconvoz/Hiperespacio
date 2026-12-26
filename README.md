@@ -58,6 +58,9 @@ go run ./cmd/gusano     # el agujero de gusano, en unos dos minutos
 
 Sin dependencias: solo la biblioteca estándar de Go.
 
+**Si sos fotosensible:** hay figuras en movimiento. Se midieron y se frenaron para que no destellen, pero no es una garantía médica.
+[Qué se midió](docs/HALLAZGOS.md#que-nadie-se-sienta-mal-al-mirar-pedido-del-capitán).
+
 ## Qué afirma y qué no
 
 Hiperespacio publica **mediciones de matemática conocida** (F₁, la prueba de

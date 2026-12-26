@@ -3,8 +3,9 @@ shadow of the table checked to be a true one. Usage: python siete_control.py <Ja
 import math, re, struct, sys, zlib
 import siete
 N, D = 696, 7; OJO = 24; F = round((N/2 - 4)*math.sqrt(OJO*OJO - 7)/math.sqrt(7)); M = siete.matrices(); CADA = int(sys.argv[2])
-FIN = 32*D; assert len(M) == FIN+1
-for A in M[96:]:                               # three perpendicular rows of length 1: a straight shadow of the true figure
+S = 64; FIN = S*D       # frames a direction takes to unfold; the figure turns 32 a direction meanwhile, and 2 a frame at the end
+assert len(M) == FIN+1
+for A in M[3*S:]:                               # three perpendicular rows of length 1: a straight shadow of the true figure
     for i in range(3):
         for j in range(3): assert abs(sum(a*b for a, b in zip(A[i], A[j])) - (i == j)) < 1e-9
 salto = max(abs(a-b) for A, B in zip(M, M[1:]) for x, y in zip(A, B) for a, b in zip(x, y)); print(f"{len(M)} sombras; el mayor salto entre dos pasos: {salto:.3f} de medio lado")
@@ -19,7 +20,7 @@ def nubes():
         yield img; i = c
 rot = lambda u, v, t: (u*math.cos(t)-v*math.sin(t), u*math.sin(t)+v*math.cos(t))
 def proyecta(f):
-    s = min(f, FIN); dim = -(-s//32); C = [[M[s][r][k] for r in range(3)] for k in range(D)]; a, yaw = (2*math.pi*t/1024 for t in (8*max(0, f-FIN), s-FIN))
+    s = min(f, FIN); dim = -(-s//S); C = [[M[s][r][k] for r in range(3)] for k in range(D)]; a, yaw = (2*math.pi*t/1024 for t in (2*min(512, max(0, f-FIN)), s//(S//32) - 32*D))
     for p, q in ((0, 4), (1, 5), (2, 6)):
         for r in range(3): C[p][r], C[q][r] = rot(C[p][r], C[q][r], a)
     P = []
@@ -46,4 +47,4 @@ for n, img in enumerate(nubes()):
     print(f"cuadro {CADA*n:3d}: dimension {dim}, {len(p)} puntos, {hilos} hilos, {sum(lit)} celdas; faltan {faltan}, sobran {sobran}")
     if len(sys.argv) > 3: png(img, f"{sys.argv[3]}{n}.png")
 m = re.search(rb'([0-9a-f]{16}) ([0-9a-f]{16}) ([0-9a-f]{16}) \n', data); print("Janax conto:", *(int(v, 16) for v in m.groups()), "(cuadros, puntos, hilos)")
-bien &= n >= (FIN+128)//CADA; print("EXACTO" if bien else "DISTINTO"); sys.exit(not bien)
+bien &= n >= (FIN+512)//CADA; print("EXACTO" if bien else "DISTINTO"); sys.exit(not bien)

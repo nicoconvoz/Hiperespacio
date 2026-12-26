@@ -1,11 +1,12 @@
 """Control of adentro.jsm: the frames Janax drew against the same view computed apart, in floating point and by brute
 force: every plane, every image of every fold, the graph's own distances. Only the colour table is shared.
-Usage: python adentro_control.py <Janax output, dumped> [png prefix]"""
+Usage: python adentro_control.py <Janax output, dumped> [png prefix or -] [frames between dumps]"""
 import struct, sys
 from collections import deque
 import numpy as np
 from PIL import Image
 import adentro as A
+CADA = int(sys.argv[3]) if len(sys.argv) > 3 else 40
 L = A.L; data = open(sys.argv[1], 'rb').read(); FARF = L/2
 TAB = np.array([[[[[A.color(b, c, m, k, l) for l in range(64)] for k in range(4)] for m in range(16)] for c in range(2)] for b in range(2)], dtype=float)
 puertas = {d: 1 for d in A.DOORS}
@@ -80,15 +81,15 @@ while i + 64 < len(data) and data[i+64:i+69] == b'NUBE\x03':
     x, y, z, yaw, pitch, r, c, front = struct.unpack_from('<8q', data, i); N = struct.unpack_from('<H', data, i+64+24)[0]; o = i+64+28+N*N//8
     img = np.frombuffer(data, np.uint8, 3*N*N, o).reshape(N, N, 3); p = np.array([x, y, z])/A.Q16
     if front >= 0:                            # where it cried: the last cry of the voyage
-        k = max(j for j in range(len(P)) if P[j][5] and j < 40*n); g = P[k]; s = tuple((v+A.Q16//2)//A.Q16 % L for v in g[:3]); dist = distancias(s + V[k])
-    if n: assert (x, y, z, yaw, pitch) == P[40*n-1][:5] and (r, c) == V[40*n-1], (n, (x, y, z, yaw, pitch, r, c), P[40*n-1], V[40*n-1])
+        k = max(j for j in range(len(P)) if P[j][5] and j < CADA*n); g = P[k]; s = tuple((v+A.Q16//2)//A.Q16 % L for v in g[:3]); dist = distancias(s + V[k])
+    if n: assert (x, y, z, yaw, pitch) == P[CADA*n-1][:5] and (r, c) == V[CADA*n-1], (n, (x, y, z, yaw, pitch, r, c), P[CADA*n-1], V[CADA*n-1])
     ref, hoja, capa = mirada(N, p, yaw, pitch, r, c, front, dist); igual = (np.abs(ref - img).max(axis=2) <= 12); frac = igual.mean(); peor = min(peor, frac)
     # a border may fall on the next cell: wrong only if no neighbour of the exact view has the colour drawn
     cerca = np.zeros((N, N), bool); R = np.pad(ref, ((1, 1), (1, 1), (0, 0)), mode='edge')
     for a in range(3):
         for b in range(3): cerca |= np.abs(R[a:a+N, b:b+N] - img).max(axis=2) <= 12
     print(f"vista {n:2d} N={N} hoja {r or 9} capa {c} grito {front:2d}: iguales {100*frac:.2f} %, a una celda {100*cerca.mean():.3f} %; hojas a la vista {len(np.unique(hoja))}, del otro lado {100*(capa != c).mean():.1f} %")
-    if len(sys.argv) > 2: Image.fromarray(img).resize((696, 696), 0).save(f"{sys.argv[2]}{n}.png")
+    if len(sys.argv) > 2 and sys.argv[2] != '-': Image.fromarray(img).resize((696, 696), 0).save(f"{sys.argv[2]}{n}.png")
     i = o + 3*N*N; n += 1
 assert n, 'no frame found'
 print(f'{n} vistas; la peor, {100*peor:.2f} % iguales')

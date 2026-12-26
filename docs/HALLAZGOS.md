@@ -1184,3 +1184,28 @@ Avanzan a 1,000, 0,893, 0,706 y 0,554 de la velocidad máxima; la fórmula da 1,
 **Qué no dice.** Es la física conocida de Kaluza y Klein aplicada a esta torre, en una simulación. Nadie observó estas notas en el universo. El
 experimento de gravedad de [Lee y colaboradores (2020)](https://arxiv.org/abs/2002.11761) limita el radio de la mayor dimensión extra a menos de 30 µm bajo
 sus supuestos; trasladado a un hilo cerrado son unos 0,19 mm de largo. No calculamos si ese límite vale tal cual para la torre.
+
+## Que nadie se sienta mal al mirar (pedido del Capitán)
+
+Las imágenes que destellan pueden provocar crisis en personas fotosensibles. El Capitán vio que los gráficos iban demasiado rápido y pidió cuidarlo. Se midió
+todo lo que se mueve con [`janax/destellos.py`](../janax/destellos.py), según el criterio de destellos generales de WCAG 2.3.1: no más de tres por segundo en más
+de un cuarto de un bloque de 341 × 256. El medidor es más estricto que la norma, porque suma zonas que no destellan a la vez.
+
+| Qué | Antes | Ahora |
+|---|---:|---:|
+| Tejido dimensional | 100 % | 0 % |
+| La dimensión 7 | 99,7 % | 0,2 % |
+| Dimensiones que se arman | 58,2 % | 0 % |
+| `nube-viva.gif` | 70,8 % | 2,1 % |
+| `nube-real.gif` | 31,4 % | 0,4 % |
+| La torre que suena, con un hilo | 33 % | 0 % |
+| Geometría en movimiento, la página | 27,8 % | 13,8 % |
+
+Es la parte del bloque que destella más de tres veces por segundo; el límite es 25 %. Las demás ventanas ya estaban por debajo de 10 %.
+
+Los remedios: en las figuras y en el tejido cada punto cambia de color de a poco, como una estela, y así no destella aunque la figura se sacuda con el mouse.
+La torre muestra su onda en cámara lenta, y la que se escucha corre aparte. En la página, el contorno se ve más tenue cuanto más rápido gira. Las animaciones
+tienen las mismas imágenes, al doble de tiempo.
+
+**No es un certificado.** No se midió el rojo saturado, que la norma trata aparte, ni se probó con personas. Quien sea fotosensible debe tener cuidado igual.
+Las versiones ya archivadas en Zenodo conservan las animaciones viejas.

@@ -59,9 +59,9 @@ func pisoPlaca() {
 		pal := image.NewPaletted(img.Bounds(), palette.Plan9)
 		draw.FloydSteinberg.Draw(pal, img.Bounds(), img, image.Point{})
 		cuadros = append(cuadros, pal)
-		demoras = append(demoras, 8)
+		demoras = append(demoras, 16) // lento, para que no destelle: janax/destellos.py
 	}
-	demoras[len(demoras)-1] = 200
+	demoras[len(demoras)-1] = 400
 	f, err := os.Create("docs/placa-vortice.gif")
 	if err == nil {
 		gif.EncodeAll(f, &gif.GIF{Image: cuadros, Delay: demoras})

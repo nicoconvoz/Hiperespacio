@@ -179,8 +179,8 @@ function draw(now){
     if(h){const g=(w.time-h)*pace()/3;k=g<.5?RAMP[1]:RAMP[1].map((v,j)=>{const m=Math.min(1,(g-.5)/2);return m<.5?v+(RAMP[2][j]-v)*m*2:RAMP[2][j]+(RAMP[3][j]-RAMP[2][j])*(m*2-1)})}else{k=RAMP[0];if(w.fade&&w.old?.[i])k=k.map((v,j)=>v+(RAMP[3][j]-v)*w.fade)}
     const m=flat?1:.62+.38*z,v=0xff000000|(k[2]*m&255)<<16|(k[1]*m&255)<<8|k[0]*m&255,x0=x|0,y0=y|0;for(let j=0;j<s2;j++)for(let l=0;l<s2;l++)if(x0+l>=0&&x0+l<W&&y0+j>=0&&y0+j<H)px[(y0+j)*W+x0+l]=v;
   }
-  c.putImageData(img,0,0);const M=N.pose(w.fig,w.angles);c.lineWidth=1.8*D;c.lineJoin='round';c.strokeStyle='#fff3cf';c.beginPath();
-  for(const L of edges)L.forEach((p,i)=>{const y=[0,0,0,1];for(let j=0;j<n;j++){let s=0;for(let k=0;k<n;k++)s+=M[k][j]*p[k];y[j]=s}const[t,u]=pr(...y);i?c.lineTo(t,u):c.moveTo(t,u)});c.stroke();
+  c.putImageData(img,0,0);const M=N.pose(w.fig,w.angles);c.lineWidth=1.8*D;c.lineJoin='round';c.strokeStyle='#fff3cf';c.globalAlpha=Math.min(1,2/(pace()||1));c.beginPath();
+  for(const L of edges)L.forEach((p,i)=>{const y=[0,0,0,1];for(let j=0;j<n;j++){let s=0;for(let k=0;k<n;k++)s+=M[k][j]*p[k];y[j]=s}const[t,u]=pr(...y);i?c.lineTo(t,u):c.moveTo(t,u)});c.stroke();c.globalAlpha=1; // a fast blade looks fainter, and does not flash (janax/destellos.py)
   const p=100*w.count/w.reach,full=w.count==w.reach,T=full?'100 %':(Math.min(99.9,Math.floor(p*10)/10)).toFixed(1).replace('.',',')+' %',d=w.turns;
   const g=d==1?'1 giro':d+' giros',who=st.o=='cuadrado'&&(st.k==2||st.lift=='recto')?['Cuadrado','Cubo','Teseracto'][st.k-2]+'. ':'',S=T+'|'+who+(d<need?`Con ${g} no llena ${B[n]}: necesita ${need}.`:F.star?(d?`${g} ${d==1?'llena':'a la vez llenan'} ${B[n]}.${d>need?' '+(need?`Con ${need} ya alcanza.`:'Ya es redonda: alcanza sin girar.'):''}`:`Ya es ${B[n]}: no necesita girar.`):`Tu figura no llega derecho del centro a la punta: usa ${g}${F.hole>.05?' y deja un hueco en el medio':''}.`);
   if(S!==shown){shown=S;const[x,y]=S.split('|');$('pct').textContent=x;if($('frase').textContent!==y)$('frase').textContent=y}

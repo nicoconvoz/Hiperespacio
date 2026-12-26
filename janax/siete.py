@@ -9,7 +9,7 @@ Usage: python siete.py <out folder> [dump one frame of every 2^k]
 import io, math, os, sys
 import dimensiones as d
 D = 7; ONE = 1 << 14
-MAT, COLS, END = 0xA000, 0x14000, 0x14000
+MAT, COLS, END = 0xA000, 0x1D000, 0x1D000
 def suave(t): return t*t*(3-2*t)
 def filas(n):                                  # the even look along n >= 3 directions: cos and sin of pi k/n, and the next harmonic
     R = [[math.cos(math.pi*k/n) for k in range(n)], [math.sin(math.pi*k/n) for k in range(n)], [math.cos(3*math.pi*k/n) for k in range(n)]]
@@ -89,7 +89,9 @@ def proyectar():
     d.perspectiva()
     w("jst j5, j15, 0"); w("jst j6, j15, 8"); w("jst j9, j15, 16"); K("j9", 32); w("jadd j15, j15, j9")
     w("jadd j8, j8, j1"); w("jsub j3, j3, j1"); w("jwend"); w("jret")
-d.DIMS, d.SIDE, d.HEBRA, d.THRS, d.YAW, d.PITCH = D, 2, 7, 1024, -D*d.STEPS, 0
+d.STEPS, d.FINAL, d.VUELVE = 64, 512, 2
+assert MAT + 168*(D*d.STEPS+1) <= COLS and COLS + 168 <= d.FRAME
+d.DIMS, d.SIDE, d.HEBRA, d.THRS, d.YAW, d.PITCH = D, 2, 7, 1024, -D*32, 0
 d.THR, d.SHADE, d.HEAD, d.PROJ, d.TIT, d.CNT, d.DATEND = 0x3000, 0x5000, 0x7400, 0x8000, 0x9000, 0x60, END
 d.COL = [(255, 80, 80), (80, 225, 110), (80, 140, 255), (255, 205, 50), (200, 95, 255), (50, 225, 235), (255, 145, 40), (255, 255, 255)]
 d.NOMBRES = ("0: el punto", "1: la línea", "2: el cuadrado", "3: el cubo", "4: la cuarta dirección", "5: la quinta", "6: la sexta", "7: la séptima")

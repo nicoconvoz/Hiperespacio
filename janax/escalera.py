@@ -175,7 +175,7 @@ def program():
     w("jwhile j9")
     for i in range(7): w(f"jst j11, j5, {8*i}")
     w("jadd j5, j5, j10"); w("jsub j9, j9, j1"); w("jwend"); K("j7", 16); w("jadd j4, j4, j7"); w("jsub j3, j3, j1"); w("jwend"); w("jret")
-    d.empacar()
+    d.empacar_sin_estela()
 if __name__ == "__main__":
     program(); here = os.path.dirname(os.path.abspath(__file__))
     io.open(os.path.join(here, "escalera.jsm"), "w", newline="\n").write("\n".join(d.o) + "\n")
