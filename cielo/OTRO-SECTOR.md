@@ -79,4 +79,4 @@ confirmado**, y sus autores avisan que será difícil. Es un hallazgo de Gaia, n
 
 **Tercera época: 2020 (sector 30, abierto el 2026-12-25).** Los cuatro ritmos volvieron a aparecer: 10,4239 · 15,2080 · 9,6869 · 12,3304. Son otra
 vez los cuatro más fuertes, en el mismo orden, a 0,03 anchos de línea o menos de su lugar. Un acierto por azar de los cuatro sería de uno en
-un millón. **Los cuatro están en 2018, 2020 y 2026.** También volvieron 9,726 y 11,292.
+un millón. **Los cuatro están en 2018, 2020 y 2026.** Archivado en [10.5281/zenodo.25645798](https://doi.org/10.5281/zenodo.25645798). También volvieron 9,726 y 11,292.
