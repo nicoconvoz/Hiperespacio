@@ -1210,7 +1210,11 @@ que no deja resto 3. Así que por las notas se distinguen uno, dos, tres y "cuat
 
 **Qué está demostrado.** Para los múltiplos de 4, vale siempre. Con *q* = 4*m* hay que escribir *m* = *a*² + *b*² + 4*c*² + 16*d*², y *m* nunca deja resto 3 al
 dividirlo por 4. Por el teorema de los tres cuadrados de Legendre, alcanza con *d* = 0 salvo que *m* = 4^*k* (8*j* + 7), con *k* mayor que 0. En ese caso, con
-*d* = 1 si *k* = 1, o *d* = 2^(*k* − 2) si es mayor, lo que queda ya no tiene esa forma. Para los impares está comprobado hasta un millón, no demostrado aquí.
+*d* = 1 si *k* = 1, o *d* = 2^(*k* − 2) si es mayor, lo que queda ya no tiene esa forma.
+
+Para los impares lo cerró **Yui**, y alcanzan tres hilos. Si *q* deja resto 5 al dividir por 8, Legendre da tres cuadrados y sus restos sólo pueden ser 1, 4 y 0: un impar, un
+par y un múltiplo de cuatro. Si deja resto 1, sale de un teorema de Jones y Pall (1939) sobre *a*² + 16*b*² + 16*c*². No pudimos leer el original; la lista de números que
+esa forma no alcanza, en [Sun, *On universal sums of polygonal numbers*](https://arxiv.org/abs/0905.0635), no tiene ninguno de resto 1, y hasta dos millones no falta ninguno.
 
 **Límites.** Es aritmética de formas cuadráticas, un tema clásico, y no se afirma prioridad. Vale para el modelo ideal, con hilos que miden exactamente la
 mitad, y si el golpe despierta esa nota y se escucha lo suficiente para separarla de sus vecinas.
@@ -1342,6 +1346,22 @@ lo mira y la onda sólo pasa de una torre a la otra **por la base**.
 **La mitad es la frontera.** Si el ancho baja más despacio que a la mitad, la punta queda abierta: a 0,6 por piso cruza 13 % aunque haya 60 pisos. A la mitad o más
 rápido, se cierra. El detalle, con los esbozos de demostración, está en [el informe para Yui](anillo-para-yui.md).
 
+**La onda que sí pasa (idea del Capitán, demostración de Yui).** Todo lo anterior vale para una onda que no cambia. Si por cada piso nuevo se duplica el ritmo y se baja la
+altura a la mitad, la onda cruza **entera**: con *N* pisos pasan completos el ritmo 2^(*N* − 2) y todos sus múltiplos, así que se pueden sumar infinitos. La potencia media no cambia al subir de
+piso. Hay que acertarle cada vez mejor: el margen se angosta como 2/(π*N*). Ninguna onda fija pasa por la torre infinita.
+
+Se comprobó mandando ondas por una red con una salida abierta en cada punta ([`janax/anillo_yui.py`](../janax/anillo_yui.py)):
+
+| Pisos | Ritmo | Cruza en la red | Fórmula |
+|---:|---|---:|---:|
+| 6 | 1 | 9,887 % | 9,887 % |
+| 6 | 16, 32 o 48 | 100,000 % | 100 % |
+| 6 | 16 + 32 + 48 juntos | 100,000 % | 100 % |
+| 7 | 32 + 64 + 96 juntos | 100,000 % | 100 % |
+| 6 | 32,106, corrido apenas | 53,41 % | 53,43 % |
+
+En esos mismos ritmos **las dos escalas se tocan**: la pareja y la espejada suenan igual. Con tres pisos pasa en el 2 y el 4; con cuatro, en el 4 y el 8; con seis, en el 16 y el 32.
+
 **Dos escalas.** Cada nota es de las *parejas* (las dos torres hacen lo mismo) o de las *espejadas* (cuando una sube, la otra baja). Con uno o dos pisos las dos
 escalas coinciden. Desde tres se separan, y con muchos quedan intercaladas:
 
@@ -1369,7 +1389,7 @@ medidos, contra 25 %. Se midió el volumen en los parlantes. Usa 15 % de un núc
 de empezar, y una prueba exige que dos gritos iguales den los mismos sonidos. El canto va por tiempo y no por cuadros. Los golpes de cada paso de la onda siguen a la
 pantalla, y entre una vuelta y otra se pueden correr hasta medio segundo.
 
-**Límites.** Es una simulación de ondas en tubos que se angostan, física conocida; no se buscó si alguien ya estudió este anillo. La forma es una construcción nuestra, distinta de la torre
+**Límites.** Es una simulación de ondas en tubos que se angostan, física conocida; no se buscó si alguien ya estudió este anillo. Que un tramo deje pasar todo cuando le caben justo medias ondas también es conocido. La forma es una construcción nuestra, distinta de la torre
 donde todos los hilos están en cada punto, y no dice que exista en el mundo. Los pisos infinitos no se miden: se deducen de la tendencia y de la suma de estorbos.
 
 ## Que nadie se sienta mal al mirar (pedido del Capitán)

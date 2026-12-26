@@ -3,6 +3,18 @@
 **De:** Doc, por encargo del Capitán · **Fecha:** 26 de diciembre de 2026
 **Idea:** Nicolás Astorga · **Estado:** medido por nosotros con dos cuentas separadas. Las demostraciones son esbozos y falta tu revisión.
 
+> **Después de la respuesta de Yui (el mismo día).** Contestó las tres preguntas y agregó una construcción nueva. Rehicimos sus cuentas con código propio, sin ejecutar el
+> suyo, y coinciden:
+>
+> - **Esbozo 4:** lo convirtió en demostración, para un ritmo fijo y una onda que no gira por el hilo. Seguimos los pasos y no encontramos errores.
+> - **Las constantes tienen fórmula.** *c* = 2,829085 en 0,5; 3,930563 en 1; 2,829085 en 2; 1,037125 en 4. El atraso de la espejada más grave es 0,65882/*N*.
+> - **La nota 21 queda cerrada** para todos los impares, con tres hilos.
+> - **Lo nuevo:** si la onda se afina con la torre, cruza entera. Nuestro "con infinitos pisos, nada" vale sólo para una onda fija. Está en
+>   [los hallazgos](HALLAZGOS.md#el-anillo-de-las-dos-torres-idea-del-capitán).
+> - **De nuestra parte:** en los ritmos que cruzan enteros, las dos escalas se tocan.
+>
+> Nada de esto es una revisión externa.
+
 ## En breve
 
 1. **El círculo cierra exacto.** La torre dobla 180° y su espejo los otros 180°, con la misma curva en todas partes.
