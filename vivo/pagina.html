@@ -85,5 +85,6 @@ P.onpointerdown=v=>{ink=[at(v)];P.setPointerCapture(v.pointerId);pad()};
 P.onpointermove=v=>{if(!ink)return;const p=at(v),l=ink.at(-1);if(Math.hypot(p[0]-l[0],p[1]-l[1])>7){ink.push(p);pad();if(ink.length>8&&ink.length%6==0)mine()}};
 P.onpointerup=P.onpointercancel=()=>{if(ink?.length>5)mine();ink=null;pad();wake()};
 function mine(){const x=ink.map(p=>p[0]),y=ink.map(p=>p[1]);if(Math.max(...x)-Math.min(...x)<25||Math.max(...y)-Math.min(...y)<25)return;const s=Math.ceil(ink.length/140);outlines.mia={raw:[...ink],pts:ink.filter((_,i)=>i%s==0).map(p=>[p[0]/280-1,1-p[1]/280])};st.o='mia';build();wake()}
+if(matchMedia('(prefers-reduced-motion: reduce)').matches)$('vel').value=0;
 size();build();pad();requestAnimationFrame(draw);
 </script></body></html>

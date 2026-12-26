@@ -15,9 +15,9 @@ authors:
 license: Apache-2.0
 repository-code: "https://github.com/nicoconvoz/Hiperespacio"
 url: "https://nicoconvoz.github.io/Hiperespacio/"
-version: "1.10.0"
+version: "1.11.0"
 doi: "10.5281/zenodo.24695692"
-date-released: "2026-12-25"
+date-released: "2026-12-26"
 keywords:
   - field-with-one-element
   - weil-conjectures

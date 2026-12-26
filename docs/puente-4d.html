@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="es">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Puente 3D ↔ 4D · Hiperespacio</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0b1526;color:#dce8f7;font:17px/1.55 Georgia,serif}main{max-width:970px;padding:28px 18px;margin:auto}header,nav,.row{display:flex;gap:10px;justify-content:space-between;align-items:center;flex-wrap:wrap}a{color:#7fb2ff}header,small,button,output,label,.hud,svg{font:14px system-ui,sans-serif}header{border-bottom:1px solid #274466;padding-bottom:17px;color:#97b3d4}header a{text-decoration:none}h1,h2{font-weight:400;color:#ffd166;line-height:1.1}h1{font-size:clamp(32px,5vw,50px);margin:24px 0 8px}p{margin:10px 0 19px}small{color:#a2b9d5;line-height:1.55}section,aside{border:1px solid #244369;border-radius:14px;overflow:hidden;background:#0d1c32}.lab{display:grid;grid-template-columns:1.8fr 1fr;gap:14px}aside{padding:16px}svg{display:block;width:100%;height:auto}#world{background:radial-gradient(ellipse at 50% 46%,#163556,#081426 77%);cursor:grab;touch-action:none}#world:active{cursor:grabbing}.hud{padding:12px 16px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:9px;color:#96b4d5}.hud b{color:#7fd7a8}button{color:#dce8f7;background:#163252;border:1px solid #36587d;padding:9px 13px;border-radius:8px;cursor:pointer}button:hover{border-color:#ffd166}#play{background:#ffd166;color:#102039;font-weight:bold}nav{justify-content:flex-start;margin:12px 0}input{accent-color:#ffd166}input[type=range]{width:100%;margin:14px 0}output{font-size:23px;color:#ffd166}code{font:15px/1.7 monospace;color:#7fd7a8}details{padding:15px 0;border-bottom:1px solid #254263}summary{cursor:pointer;color:#ffd166}footer{margin-top:24px;color:#91accc;font-size:14px}.data{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:14px 0}.data section{padding:12px}.data b{font:22px monospace;display:block;color:#7fd7a8}.data small{font-size:12px}@media(max-width:670px){.lab{grid-template-columns:1fr}aside{display:grid;grid-template-columns:1fr 1fr;gap:10px}aside svg{align-self:center}.data{gap:6px}.data section{padding:9px}.data b{font-size:16px}main{padding:15px 10px}button{padding:8px 10px}}
+</style>
+<main>
+<header><a href="https://nicoconvoz.github.io/Hiperespacio/">← Hiperespacio</a><span>LABORATORIO DE GEOMETRÍA · ZW</span></header>
+<h1>Una cara entre dos espacios</h1>
+<p>El cubo parte de XYZ y gira hacia XYW. La cara verde permanece en el plano XY durante todo el viaje.</p>
+<div class="lab"><section>
+<div class="hud"><span>Proyección oblicua de ℝ⁴</span><b id="where"></b></div>
+<svg id="world" viewBox="0 0 600 446" role="img" aria-label="Cubo dorado con base verde fija. Las dos posiciones extremas se muestran en líneas discontinuas."></svg>
+<div class="hud"><span style="color:#7fd7a8">■ Cara fija</span><span style="color:#ffd166">■ Cara móvil</span><span>Arrastrá para girar la vista</span></div>
+</section><aside>
+<div><div class="row"><label for="angle">Ángulo ZW</label><output id="deg"></output></div>
+<input id="angle" type="range" min="0" max="90" step=".1" value="35">
+<nav><button id="play">Pausar</button><button id="rev">Invertir</button></nav>
+<nav><button data-a="0">0°</button><button data-a="45">45°</button><button data-a="90">90°</button></nav>
+<label><input id="ghost" type="checkbox" checked> Ver extremos</label><br>
+<label><input id="trace" type="checkbox" checked> Ver trayectorias</label>
+</div>
+<svg id="zw" viewBox="0 0 245 205" role="img" aria-label="La cara superior describe un cuarto de círculo en el plano ZW"></svg>
+</aside></div>
+<div class="data"><section><small>Altura en Z</small><b id="z"></b></section><section><small>Altura en W</small><b id="w"></b></section><section><small>Error máximo · 28 distancias</small><b id="err"></b></section></div>
+<small>Arista unitaria. Las medidas se calculan antes de proyectar. Si dos líneas se cruzan en el dibujo, pueden estar separadas en cuatro dimensiones.</small>
+<details open><summary>¿Qué une el puente?</summary>
+<p>Dos espacios tridimensionales dentro de ℝ⁴ comparten un plano. El cubo inicial ocupa 0 ≤ x,y,z ≤ 1 con w = 0. Al llegar a 90°, ocupa 0 ≤ x,y,w ≤ 1 con z = 0. En ambos extremos comparte exactamente la misma cara cuadrada con el otro cubo.</p>
+<code>(x, y, z, 0) ↦ (x, y, z cos θ, z sen θ)</code>
+<p>A 45° la cara superior tiene z = w = 1/√2. El cubo sigue siendo tridimensional. La cuarta coordenada permite girarlo dejando una cara completa inmóvil.</p></details>
+<details><summary>Cómo comprobarlo con las cuatro hormiguitas</summary><p>Imaginá una hormiguita en cada vértice de la cara superior. Las cuatro avanzan juntas en el plano ZW. Sus seis distancias mutuas se conservan. En la cara inferior, las otras cuatro permanecen quietas. El indicador compara las 28 distancias entre los ocho vértices con las distancias al inicio.</p><p>Para dos puntos del cubo, la contribución de la altura pasa de Δz² a Δz²(cos² θ + sen² θ) = Δz². La misma identidad conserva todas las distancias interiores. El giro inverso usa −θ.</p></details>
+<footer>Jesús Nicolás Astorga · Hiperespacio · Asistencia matemática y de programación de Yui (ChatGPT, OpenAI). Modelo geométrico sin afirmaciones de tránsito físico.</footer>
+</main>
+<script id="motor">
+const {sin,cos,PI,hypot,abs,max,min}=Math
+function girar([x,y,z,w],a){return [x,y,z*cos(a)-w*sin(a),z*sin(a)+w*cos(a)]}
+function cubo(a){return Array.from({length:8},(_,i)=>girar([i&1,i>>1&1,i>>2&1,0],a))}
+function distancia(p,q){return hypot(...p.map((v,i)=>v-q[i]))}
+function error(v){let b=cubo(0),e=0;for(let i=0;i<8;i++)for(let j=0;j<i;j++)e=max(e,abs(distancia(v[i],v[j])-distancia(b[i],b[j])));return e}
+</script>
+<script>
+const $=id=>document.getElementById(id),green='#7fd7a8',blue='#7fb2ff',gold='#ffd166',violet='#c2a6ff'
+let a=35,yaw=.57,tilt=.31,run=!matchMedia('(prefers-reduced-motion: reduce)').matches,dir=1,drag=null,prev=0
+function project([x,y,z,w]){
+ x-=.5;y-=.5
+ return [300+158*(x*cos(yaw)-y*sin(yaw)) + 121*(w-z),344+158*tilt*(x*sin(yaw)+y*cos(yaw))-172*(z+w)]
+}
+function poly(p,c,size=2,dash='',opacity=1,fill='none'){
+ return '<polyline points="'+p.map(v=>v.join(',')).join(' ')+'" stroke="'+c+'" stroke-width="'+size+'" opacity="'+opacity+'" fill="'+fill+'" fill-opacity=".14" stroke-dasharray="'+dash+'" stroke-linejoin="round"/>'
+}
+function dot([x,y],c,r=5){return '<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'" stroke="#0b1526" stroke-width="2"/>'}
+function label(x,y,s,c){return '<text x="'+x+'" y="'+y+'" fill="'+c+'" text-anchor="middle">'+s+'</text>'}
+const face=[0,1,3,2,0],arc=Array.from({length:61},(_,i)=>i*PI/120)
+function draw(){
+ const v=cubo(a*PI/180),p=v.map(project),z=v[4][2],w=v[4][3]
+ let g=''
+ for(let i=-4;i<=4;i++)for(let j of [0,1])g+=poly([-1,1].map(k=>project(j?[.5+i/4,.5+k,0,0]:[.5+k,.5+i/4,0,0])),'#365575',1,'',.38)
+ if($('ghost').checked)for(let k of [0,1]){
+ let q=cubo(k*PI/2).map(project),col=k?violet:blue
+ g+=poly(face.map(i=>q[i+4]),col,2,'6 5',.75)
+ for(let i=0;i<4;i++)g+=poly([q[i],q[i+4]],col,1.5,'6 6',.65)
+ g+=label(k?454:146,58,k?'XYW · 90°':'XYZ · 0°',col)
+ }
+ if($('trace').checked)for(let i=4;i<8;i++)g+=poly(arc.map(t=>project(girar([i&1,i>>1&1,1,0],t))),gold,1.7,'2 5',.68)
+ g+=poly(face.map(i=>p[i]),green,3,'',1,green)
+ for(let i=0;i<4;i++)g+=poly([p[i],p[i+4]],'#dbeafa',2.2)
+ g+=poly(face.map(i=>p[i+4]),gold,3.5,'',1,gold)
+ p.forEach((q,i)=>g+=dot(q,i<4?green:gold,6))
+ $('world').innerHTML=g
+ let Q=[42+137*z,170-137*w]
+ $('zw').innerHTML=poly([[42,17],[42,170],[203,170]],blue,1.6)+poly(arc.map(t=>[42+137*cos(t),170-137*sin(t)]),violet,2.5)+poly([[Q[0],170],Q,[42,Q[1]]],blue,1,'4 4')+poly([[42,170],Q],gold,3)+dot(Q,gold,6)+dot([42,170],green)+label(42,13,'W',violet)+label(216,175,'Z',blue)+label(121,199,'Corte ZW · radio 1',green)
+ $('z').textContent=z.toFixed(4);$('w').textContent=w.toFixed(4);$('err').textContent=error(v).toExponential(1)
+ $('deg').textContent=a.toFixed(1)+'°';$('angle').value=a
+ $('where').textContent=a===0?'XYZ':a===90?'XYW':'Z² + W² = 1'
+ $('play').textContent=run?'Pausar':'Continuar'
+}
+$('play').onclick=()=>{run=!run;draw()}
+$('rev').onclick=()=>{dir*=-1;run=true}
+function setAngle(x){a=+x;run=false;draw()}
+$('angle').oninput=e=>setAngle(e.target.value)
+document.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>setAngle(b.dataset.a))
+for(let id of ['ghost','trace'])$(id).onchange=draw
+$('world').onpointerdown=e=>{drag=[e.clientX,e.clientY];$('world').setPointerCapture(e.pointerId)}
+$('world').onpointermove=e=>{if(drag){yaw+=(e.clientX-drag[0])*.01;tilt=min(.41,max(.08,tilt+(e.clientY-drag[1])*.004));drag=[e.clientX,e.clientY];draw()}}
+$('world').onpointerup=$('world').onpointercancel=()=>drag=null
+function tick(now){
+ if(run&&!drag){a+=dir*min(.05,(now-prev)/1000)*14;if(a>=90){a=90;dir=-1}if(a<=0){a=0;dir=1}draw()}
+ prev=now;requestAnimationFrame(tick)
+}
+draw();requestAnimationFrame(tick)
+</script></html>

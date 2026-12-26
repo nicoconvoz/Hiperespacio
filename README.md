@@ -16,11 +16,11 @@ funden. Hiperespacio la lleva once pisos más arriba y mide cada uno.
 
 > **El agujero de gusano tejido.** Dos bocas lejanas del plano, unidas por un túnel que esconde un giro del reloj. Desde afuera no se nota. Caminando primero la base entera, idea de Nicolás Astorga, y mandando después dos sondas por boca, cuya demostración es de Yui, se recuperaron las bocas, las parejas y los giros en 21.000 mapas de 21.000, con al menos un lugar libre entre bocas. Es un modelo: no prueba que existan agujeros de gusano. [Ver el experimento](docs/gusano.md).
 
-> **Una cara entre dos espacios.** El cubo gira de XYZ a XYW en el plano ZW. Una cara queda anclada durante todo el movimiento y se conservan las 28 distancias entre los ocho vértices. Idea de Nicolás Astorga y geometría de Yui; el cuarto de vuelta viene de su otro laboratorio, [LAGA](https://github.com/nicoconvoz/LAGA).
+> **Una cara entre dos espacios.** El cubo gira de XYZ a XYW en el plano ZW. Una cara queda anclada durante todo el movimiento y se conservan las 28 distancias entre los ocho vértices. Idea de Nicolás Astorga y geometría de Yui; el cuarto de vuelta viene de su otro laboratorio, [LAGA](https://github.com/nicoconvoz/LAGA). [Moverlo](https://nicoconvoz.github.io/Hiperespacio/puente-4d.html).
 
 > **Cada dimensión pide un giro más.** Un cuadrado que gira llena su disco con un giro; el cubo llena su bola con dos y el teseracto con tres. Con menos, nunca. Idea de Nicolás Astorga, desde [LAGA](https://github.com/nicoconvoz/LAGA), tejida en Janax. [Verla y medirla](docs/HALLAZGOS.md#la-escalera-de-giros-idea-del-capitán-desde-laga).
 >
-> **La geometría en movimiento.** Todos esos giros a la vez, sin parar, con cualquier figura y también con la que dibujes: un cubo hace la hiperesfera con tres giros; una esfera, con uno. [Verla y medirla](docs/HALLAZGOS.md#la-geometría-en-movimiento-pregunta-del-capitán).
+> **La geometría en movimiento.** Todos esos giros a la vez, sin parar, con cualquier figura y también con la que dibujes: un cubo hace la hiperesfera con tres giros; una esfera, con uno. [Abrirla](https://nicoconvoz.github.io/Hiperespacio/geometria-en-movimiento.html) · [Verla y medirla](docs/HALLAZGOS.md#la-geometría-en-movimiento-pregunta-del-capitán).
 >
 > **La esfera se llena con las otras dimensiones.** La sombra de una cáscara de cuatro dimensiones ya es una esfera llena, y la de cinco queda perfectamente pareja. [Verla y medirla](docs/HALLAZGOS.md#la-esfera-que-se-llena-con-las-otras-dimensiones-idea-del-capitán).
 >

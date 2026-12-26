@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>La geometría en movimiento</title>
+<style>
+:root{--f:#0b0f16;--p:#131a25;--l:#263245;--t:#e6ebf2;--s:#93a1b5;--o:#ffc53d}
+*{box-sizing:border-box}html,body{margin:0;height:100%}body{background:var(--f);color:var(--t);font:15px/1.45 system-ui,sans-serif;display:flex}
+#vista{flex:1;min-width:0;position:relative}#lienzo{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}
+#dato{position:absolute;left:20px;top:16px;pointer-events:none}#pct{font-size:clamp(32px,5vw,54px);font-weight:650;font-variant-numeric:tabular-nums;line-height:1.05}#frase{color:var(--s);max-width:34em}
+aside{width:320px;padding:18px;background:var(--p);border-left:1px solid var(--l);overflow:auto}
+h1{font-size:19px;margin:0 0 4px}h2{font-size:14px;margin:18px 0 7px;font-weight:600}p{margin:0 0 8px;color:var(--s)}
+.g{display:flex;flex-wrap:wrap;gap:6px}button{font:inherit;color:var(--t);background:transparent;border:1px solid var(--l);border-radius:7px;padding:6px 11px;min-height:36px;cursor:pointer}
+button:hover{border-color:var(--s)}button[aria-pressed=true]{background:var(--o);border-color:var(--o);color:#17120a;font-weight:600}button:disabled{opacity:.35;cursor:default}:focus-visible{outline:2px solid var(--o);outline-offset:2px}
+#pad{width:100%;aspect-ratio:1;display:block;border:1px solid var(--l);border-radius:7px;touch-action:none;cursor:crosshair;background:var(--f)}input{width:100%;accent-color:var(--o)}
+@media(max-width:760px){body{flex-direction:column;height:auto}#vista{flex:none;height:62vh}aside{width:auto;border-left:0;border-top:1px solid var(--l)}#pad{max-width:320px}#dato{left:14px;top:10px;right:14px}}
+</style></head><body>
+<div id="vista"><canvas id="lienzo" aria-label="La figura girando dentro de la bola que va llenando"></canvas><div id="dato"><div id="pct">0 %</div><div id="frase"></div></div></div>
+<aside><h1>La geometría en movimiento</h1><p>La figura gira sin parar y pinta todo lo que toca. Cambiá lo que quieras: el movimiento sigue.</p>
+<h2>Figura</h2><div class="g" id="fig"></div>
+<h2>Dibujá la tuya</h2><canvas id="pad" width="560" height="560" aria-label="Lugar para dibujar una figura con el dedo o el mouse"></canvas>
+<h2>Dimensiones de la figura</h2><div class="g" id="cuerpo"></div>
+<h2>Cómo toma cuerpo</h2><div class="g" id="sube"></div>
+<h2>Dónde gira</h2><div class="g" id="lugar"></div>
+<h2>Giros a la vez</h2><div class="g" id="giros"></div>
+<h2><label for="vel">Velocidad</label></h2><input id="vel" type="range" min="0" max="100" value="45">
+<p style="margin-top:14px">Arrastrá la bola para mirarla de otro lado. En la cuarta dimensión se ve su sombra. Un punto cuenta como tocado cuando la figura pasa a menos del 4 % del radio.</p>
+<p>Idea de Nicolás Astorga.</p></aside>
+<script>
+// Any figure turning about its centre in n dimensions, with all its turns at once and never stopping.
+// The place decides the turns: n - 1 fill the ball. A figure already round in m + 1 dimensions needs m fewer.
+(function (root) {
+  'use strict';
+  const GRAIN = .04, SIDE = 257, REACH = 1.125, LIFTS = ['recto', 'punta', 'redondo'], MAX = 6;
+  const ring = (n, f) => Array.from({ length: n }, (_, i) => f(i, i / n * 2 * Math.PI));
+  const OUTLINES = {
+    cuadrado: { pts: [[1, 1], [-1, 1], [-1, -1], [1, -1]] }, triangulo: { pts: ring(3, (i, a) => [Math.cos(a), Math.sin(a)]) },
+    estrella: { pts: ring(10, (i, a) => [Math.cos(a) * (i % 2 ? .42 : 1), Math.sin(a) * (i % 2 ? .42 : 1)]) },
+    corazon: { pts: ring(60, (i, a) => [16 * Math.sin(a) ** 3, 13 * Math.cos(a) - 5 * Math.cos(2 * a) - 2 * Math.cos(3 * a) - Math.cos(4 * a)]) },
+    disco: { pts: ring(96, (i, a) => [Math.cos(a), Math.sin(a)]), round: true },
+  };
+  function random(s) { return () => { s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+  function ballPoint(n, r) {
+    const x = Array.from({ length: n }, () => Math.sqrt(-2 * Math.log(1 - r())) * Math.cos(2 * Math.PI * r())), s = r() ** (1 / n) / Math.hypot(...x); return x.map(v => v * s);
+  }
+  // Centre of the smallest circle around the points: from it the farthest tips touch the ball.
+  function centre(p) {
+    let c = [0, 0], r = -1; const out = q => Math.hypot(q[0] - c[0], q[1] - c[1]) > r + 1e-9;
+    const two = (a, b) => { c = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2]; r = Math.hypot(a[0] - b[0], a[1] - b[1]) / 2; };
+    const three = (a, b, d) => {
+      const x = b[0] - a[0], y = b[1] - a[1], u = d[0] - a[0], v = d[1] - a[1], z = 2 * (x * v - y * u); if (Math.abs(z) < 1e-12) return;
+      const e = x * x + y * y, f = u * u + v * v; c = [a[0] + (v * e - y * f) / z, a[1] + (x * f - u * e) / z]; r = Math.hypot(a[0] - c[0], a[1] - c[1]);
+    };
+    for (let i = 0; i < p.length; i++) if (out(p[i])) { c = p[i]; r = 0; for (let j = 0; j < i; j++) if (out(p[j])) { two(p[i], p[j]); for (let k = 0; k < j; k++) if (out(p[k])) three(p[i], p[j], p[k]); } }
+    return c;
+  }
+  // Signed distance from the drawing to every node of a net: negative inside.
+  function net(p) {
+    const g = new Float32Array(SIDE * SIDE);
+    for (let j = 0; j < SIDE; j++) for (let i = 0; i < SIDE; i++) {
+      const x = (i / (SIDE - 1) * 2 - 1) * REACH, y = (j / (SIDE - 1) * 2 - 1) * REACH; let d = 9, s = false;
+      for (let a = 0, b = p.length - 1; a < p.length; b = a++) {
+        const [x1, y1] = p[a], [x2, y2] = p[b], u = x2 - x1, v = y2 - y1, t = Math.max(0, Math.min(1, ((x - x1) * u + (y - y1) * v) / (u * u + v * v || 1)));
+        d = Math.min(d, (x - x1 - t * u) ** 2 + (y - y1 - t * v) ** 2); if ((y1 > y) !== (y2 > y) && x < u * (y - y1) / v + x1) s = !s;
+      }
+      g[j * SIDE + i] = s ? -Math.sqrt(d) : Math.sqrt(d);
+    }
+    return g;
+  }
+  function far(g, x, y) {
+    // beyond the net: as far as its border, and the rest of the way
+    const px = Math.max(-REACH, Math.min(REACH, x)), py = Math.max(-REACH, Math.min(REACH, y)), rest = Math.abs(x - px) + Math.abs(y - py);
+    const a = (px / REACH + 1) / 2 * (SIDE - 1), b = (py / REACH + 1) / 2 * (SIDE - 1), i = Math.min(SIDE - 2, a | 0), j = Math.min(SIDE - 2, b | 0);
+    const u = a - i, v = b - j, k = j * SIDE + i; return (g[k] * (1 - u) + g[k + 1] * u) * (1 - v) + (g[k + SIDE] * (1 - u) + g[k + SIDE + 1] * u) * v + rest;
+  }
+  // k dimensions of body: the drawing (2) and how it goes up into the others: straight, to a point or round.
+  function figure(outline, k, lift, n) {
+    const c = centre(outline.pts); let p = outline.pts.map(q => [q[0] - c[0], q[1] - c[1]]), r = 0, tip = p[0];
+    for (const q of p) if (Math.hypot(...q) > r + 1e-9) { r = Math.hypot(...q); tip = q; }
+    const u = tip[0] / r, v = tip[1] / r, H = lift === 'recto' && k > 2 ? Math.SQRT1_2 / Math.sqrt(1 + (k - 2) / 2) : 0, s = H ? H * Math.SQRT2 : 1;
+    p = p.map(q => [(q[0] * u + q[1] * v) / r * s, (q[1] * u - q[0] * v) / r * s]); const g = net(p);
+    const both = p.some(q => Math.hypot(q[0] + s, q[1]) < .01), flat = k === 2; let star = true; for (let t = 0; t <= 1; t += .01) if (far(g, t * s, 0) > .006) star = false;
+    // round contact with the ball: a whole great sphere of dimension m
+    let m = 0; if (star) { if (outline.round && (flat || lift === 'punta')) m = 1; else if (lift === 'redondo' && !flat) m = outline.round ? k - 1 : both ? k - 2 : 0; }
+    // axes: first the tip, then the ones where it is already round, then the rest
+    const unit = i => Array.from({ length: n }, (_, j) => +(i === j)), ups = Array.from({ length: k - 2 }, (_, i) => i + 2), outs = Array.from({ length: n - k }, (_, i) => i + k);
+    const first = unit(0); if (H) { first[0] = s; for (const i of ups) first[i] = H; }
+    const frame = []; for (const e of [first, ...(outline.round ? [1, ...ups] : [...ups, 1]).map(unit), ...outs.map(unit)]) {
+      const w = [...e]; for (const f of frame) { const d = w.reduce((a, x, i) => a + x * f[i], 0); for (let i = 0; i < n; i++) w[i] -= d * f[i]; }
+      const l = Math.hypot(...w); if (l > 1e-6) frame.push(w.map(x => x / l));
+    }
+    for (let i = 0; frame.length < n; i++) { const w = unit(i); for (const f of frame) { const d = w.reduce((a, x, j) => a + x * f[j], 0); for (let j = 0; j < n; j++) w[j] -= d * f[j]; } const l = Math.hypot(...w); if (l > .1) frame.push(w.map(x => x / l)); }
+    const turns = []; if (star) for (let j = m; j < n - 1; j++) turns.push([j, j + 1]); else for (let d = 1; d < n; d++) for (let j = 0; j + d < n; j++) turns.push([j, j + d]);
+    // the turns a round figure does not need: they carry it over itself, and are there to be seen
+    const extra = star ? Array.from({ length: m }, (_, j) => [j, j + 1]) : [];
+    return { pts: p, k, n, lift, H, s, g, star, frame, turns, extra, hole: star ? 0 : Math.max(0, far(g, 0, 0)), round: !!outline.round, m };
+  }
+  function inside(f, x, e) {
+    let q = 0, o = 0; for (let i = f.k; i < f.n; i++) o += x[i] * x[i]; if (o > e * e) return false;
+    if (f.k === 2) return far(f.g, x[0], x[1]) <= e;
+    if (f.H) { for (let i = 2; i < f.k; i++) if (Math.abs(x[i]) > f.H + e) return false; return far(f.g, x[0], x[1]) <= e; }
+    if (f.lift === 'punta') for (let i = 2; i < f.k; i++) q += Math.abs(x[i]); else { for (let i = 2; i < f.k; i++) q += x[i] * x[i]; q = Math.sqrt(q); }
+    if (q > 1 + e) return false; const t = f.lift === 'punta' ? 1 - q : Math.sqrt(Math.max(0, 1 - q * q)); if (x[0] * x[0] + x[1] * x[1] <= e * e) return true;
+    return t > 1e-3 && far(f.g, x[0] / t, x[1] / t) * t <= e;
+  }
+  // Rows: the axes of the figure seen from the world, after turning by the angles (first turn first).
+  function pose(f, angles) {
+    const n = f.n, M = Array.from({ length: n }, (_, i) => f.frame.map(r => r[i]));      // column of the figure's axis i, in turning coordinates
+    f.turns.forEach(([a, b], j) => { const c = Math.cos(angles[j]), s = Math.sin(angles[j]); for (const v of M) { const x = v[a], y = v[b]; v[a] = c * x - s * y; v[b] = s * x + c * y; } });
+    return M;
+  }
+  const toBody = (f, angles, y) => pose(f, angles).map(r => r.reduce((s, v, i) => s + v * y[i], 0));
+  // Angles that carry the part of the figure already round (or its tip) to the direction of y.
+  function witness(f, y) {
+    const n = f.n, a = []; for (let j = f.m; j < n - 1; j++) { const head = y[j]; a.push(j === n - 2 ? Math.atan2(y[n - 1], head) : Math.atan2(Math.hypot(...y.slice(j + 1)), head)); }
+    return a;
+  }
+  // Speeds with no common measure: powers of the root of x^(d+1) = x + 1 (for d = 1, the golden ratio).
+  function speeds(d) { let g = 1.5; for (let i = 0; i < 60; i++) g = (1 + g) ** (1 / (d + 1)); return Array.from({ length: d }, (_, j) => g ** -j); }
+  function world(n, N, seed) {
+    const r = random(seed), P = new Float64Array(N * n); for (let i = 0; i < N; i++) P.set(ballPoint(n, r), i * n);
+    return { n, N, P, hit: new Float64Array(N), angles: new Float64Array(MAX), time: 0, count: 0, reach: N, fig: null, turns: 0 };
+  }
+  function setFigure(w, f, turns) {
+    const all = [...f.turns, ...f.extra], d = Math.min(turns ?? f.turns.length, all.length); w.fig = { ...f, turns: all.slice(0, d) }; w.turns = d; w.speed = speeds(Math.max(1, d)); w.hit.fill(0); w.count = 0; w.time = 0; w.reach = 0;
+    for (let i = 0; i < w.N; i++) if (Math.hypot(...w.P.subarray(i * w.n, i * w.n + w.n)) >= f.hole - GRAIN) w.reach++;
+  }
+  function mark(w) {
+    const f = w.fig, n = w.n, M = pose(f, w.angles), x = new Float64Array(n);
+    for (let i = 0, o = 0; i < w.N; i++, o += n) { if (w.hit[i]) continue; for (let a = 0; a < n; a++) { let s = 0; for (let b = 0; b < n; b++) s += M[a][b] * w.P[o + b]; x[a] = s; } if (inside(f, x, GRAIN)) { w.hit[i] = w.time || 1e-9; w.count++; } }
+  }
+  // Moves on without jumping over anything: no point of the figure travels more than one grain between looks.
+  function advance(w, dt, pace) {
+    const d = w.turns; if (!d) { if (!w.count) mark(w); w.time += dt; return 1; } const total = w.speed.reduce((a, b) => a + b, 0) * pace * dt, steps = Math.max(1, Math.ceil(total / GRAIN));
+    for (let i = 0; i < steps; i++) { for (let j = 0; j < d; j++) w.angles[j] += w.speed[j] * pace * dt / steps; w.time += dt / steps; mark(w); } return steps;
+  }
+  const api = { GRAIN, LIFTS, OUTLINES, random, ballPoint, centre, figure, inside, pose, toBody, witness, speeds, world, setFigure, advance };
+  if (typeof module !== 'undefined') module.exports = api; else root.Nucleo = api;
+})(this);
+</script>
+<script>
+const N=Nucleo,$=i=>document.getElementById(i),C=$('lienzo'),c=C.getContext('2d'),P=$('pad'),q=P.getContext('2d'),B={2:'el disco',3:'la esfera',4:'la hiperesfera'};
+const NAMES={cuadrado:'Cuadrado',triangulo:'Triángulo',estrella:'Estrella',corazon:'Corazón',disco:'Disco',mia:'La mía'},UP={recto:'Derecho',punta:'En punta',redondo:'Redondo'};
+const st={o:'cuadrado',k:3,lift:'recto',n:4,t:null,cuerpo:3,lugar:4},worlds={},outlines={...N.OUTLINES};// the place and the body somebody chose are kept: they only change while the figure does not fit
+const body=v=>{st.k=st.cuerpo=v;const n=Math.max(st.lugar,v);if(n!=st.n)st.t=null;st.n=n};let w,F,need,all,rx=-.45,ry=.6,edges=[],W,H,D,img;
+const pace=()=>{const v=+$('vel').value;return v?.3*(120**(v/100)):0};
+function build(){
+  const old=w;st.k=Math.min(st.k,st.n);w=worlds[st.n]??=N.world(st.n,st.n==2?5000:9000,7);if(old&&old!==w)w.angles.set(old.angles);
+  F=N.figure(outlines[st.o],st.k,st.lift,st.n);need=F.turns.length;all=need+F.extra.length;if(st.t!==null&&st.t>=all)st.t=null;const before=w.fig&&old===w?w.hit.slice():null,was=w.time;
+  N.setFigure(w,F,st.t??all);w.old=before;w.fade=before?1:0;edges=wire(w.fig);menu();
+}
+// Lines of the figure in its own coordinates.
+function wire(f){
+  const L=[],n=f.n,z=f.k-2,p=f.pts,pt=(a,s,h)=>{const x=Array(n).fill(0);x[0]=a[0]*s;x[1]=a[1]*s;h.forEach((v,i)=>x[2+i]=v);return x},loop=(s,h)=>L.push([...p,p[0]].map(a=>pt(a,s,h)));
+  let tips=f.round?p.filter((_,i)=>i%12==0):p.filter((a,i)=>{const b=p[(i+p.length-1)%p.length],d=p[(i+1)%p.length],u=Math.atan2(a[1]-b[1],a[0]-b[0]),v=Math.atan2(d[1]-a[1],d[0]-a[0]);return Math.abs(Math.atan2(Math.sin(v-u),Math.cos(v-u)))>.45});
+  if(tips.length<3||tips.length>24)tips=p.filter((_,i)=>i%Math.ceil(p.length/10)==0);
+  if(!z){loop(1,[]);return L}
+  if(f.H){const c=[...Array(2**z)].map((_,b)=>[...Array(z)].map((_,i)=>b>>i&1?f.H:-f.H));c.forEach((h,b)=>{loop(1,h);for(let i=0;i<z;i++)if(!(b>>i&1))for(const a of tips)L.push([pt(a,1,h),pt(a,1,c[b|1<<i])])});return L}
+  loop(1,Array(z).fill(0));const e=(i,v)=>Array.from({length:z},(_,j)=>j==i?v:0),arc=[...Array(17)].map((_,i)=>(i/8-1)*Math.PI/2),R=f.lift=='redondo';
+  for(let i=0;i<z;i++)for(const a of tips)L.push(R?arc.map(t=>pt(a,Math.cos(t),e(i,Math.sin(t)))):[pt(a,0,e(i,-1)),a.length?pt(a,1,e(i,0)):0,pt(a,0,e(i,1))]);
+  if(R)for(const h of[-.6,.6])for(let i=0;i<z;i++)loop(.8,e(i,h));
+  if(z==2)if(R)L.push([...Array(33)].map((_,i)=>pt([0,0],0,[Math.cos(i*Math.PI/16),Math.sin(i*Math.PI/16)])));else L.push([[1,0],[0,1],[-1,0],[0,-1],[1,0]].map(h=>pt([0,0],0,h)));
+  return L;
+}
+function group(id,items,now,pick,off){const g=$(id);g.replaceChildren(...items.map(([v,t])=>{const b=document.createElement('button');b.textContent=t;b.setAttribute('aria-pressed',v===now);b.disabled=!!off?.(v);b.onclick=()=>{pick(v);build();const k=[...$(id).children].find(x=>x.textContent===t);k?.focus()};return b}))}
+function menu(){
+  group('fig',[...Object.keys(outlines).map(k=>[k,NAMES[k]]),['cubo','Cubo'],['esfera','Esfera']],st.k==3&&st.o=='cuadrado'&&st.lift=='recto'?'cubo':st.k==3&&st.o=='disco'&&st.lift=='redondo'?'esfera':st.o,v=>{const s={cuadrado:['cuadrado',2,st.lift],cubo:['cuadrado',3,'recto'],disco:['disco',2,st.lift],esfera:['disco',3,'redondo']}[v]??[v,st.k,st.lift];[st.o,st.k,st.lift]=s;body(st.k)});group('cuerpo',[2,3,4].map(v=>[v,v==2?'2, plana':''+v]),st.k,body);
+  group('sube',Object.entries(UP),st.k>2?st.lift:null,v=>st.lift=v,()=>st.k<3);group('lugar',[[2,'2, el plano'],[3,'3, el espacio'],[4,'4']],st.n,v=>{st.n=st.lugar=v;st.k=Math.min(st.cuerpo,v);st.t=null});
+  group('giros',Array.from({length:all+1},(_,i)=>[i,i==need?i+' (justos)':''+i]),st.t??all,v=>st.t=v==all?null:v);
+}
+function size(){D=Math.min(devicePixelRatio||1,2);W=C.width=Math.round(C.clientWidth*D);H=C.height=Math.round(C.clientHeight*D);img=c.createImageData(W,H)}
+const RAMP=[[58,68,84],[255,224,130],[64,196,190],[82,140,240]];
+let frames=0,last=0,shown='';
+function draw(now){
+  const dt=Math.min(.05,(now-last)/1000||0);last=now;if(pace())N.advance(w,dt,pace());if(w.fade)w.fade=Math.max(0,w.fade-dt/1.2);
+  const n=w.n,px=new Uint32Array(img.data.buffer);px.fill(0xff160f0b);const R=Math.min(W,H)*(n==4?.40:.43),X=W/2,Y=H/2+(H>W?20*D:0),a=Math.cos(ry),b=Math.sin(ry),e=Math.cos(rx),f=Math.sin(rx),flat=n==2;
+  const pr=(x,y,z,v)=>{const s=n==4?1.6/(1.6+.35*(1-v)):1;x*=s;y*=s;z*=s;if(flat)return[X+x*R,Y-y*R,0];const u=a*x+b*z,t=a*z-b*x;return[X+u*R,Y-(e*y-f*t)*R,f*y+e*t]};
+  const s2=Math.max(1,Math.round(D*(n==2?2.6:2.5)));
+  for(let i=0,o=0;i<w.N;i++,o+=n){
+    const h=w.hit[i],[x,y,z]=pr(w.P[o],w.P[o+1],n>2?w.P[o+2]:0,n>3?w.P[o+3]:1);let k;
+    if(h){const g=(w.time-h)*pace()/3;k=g<.5?RAMP[1]:RAMP[1].map((v,j)=>{const m=Math.min(1,(g-.5)/2);return m<.5?v+(RAMP[2][j]-v)*m*2:RAMP[2][j]+(RAMP[3][j]-RAMP[2][j])*(m*2-1)})}else{k=RAMP[0];if(w.fade&&w.old?.[i])k=k.map((v,j)=>v+(RAMP[3][j]-v)*w.fade)}
+    const m=flat?1:.62+.38*z,v=0xff000000|(k[2]*m&255)<<16|(k[1]*m&255)<<8|k[0]*m&255,x0=x|0,y0=y|0;for(let j=0;j<s2;j++)for(let l=0;l<s2;l++)if(x0+l>=0&&x0+l<W&&y0+j>=0&&y0+j<H)px[(y0+j)*W+x0+l]=v;
+  }
+  c.putImageData(img,0,0);const M=N.pose(w.fig,w.angles);c.lineWidth=1.8*D;c.lineJoin='round';c.strokeStyle='#fff3cf';c.globalAlpha=Math.min(1,2/(pace()||1));c.beginPath();
+  for(const L of edges)L.forEach((p,i)=>{const y=[0,0,0,1];for(let j=0;j<n;j++){let s=0;for(let k=0;k<n;k++)s+=M[k][j]*p[k];y[j]=s}const[t,u]=pr(...y);i?c.lineTo(t,u):c.moveTo(t,u)});c.stroke();c.globalAlpha=1; // a fast blade looks fainter, and does not flash (janax/destellos.py)
+  const p=100*w.count/w.reach,full=w.count==w.reach,T=full?'100 %':(Math.min(99.9,Math.floor(p*10)/10)).toFixed(1).replace('.',',')+' %',d=w.turns;
+  const g=d==1?'1 giro':d+' giros',who=st.o=='cuadrado'&&(st.k==2||st.lift=='recto')?['Cuadrado','Cubo','Teseracto'][st.k-2]+'. ':'',S=T+'|'+who+(d<need?`Con ${g} no llena ${B[n]}: necesita ${need}.`:F.star?(d?`${g} ${d==1?'llena':'a la vez llenan'} ${B[n]}.${d>need?' '+(need?`Con ${need} ya alcanza.`:'Ya es redonda: alcanza sin girar.'):''}`:`Ya es ${B[n]}: no necesita girar.`):`Tu figura no llega derecho del centro a la punta: usa ${g}${F.hole>.05?' y deja un hueco en el medio':''}.`);
+  if(S!==shown){shown=S;const[x,y]=S.split('|');$('pct').textContent=x;if($('frase').textContent!==y)$('frase').textContent=y}
+  // Asleep when nothing can change on screen: speed at zero and nothing fading.
+  awake=pace()>0||w.fade>0;if(awake)requestAnimationFrame(draw);
+}
+let awake=true;const wake=()=>{if(!awake){awake=true;last=performance.now();requestAnimationFrame(draw)}};
+new ResizeObserver(()=>{size();wake()}).observe(C);$('vel').oninput=wake;document.querySelector('aside').addEventListener('click',wake);
+let hold=null;C.onpointerdown=v=>{hold=[v.clientX,v.clientY];C.setPointerCapture(v.pointerId)};C.onpointermove=v=>{if(!hold)return;ry+=(v.clientX-hold[0])*.008;rx=Math.max(-1.5,Math.min(1.5,rx-(v.clientY-hold[1])*.008));hold=[v.clientX,v.clientY];wake()};C.onpointerup=C.onpointercancel=()=>hold=null;
+let ink=null;function pad(){q.clearRect(0,0,560,560);q.lineWidth=5;q.lineJoin=q.lineCap='round';const l=ink??outlines.mia?.raw;if(!l){q.fillStyle='#93a1b5';q.font='26px system-ui';q.textAlign='center';q.fillText('Dibujá acá, de un solo trazo',280,288);return}q.strokeStyle='#ffc53d';q.beginPath();l.forEach((p,i)=>i?q.lineTo(...p):q.moveTo(...p));if(!ink)q.closePath();q.stroke()}
+const at=v=>{const r=P.getBoundingClientRect();return[(v.clientX-r.left)/r.width*560,(v.clientY-r.top)/r.height*560]};
+P.onpointerdown=v=>{ink=[at(v)];P.setPointerCapture(v.pointerId);pad()};
+P.onpointermove=v=>{if(!ink)return;const p=at(v),l=ink.at(-1);if(Math.hypot(p[0]-l[0],p[1]-l[1])>7){ink.push(p);pad();if(ink.length>8&&ink.length%6==0)mine()}};
+P.onpointerup=P.onpointercancel=()=>{if(ink?.length>5)mine();ink=null;pad();wake()};
+function mine(){const x=ink.map(p=>p[0]),y=ink.map(p=>p[1]);if(Math.max(...x)-Math.min(...x)<25||Math.max(...y)-Math.min(...y)<25)return;const s=Math.ceil(ink.length/140);outlines.mia={raw:[...ink],pts:ink.filter((_,i)=>i%s==0).map(p=>[p[0]/280-1,1-p[1]/280])};st.o='mia';build();wake()}
+if(matchMedia('(prefers-reduced-motion: reduce)').matches)$('vel').value=0;
+size();build();pad();requestAnimationFrame(draw);
+</script></body></html>
