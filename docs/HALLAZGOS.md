@@ -1076,7 +1076,18 @@ espacio también son esferas, de todos los tamaños hasta un punto.
 **En Janax** ([`janax/esfera.txt`](../janax/esfera.txt)), 6.000 puntos giran en todos los planos a la vez mientras las dimensiones se abren de a una. Diez
 barras cuentan los puntos de diez capas de igual volumen.
 
-**Control.** numpy vuelve a ubicar los 6.000 puntos por su cuenta en 17 viajes. Ninguno aparece en otra capa, salvo los que están a menos de 0,002
+**Todas juntas, con las intermedias.** El Capitán siguió: *"hay infinitas dimensiones intermedias... la 3ra nos acerca a la cáscara mientras que las más
+profundas completan el relleno"*. La fórmula vale para cualquier *n* mayor que 3, también con decimales. La distancia al centro que deja la mitad de los
+puntos a cada lado baja siempre al subir la dimensión (300 dimensiones probadas, sin repetir): 0,981 en 3,5; 0,794 en 5; 0,470 en 12; 0,015 en 10.000.
+
+![Todas las dimensiones de 3 a 12 juntas](esfera-todas.png)
+
+El botón "Todas juntas" reparte los 6.000 puntos entre 75 dimensiones, de 3 a 12; en la ventana, una intermedia es una dimensión a medio abrir. Las diez
+capas quedan con 23,8 / 16,6 / 12,4 / 9,8 / 7,8 / 6,1 / 5,2 / 4,0 / 4,2 / 10,2 % de los puntos: más en el centro y un refuerzo en la cáscara. Cada
+dimensión tiene su profundidad típica, pero sus puntos se reparten y las capas se mezclan. Una mezcla de varias nunca queda exactamente pareja; sólo la
+quinta sola.
+
+**Control.** numpy vuelve a ubicar los 6.000 puntos por su cuenta en 19 viajes. Ninguno aparece en otra capa, salvo los que están a menos de 0,002
 del radio de una raya, y no falta dibujar ninguno.
 
 **Qué no dice.** Es geometría conocida: el reparto parejo generaliza un resultado de Arquímedes. Que una cáscara de cinco dimensiones dé una esfera

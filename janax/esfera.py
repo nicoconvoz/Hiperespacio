@@ -11,6 +11,7 @@ argv, sys.argv = sys.argv, ['x']
 import geometria as g
 from tejedor import Tejedor
 sys.argv = argv; AQUI, W, H, C, R, UNO, A4, TINTAS = g.AQUI, g.W, g.H, g.C, g.R, g.UNO, g.A4, None
+GRUPOS = 75                                     # dimensions from 3 to 12, all together, 80 points each
 NP, CORTE, PASITO, DESCANSO = 6000, round(.15*UNO), 64, 60      # points; half the cut; a dimension opens in 64 frames, and 60 to look at it
 BX, BY, ALTO, CX, CY = 706, 352, 290, 932, 376
 PEDIDOS, EV, VARS, TIT, VTOPE, NB, NT, VUELTA = 0x100, 0x200, 0x600, 0x400, 0x1800, 0, 0, 1 << 32
@@ -26,8 +27,8 @@ def fila(y, bs, ancho=290):
     b = (ancho - 6*(len(bs)-1))//len(bs)
     for i, (a, v, s) in enumerate(bs): BOT.append((704 + i*(b+6), y, b, 28, a, v, s))
 fila(428, [(0, n, str(n)) for n in range(3, 8)]); fila(462, [(0, n, str(n)) for n in range(8, 13)])
-TITULOS.append((704, 508, "Movimiento")); fila(532, [(1, 0, "Abrir de 3 a 12"), (2, 0, "Pausa")]); TITULOS.append((704, 578, "Cómo se ve")); fila(602, [(3, 0, "Cortada al medio"), (3, 1, "Entera")])
-FRASES = ("Hueca: sólo la cáscara", "Abriendo una dimensión", "Cerrando una dimensión", "Llena, más hacia el borde", "Llena y pareja", "Llena, más hacia el centro")
+fila(496, [(4, 0, "Todas juntas, con las intermedias")]); TITULOS.append((704, 542, "Movimiento")); fila(566, [(1, 0, "Abrir de 3 a 12"), (2, 0, "Pausa")]); TITULOS.append((704, 612, "Cómo se ve")); fila(636, [(3, 0, "Cortada al medio"), (3, 1, "Entera")])
+FRASES = ("Hueca: sólo la cáscara", "Abriendo una dimensión", "Cerrando una dimensión", "Llena, más hacia el borde", "Llena y pareja", "Llena, más hacia el centro", "Azul: bajas. Dorado: altas")
 NB, NT = len(BOT), len(TITULOS)
 PUNTOS = np.random.default_rng(12).normal(size=(NP, 12)); PUNTOS = np.round(PUNTOS/np.linalg.norm(PUNTOS, axis=1)[:, None]*32768)/32768
 def tono(r):                                    # by distance to the centre: gold, green, blue
@@ -42,12 +43,12 @@ def tablas():
     for i in range(10): q(BARRA + 8*i, A4(tono(((i+.5)/10)**(1/3)), 5))
     q(LIMITES, *[round(UNO**2*(i/10)**(2/3)) for i in range(1, 10)]); v = json.loads(subprocess.run(['node', '-e', "console.log(JSON.stringify(require(process.argv[1]).speeds(11)))", os.path.join(AQUI, '../vivo/nucleo.js')], capture_output=True, check=True).stdout); q(PASO, *[round(.02*x/2/math.pi*2**32) for x in v])
     for i, (x, y, w, h, a, v, s) in enumerate(BOT): tw, p = letra(s, g.FUENTE(14)); assert tw <= w, s; q(BOTONES + 80*i, x, y, w, h, a, v, p, x + (w-tw)//2, y + 3, 0)
-    q(ROTULOS, *[letra(c, g.FUENTE(34, True))[1] for c in "0123456789,"], letra("dimensiones", g.FUENTE(34, True))[1]); q(ROTULOS + 96, *[letra(c, g.FUENTE(16))[1] for c in "0123456789,%"]); q(ROTULOS + 200, *[letra(s, g.FUENTE(16))[1] for s in FRASES])
+    q(ROTULOS, *[letra(c, g.FUENTE(34, True))[1] for c in "0123456789,"], letra("dimensiones", g.FUENTE(34, True))[1]); q(ROTULOS + 96, *[letra(c, g.FUENTE(16))[1] for c in "0123456789,%"], letra("Todas juntas", g.FUENTE(34, True))[1]); q(ROTULOS + 200, *[letra(s, g.FUENTE(16))[1] for s in FRASES])
     for i, (x, y, s) in enumerate(TITULOS): w, p = letra(s, g.FUENTE(13, y != 32 and y != 378)); assert x + w <= W, (s, w); q(ROTULOS + 400 + 24*i, p, x, y)
     e = [[int(x) for x in e.split(',')] for e in argv[3].split(';')] if len(argv) > 3 and argv[3] else []
     for i, v in enumerate(e + [[-1]*5]): q(GUION + 40*i, *v)
     b[CABEZA:CABEZA+32] = g.DATOS[g.CABEZA:g.CABEZA+32]; assert pozo[0] <= 1 << 20, 'Janax reads no more than 1 MiB of data'; return b[:pozo[0]]
-MEMORIA = "limite pk pa pb pr ga gb gang giros pausa cuadros gui resto sucio s meta viaje espera entera centro tx0 ty0 tx1 ty1 tc ancho yaw pitch agarre ux uy et ex ey ee fila tinta vivo bx by bw bh nu nt ancha coma".split()
+MEMORIA = "limite todas tono desde cuantos pk pa pb pr ga gb gang giros pausa cuadros gui resto sucio s meta viaje espera entera centro tx0 ty0 tx1 ty1 tc ancho yaw pitch agarre ux uy et ex ey ee fila tinta vivo bx by bw bh nu nt ancha coma".split()
 TITULO = "La esfera que abre sus dimensiones    [flechas o números: dimensiones · arrastrar: mirar · espacio: pausa]".replace("flechas o números", "flechas").encode("latin-1")
 DATOS = tablas(); PINTURA = (len(DATOS) + 0xFFFF) & ~0xFFFF; SALIDA = PINTURA + 8*W*H; CUARTO = (SALIDA + 28 + W*H//8 + 3*W*H + 0xFFFF) & ~0xFFFF
 CONST = {k: v for k, v in globals().items() if k.isupper() and isinstance(v, int)} | {k: g.CONST[k] for k in "ARO FONDO ORO BLANCO".split()} | dict(GRIS=A4(g.ARO, 5), LT=len(TITULO))

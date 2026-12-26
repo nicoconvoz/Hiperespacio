@@ -18,6 +18,7 @@ def postura():                                 # PESO: how open each dimension i
     ga = 0; gb = 16; gang = yaw; girar(); ga = 8; gang = pitch; girar(); i = 0
     while i < 11:                              # a plane turns as much as its new dimension is open
         w = Q[PESO + (i << 3) + 8]
+        if todas and w < 4096: w = 0           # all together: a half open dimension is carried, and does not turn
         if w:
             a = Q[ANG + (i << 3)]
             if a >= VUELTA//2: a -= VUELTA
@@ -27,10 +28,8 @@ def postura():                                 # PESO: how open each dimension i
     while i < 12:
         w = Q[PESO + (i << 3)]; a = MR + (i << 3); Q[a] = Q[a]*w >> 12; Q[a+96] = Q[a+96]*w >> 12; Q[a+192] = Q[a+192]*w >> 12; Q[PESO2 + (i << 3)] = w*w >> 12; i += 1
 
-def puntos():                                  # the shadow of every point of the shell in our space, and how they share it
-    i = 0
-    while i < 10: Q[CAPA + (i << 3)] = 0; i += 1
-    centro = 0; p = PTS; q = NP; na = (s+4095 >> 12) << 3
+def puntos():                                  # the shadow in our space of cuantos points of the shell, from desde on, and how they share it
+    p = desde; q = cuantos; na = (s+4095 >> 12) << 3
     while q:
         j = 0; x = 0; y = 0; z = 0; d = 0
         while j < na: g = Q[p+j]; x += Q[MR+j]*g; y += Q[MR+j+96]*g; z += Q[MR+j+192]*g; d += Q[PESO2+j]*(g*g); j += 8
@@ -45,6 +44,7 @@ def puntos():                                  # the shadow of every point of th
         Q[CAPA + (c << 3)] = Q[CAPA + (c << 3)] + 1
         c = d >> 22
         if c > 63: c = 63
+        if todas: c = tono
         if z < 0: z = -z
         a = PINTURA - 8*W - 8 + ((C - (y*R >> 14))*W + C + (x*R >> 14) << 3); b = 4
         if entera == 0 and z > CORTE: c = Q[APAGADO + (c << 3)]; a += 8*W+8; b = 2
@@ -79,7 +79,8 @@ def tablero():
     fila = BOTONES; i = NB
     while i:
         a = Q[fila+32]; b = Q[fila+40]; c = 0
-        if a == 0 and b << 12 == meta: c = 1
+        if a == 0 and b << 12 == meta and todas == 0: c = 1
+        if a == 4 and todas: c = 1
         if a == 1 and viaje: c = 1
         if a == 2 and pausa: c = 1
         if a == 3 and b == entera: c = 1
@@ -88,7 +89,9 @@ def tablero():
         caja(); tinta = TINTA
         if c: tinta = TINTA+128
         bx = Q[fila+56]; by = Q[fila+64]; pa = Q[fila+48]; escribir(); fila += 80; i -= 1
-    tinta = TINTA; nt = ROTULOS; ancha = 21; coma = 0; nu = s >> 12; bx = 14; by = 6; cifras(); bx += 8; pa = Q[ROTULOS+88]; escribir()
+    tinta = TINTA; nt = ROTULOS; ancha = 21; coma = 0; nu = s >> 12; bx = 14; by = 6
+    if todas: pa = Q[ROTULOS+192]; escribir()
+    else: cifras(); bx += 8; pa = Q[ROTULOS+88]; escribir()
     bx = 14; by = 52; i = 0
     if s & 4095:
         i = 1
@@ -96,9 +99,19 @@ def tablero():
     elif s == 4*4096: i = 3
     elif s == 5*4096: i = 4
     elif s > 5*4096: i = 5
+    if todas: i = 6
     pa = Q[ROTULOS + 200 + (i << 3)]; escribir()
 
-def pintar(): postura(); puntos(); aro(); tablero(); empacar(); cuadros += 1; sucio = 0
+def pintar():
+    i = 0
+    while i < 10: Q[CAPA + (i << 3)] = 0; i += 1
+    centro = 0; desde = PTS; cuantos = NP
+    if todas:                                  # each group of points has its own dimension, from 3 to 12, and its own colour
+        a = s; i = 0; cuantos = NP//GRUPOS
+        while i < GRUPOS: s = 3*4096 + i*(9*4096)//(GRUPOS-1); tono = 63 - i*63//(GRUPOS-1); postura(); puntos(); desde += 96*(NP//GRUPOS); i += 1
+        s = a
+    else: postura(); puntos()
+    aro(); tablero(); empacar(); cuadros += 1; sucio = 0
 
 def avanzar():
     if s < meta: s += PASITO
@@ -115,13 +128,14 @@ def avanzar():
         i += 1
 
 def boton():
-    if et == 0: meta = ex << 12; viaje = 0
+    if et == 0: meta = ex << 12; viaje = 0; todas = 0
+    if et == 4: todas = 1; viaje = 0; meta = s + 2048 >> 12 << 12
     if et == 1:
-        viaje = viaje ^ 1; espera = DESCANSO
+        todas = 0; viaje = viaje ^ 1; espera = DESCANSO
         if viaje and s >= 12*4096: s = 3*4096; meta = s
     if et == 2: pausa = pausa ^ 1
     if et == 3: entera = ex
-    if et < 2: pausa = 0
+    if et < 2 or et == 4: pausa = 0
     sucio = 1; resto = 33
 
 def evento():                                  # et: 1 moved, 2 a button down, 3 up, 4 a key, 5 closed

@@ -8,18 +8,22 @@ import esfera as e
 def bot(a, v): return next((b[0]+5, b[1]+5) for b in e.BOT if b[4:6] == (a, v))
 def clic(f, a, v): x, y = bot(a, v); return [(f, 2, x, y, 1), (f, 3, x, y, 1)]
 E = {f'dim{n}': (60 + 70*(n-3), clic(2, 0, n), n) for n in range(3, 13)} | {'viaje': (1300, [], 12), 'abriendo': (40, clic(2, 0, 4), None), 'cerrando': (210, clic(2, 0, 6) + clic(195, 0, 5), None), 'vuelve': (300, clic(2, 0, 5) + clic(140, 0, 3), 3),
-     'entera': (200, clic(2, 0, 5) + clic(3, 3, 1), 5), 'pausa': (90, clic(2, 0, 4) + clic(80, 2, 0) + [(81, 2, 300, 300, 1), (82, 1, 380, 340, 1), (83, 3, 380, 340, 1)], 4), 'teclas': (300, [(3, 4, 0, 0, 39), (4, 4, 0, 0, 39), (5, 4, 0, 0, 37), (6, 4, 0, 0, 38)], 5)}
+     'entera': (200, clic(2, 0, 5) + clic(3, 3, 1), 5), 'pausa': (90, clic(2, 0, 4) + clic(80, 2, 0) + [(81, 2, 300, 300, 1), (82, 1, 380, 340, 1), (83, 3, 380, 340, 1)], 4), 'todas': (400, clic(2, 0, 7) + clic(3, 4, 0), None), 'todas_y_vuelve': (300, clic(2, 4, 0) + clic(40, 0, 5), 5), 'teclas': (300, [(3, 4, 0, 0, 39), (4, 4, 0, 0, 39), (5, 4, 0, 0, 37), (6, 4, 0, 0, 38)], 5)}
 def turno(M, a, b, t): c, s = math.cos(t), math.sin(t); M[:, [a, b]] = np.c_[c*M[:, a] - s*M[:, b], s*M[:, a] + c*M[:, b]]
 def uno(n):
     cuadros, ev, dim = E[n]; d = os.path.join(S, 'e_'+n); os.makedirs(d + '/casa', exist_ok=True)
     subprocess.run([sys.executable, J+'/esfera.py', d, str(cuadros)] + ([';'.join(','.join(map(str, x)) for x in ev)] if ev else []), check=True, capture_output=True); shutil.copy(S+'/esfera.bin', d); mem = json.load(open(d+'/esfera.mapa.json'))
     o = subprocess.run([JANAX, (d+'/esfera.bin').replace('\\', '/')], capture_output=True, timeout=100, env=dict(os.environ, JANAX_SIN_VENTANA='1', JANAX_ARCHIVOS=(d+'/casa').replace('\\', '/'), JANAX_CAMBIO='24', JANAX_REMOS='1')).stdout
     base = o.find(e.TITULO) - e.TIT; q = lambda a, k=1: np.frombuffer(o, '<i8', k, base+a); v = lambda x: int(q(mem[x])[0])
-    s = v('s')/4096; w = np.clip(s - np.arange(12), 0, 1); M = np.eye(3, 12); rad = lambda a: a/2**32*2*math.pi
-    turno(M, 0, 2, rad(v('yaw'))); turno(M, 1, 2, rad(v('pitch')))
-    for j, a in enumerate(q(e.ANG, 11).tolist()):
-        if w[j+1]: turno(M, j, j+1, rad(a - (a >= 2**31)*2**32)*w[j+1])
-    p = e.PUNTOS*w; p /= np.linalg.norm(p, axis=1)[:, None]; x = p@M.T; r = np.sort(np.linalg.norm(x, axis=1)); PELO = .002      # the whole numbers of Janax may move a point this much
+    s = v('s')/4096; rad = lambda a: a/2**32*2*math.pi; todas = v('todas')
+    def sombra(P, s):
+        w = np.clip(s - np.arange(12), 0, 1); M = np.eye(3, 12); turno(M, 0, 2, rad(v('yaw'))); turno(M, 1, 2, rad(v('pitch')))
+        for j, a in enumerate(q(e.ANG, 11).tolist()):
+            if w[j+1] == 1 or w[j+1] and not todas: turno(M, j, j+1, rad(a - (a >= 2**31)*2**32)*w[j+1])
+        p = P*w; return p/np.linalg.norm(p, axis=1)[:, None]@M.T
+    G = e.GRUPOS; x = np.concatenate([sombra(P, 3 + int(i*9*4096/(G-1))/4096) for i, P in enumerate(np.split(e.PUNTOS, G))]) if todas else sombra(e.PUNTOS, s)
+    if todas: z = np.median(np.linalg.norm(x, axis=1).reshape(5, -1), axis=1).round(3); print('  de las dimensiones bajas a las altas, distancia al centro:', z.tolist())
+    r = np.sort(np.linalg.norm(x, axis=1)); PELO = .002      # the whole numbers of Janax may move a point this much
     suyas = q(e.CAPA, 10); cuenta = lambda raya, k: max(0, int(np.searchsorted(r, raya-PELO)) - k, k - int(np.searchsorted(r, raya+PELO)))     # points on the wrong side of a line
     dif = sum(cuenta((i/10)**(1/3), int(suyas[:i].sum())) for i in range(1, 10)); centro = cuenta(.5, v('centro'))
     i = o.find(b'NUBE\x03', base+e.PTS); T = e.W*e.H; m = np.unpackbits(np.frombuffer(o, 'u1', T//8, i+28), bitorder='little').astype(bool); im = np.zeros((T, 3), 'u1'); im[m] = np.frombuffer(o, 'u1', 3*int(m.sum()), i+28+T//8).reshape(-1, 3); im = im.reshape(e.H, e.W, 3); e.g.Image.fromarray(im).save(f'{S}/e_{n}.png')
