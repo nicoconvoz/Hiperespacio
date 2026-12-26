@@ -33,3 +33,21 @@ sus ritmos llegan antes o después: **los mismos segundos en todos**. ¿Los ritm
 o atraso. La fecha de 2020 se tomó aproximada.
 
 **Reproducir.** `python reloj.py <curva 2018> <curva 2026>` y `python reloj_gaia.py`.
+
+## El pronóstico, guardado antes de abrir la curva de 2020
+
+**El ensayo.** Con datos simulados, cuarenta veces cada uno: sin corrimiento se encontraron 1,2 y 0,4 segundos; con 8 puestos a mano, 8,7 y
+7,5. La dispersión fue de 2,2 a 3,1 segundos en el primer reloj y de 3,4 a 4,0 en el segundo. Se toman 3 y 4 segundos de error, 5 para la
+diferencia entre ambos y 2,4 para su promedio pesado.
+
+**Qué se va a leer**, con los relojes 10,424 y 15,207 y el programa `reloj_prueba.py` tal como queda en este commit:
+
+| Resultado | Condición | Lectura |
+|---|---|---|
+| Pista a favor | Difieren menos de 10 s, y el promedio está entre 7,2 y 20 s, para cualquier lado | Compatible con el compañero, sin demostrarlo |
+| Cambio propio | Difieren más de 15 s, o alguno se corre más de 30 s | La estrella cambia sola; no dice nada del compañero |
+| Silencio | Difieren menos de 10 s y el promedio es menor que 4,8 s | Le resta algo de apoyo a esa órbita: pasaría 28 veces de cada 100 aunque fuera cierta |
+| Sin decidir | Todo lo demás | No alcanza |
+
+**La apuesta de Doc:** cambio propio, 55 %; pista a favor, 15 %; silencio, 10 %; sin decidir, 20 %. Es criterio, no medición. Lo apoya que el
+ritmo de 15,207 ya cambió de fuerza entre 2018 y 2026.
