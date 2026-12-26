@@ -1319,6 +1319,52 @@ su error: frente a la cuenta ideal, en 72 casos la diferencia típica es 1,6 % y
 **Límites.** Es una simulación de ondas y del efecto Doppler, física conocida. La velocidad está impuesta. Ni el signo de la respuesta ni el del giro son una carga
 eléctrica, ni identifican partículas, como ya advierte Yui.
 
+## El anillo de las dos torres (idea del Capitán)
+
+> *"Es la relación 1/2 de la relación total 1: son dos torres que se cierran en anillo. Es 0 a +180, espejo 0 a −180. Cierra el círculo."*
+
+La torre tiene infinitos pisos y mide 1: el primero es la mitad, y todos los demás juntos son la otra mitad. Si cada piso dobla según lo que mide, dobla 90°,
+45°, 22,5°… y la torre entera, 180°. Su espejo pone los otros 180°: el círculo cierra exacto y con la misma curva en todas partes.
+
+**Lo que se eligió para medir.** Cada piso es un tubo con la mitad de largo **y** la mitad de ancho que el anterior. El ancho del primero también es una
+elección (radio 1/2, con el anillo de radio 1), y cambia los números cuando la onda gira por el hilo. Con un número finito de pisos, el último llega hasta la punta.
+
+**La punta se cierra de a poco.** Como el largo y el ancho bajan juntos, todos los pisos le estorban lo mismo a una onda lenta. Diez pisos estorban diez
+veces lo que uno, y con infinitos el estorbo no tiene fin. Parte de la energía que cruza de una torre a la otra por la punta, onda de ritmo 1:
+
+| Pisos | 1 | 3 | 6 | 10 | 30 | 100 |
+|---|---:|---:|---:|---:|---:|---:|
+| Cruza | 100 % | 53 % | 9,9 % | 3,7 % | 0,43 % | 0,04 % |
+
+Baja como 3,93 dividido el cuadrado de los pisos. Un golpe corto pasa mejor (47 % con diez pisos), pero también se corta. En el límite, el círculo cierra para el que
+lo mira y la onda sólo pasa de una torre a la otra **por la base**.
+
+**Dos escalas.** Cada nota es de las *parejas* (las dos torres hacen lo mismo) o de las *espejadas* (cuando una sube, la otra baja). Con uno o dos pisos las dos
+escalas coinciden. Desde tres se separan, y con muchos quedan intercaladas:
+
+| Pisos | Parejas | Espejadas |
+|---|---|---|
+| 1 y 2 | 1 · 2 · 3 · 4 | 1 · 2 · 3 · 4 |
+| 3 | 1,14 · 2 · 2,86 · 4 | 0,93 · 2 · 3,07 · 4 |
+| 10 | 1,26 · 2,19 · 3,23 · 4,11 | 0,78 · 1,75 · 2,89 · 3,67 |
+| 1000 | 1,26 · 2,19 · 3,23 · 4,11 | 0,72 · 1,67 · 2,81 · 3,56 |
+
+Las parejas se acomodan enseguida; las espejadas siguen bajando muy despacio, porque son las que sienten la punta.
+
+**Dónde pararse.** En la base y en la punta las espejadas valen cero: ahí el murciélago no las oye nunca, aunque estén sonando. Le alcanza con correrse al costado.
+
+**La ventana en Janax** ([`anillo.py`](../janax/anillo.py), [`anillo.txt`](../janax/anillo.txt)) deja elegir los pisos, el lugar del murciélago y para dónde grita.
+El programa sólo sabe el ancho de cada piso; escucha cinco vueltas y canta las notas que encontró, las parejas a la derecha y las espejadas a la izquierda.
+
+![El anillo con seis pisos](anillo-dos-torres.png)
+
+**Comprobado.** Dos cuentas separadas, piso por piso y con una red de celdas, dan las mismas notas ([`anillo_medir.py`](../janax/anillo_medir.py)). Catorce viajes de la
+ventana terminan con las mismas celdas que numpy, y cada nota oída cae a menos de 0,035 de la exacta. Destellos: 0,4 % del bloque en el peor de los tres casos
+medidos, contra 25 %. Se midió el volumen en los parlantes. Usa 15 % de un núcleo, y 1 % cuando termina.
+
+**Límites.** Es una simulación de ondas en tubos que se angostan, física conocida; no se buscó si alguien ya estudió este anillo. La forma es una construcción nuestra, distinta de la torre
+donde todos los hilos están en cada punto, y no dice que exista en el mundo. Los pisos infinitos no se miden: se deducen de la tendencia y de la suma de estorbos.
+
 ## Que nadie se sienta mal al mirar (pedido del Capitán)
 
 Las imágenes que destellan pueden provocar crisis en personas fotosensibles. El Capitán vio que los gráficos iban demasiado rápido y pidió cuidarlo. Se midió

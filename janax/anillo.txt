@@ -1,0 +1,208 @@
+# Two towers that close in a ring, in the small language of tejedor.py. pedido, caja, escribir, empacar and esperar come from geometria.txt.
+# 1024 cells go round: 0 is the base, 512 the tip, the mirror comes back by the other side. One instant moves the wave one cell, exactly.
+# Where a floor begins its thread is half as wide, and the junction shares the wave by those widths: that is all the tower there is here.
+
+def raiz():                                    # the whole root of ra
+    rb = 1 << 31; x = rb; i = 60
+    while i:
+        y = x + ra//x >> 1; i -= 1
+        if y >= x: i = 0
+        else: x = y
+    rb = x
+
+def onda():
+    f = ahora; g = antes; Q[f] = Q[f + 8*NODOS]; Q[f + 8*NODOS + 8] = Q[f+8]; i = NODOS
+    while i: f += 8; g += 8; Q[g] = Q[f-8] + Q[f+8] - Q[g]; i -= 1
+    k = 1; d = 256
+    while k < pisos:
+        a = 8*(513-d); b = 8*(513+d); f = ahora+a; g = antes+a; Q[g] = Q[g] + (Q[f-8] - Q[f+8])//3; f = ahora+b; g = antes+b; Q[g] = Q[g] + (Q[f+8] - Q[f-8])//3; d = d >> 1; k += 1
+    a = ahora; ahora = antes; antes = a
+
+def empezar():
+    ahora = ONDA_A; antes = ONDA_B; i = ONDA_A
+    while i < CUARTO: Q[i] = 0; i += 8
+    i = 0
+    while i < 73: Q[ahora + 8 + ((bat+i & 1023) << 3)] = Q[BULTO + (i << 3)]; Q[ahora + 8 + ((bat-i & 1023) << 3)] = Q[BULTO + (i << 3)]; i += 1
+    solo = haciala
+    if bat == 512: solo = 0
+    i = 0
+    if solo:                                   # as if it came from behind: it only goes towards the tip
+        d = 1
+        if bat > 512: d = -1
+        while i < NODOS: Q[antes + 8 + (i << 3)] = Q[ahora + 8 + ((i+d & 1023) << 3)]; i += 1
+    else:
+        onda()
+        while i < NODOS: a = ahora + 8 + (i << 3); Q[a] = Q[a] >> 1; i += 1
+    cuadro = 0; pico = 1 << 20; giros = 1; hallados = 0; canta = 0; cruzo = 0; u1 = 0; u2 = 0; calla = 0; meta = 976 - bat
+    if bat > 512: meta = bat - 48
+    k = 1; d = 256; i = 0; a = 88              # how wide each cell is drawn
+    while i <= 512:
+        if k < pisos and i >= 512-d: k += 1; d = d >> 1; a = a >> 1
+        b = a
+        if b < 3: b = 3
+        Q[ANCHO + (i << 3)] = b; Q[ANCHO + ((1024-i & 1023) << 3)] = b; i += 1
+
+def cruce():                                   # what part of the energy is already in the other tower
+    i = 0; k = 1; d = 256; a = 0; b = 0; f = ahora+8; g = antes+8; e = ahora + 8*NODOS; c = antes + 8*NODOS; Q[ahora + 8*NODOS + 8] = Q[ahora+8]; Q[antes + 8*NODOS + 8] = Q[antes+8]
+    while i < 512:
+        if k < pisos and i >= 512-d: k += 1; d = d >> 1
+        x = Q[f+8] - Q[g] >> 16; y = Q[g+8] - Q[f] >> 16; a += (x*x + y*y << 10) >> k
+        x = Q[e+8] - Q[c] >> 16; y = Q[c+8] - Q[e] >> 16; b += (x*x + y*y << 10) >> k; f += 8; g += 8; e -= 8; c -= 8; i += 1
+    x = a+b; y = b
+    if bat > 512: y = a
+    cruzo = y*1000//x
+
+def oir():                                     # it listens where the bat is and at the mirror place: their sum is of the pairs, their difference of the mirrored
+    i = PASOS
+    while i: onda(); i -= 1
+    cuadro += 1; x = Q[ahora + 8 + (bat << 3)]; y = Q[ahora + 8 + ((1024-bat & 1023) << 3)]
+    if solo and cuadro*PASOS <= meta: cruce()
+    c = (1 << 20) - Q[SENO + ((cuadro*8192//CUADROS + 2048 & 8191) << 3)] >> 1; e = (x+y >> 14)*c >> 20; d = (x-y >> 14)*c >> 20; i = 0
+    while i < BINES:
+        a = cuadro*Q[RITMO + (i << 3)] >> 19 & 8191; s = Q[SENO + (a << 3)]; c = Q[SENO + ((a+2048 & 8191) << 3)]; a = SUMAS + (i << 5)
+        Q[a] = Q[a] + (e*c >> 20); Q[a+8] = Q[a+8] + (e*s >> 20); Q[a+16] = Q[a+16] + (d*c >> 20); Q[a+24] = Q[a+24] + (d*s >> 20); i += 1
+    a = x
+    if a < 0: a = -a
+    if calla: calla -= 1
+    if u1 >= a and u1 > u2 and u1 > UNO//6 and calla == 0 and cuadro > 9:      # the wave has just gone by the bat
+        son = 340; fuerte = 30 + (u1*70 >> 30); lado = 64; calla = 10
+        if x < 0: son = 151
+        if fuerte > 110: fuerte = 110
+        tocar()
+    u2 = u1; u1 = a
+
+def espectro():
+    i = 0; m = pico
+    while i < 2*BINES:
+        a = SUMAS + (i << 4); x = Q[a]; y = Q[a+8]; ra = x*x + y*y; raiz(); Q[FUERZA + (i << 3)] = rb; i += 1
+        if rb > m: m = rb
+    pico = m
+
+def hallar():                                  # the notes it heard, from low to high
+    i = 2
+    while i < 2*BINES-2:
+        a = FUERZA + (i << 3); x = Q[a]
+        if x*16 > pico and x > Q[a-16] and x >= Q[a+16] and hallados < 24: Q[HALLA + (hallados << 3)] = i; hallados += 1
+        i += 1
+
+def cantar():
+    calla -= 1
+    if calla <= 0:
+        calla = 15
+        if canta < hallados:
+            i = Q[HALLA + (canta << 3)]; son = i >> 1; lado = 104 - 80*(i & 1); fuerte = 50 + 65*Q[FUERZA + (i << 3)]//pico; tocar(); canta += 1
+        else: canta = 99; giros = 0
+
+def anillo():
+    i = 0; f = ahora+8; b = ESTELA; c = TONO   # each cell goes a quarter of the way to its colour: it leaves a trail and does not flash
+    while i < NODOS:
+        x = (Q[f] >> 10)*7680 >> 20
+        if x > 3840: x = 3840
+        if x < -3840: x = -3840
+        a = Q[b]; a += (x-a)//4; Q[b] = a; Q[c] = Q[COLOR + 120 + (a//256 << 3)]; f += 8; b += 8; c += 8; i += 1
+    p = PIXELES; i = NPIX
+    while i:
+        a = Q[p]; c = a >> 24 & 1023; d = a >> 34 & 127
+        if d <= Q[ANCHO + (c << 3)]:
+            b = PINTURA + ((a & 0xFFFFFF) << 3); Q[b] = Q[TONO + (c << 3)]; b -= a >> 41 << 3; Q[b] = Q[TONO + ((1024-c & 1023) << 3)]
+        p += 8; i -= 1
+    i = LUGARES
+    while Q[i] != bat: i += 24
+    bx = Q[i+8]; by = Q[i+16]; bw = 9; bh = 9; tinta = BLANCO; caja()
+    if bat != 0 and bat != 512: bx = 2*CX - bx - 7; by += 1; bw = 7; bh = 7; tinta = GRIS; caja()
+
+def numero():                                  # num hundredths, from the cell (bx, by)
+    x = num//100; pa = Q[ROTULOS + (x << 3)]; tinta = TINTA; escribir(); bx += 7; pa = Q[ROTULOS+80]; escribir(); bx += 4; x = num//10; pa = Q[ROTULOS + (x - x//10*10 << 3)]; escribir(); bx += 7; pa = Q[ROTULOS + (num - num//10*10 << 3)]; escribir()
+
+def barras():
+    i = 0; bw = 1
+    while i < BINES:
+        bx = IZQ+i; bh = Q[FUERZA + (i << 4)]*46//pico; by = EJE-bh; tinta = ORO
+        if bh: caja()
+        bh = Q[FUERZA + (i << 4) + 8]*46//pico; by = EJE+1; tinta = AZUL
+        if bh: caja()
+        i += 1
+    bx = IZQ; by = EJE; bw = BINES; bh = 1; tinta = GRIS; caja(); i = 0
+    while i < canta and i < hallados:          # once it has sung them, their numbers
+        a = Q[HALLA + (i << 3)]; num = Q[VALOR + (a >> 1 << 3)]; bx = IZQ + (a >> 1) - 12; by = EJE-70
+        if a & 1: by = EJE+48
+        numero(); i += 1
+    if solo:
+        a = cruzo//10; bx = CX-14; by = CY-2; tinta = TINTA; b = 100
+        while b:
+            c = a//b
+            if a >= b or b == 1: pa = Q[ROTULOS + 88 + (c - c//10*10 << 3)]; escribir(); bx += 13
+            b = b//10
+        pa = Q[ROTULOS + 168]; escribir()
+        bx = CX-60; by = CY+30; bw = 120; bh = 7; tinta = FONDO; caja(); bw = 120*cruzo//1000; tinta = BLANCO
+        if bw: caja()
+        bx = CX-44; by = CY-22; tinta = TINTA; pa = Q[ROTULOS + 176]; escribir()
+
+def tablero():
+    a = LINEAS; i = NL
+    while i: tinta = TINTA; pa = Q[a]; bx = Q[a+8]; by = Q[a+16]; escribir(); a += 24; i -= 1
+    bx = 704; by = 648; bw = 290; bh = 8; tinta = FONDO; caja(); bw = 290*cuadro//CUADROS; tinta = ORO
+    if bw: caja()
+    fila = BOTONES; i = NB
+    while i:
+        a = Q[fila+32]; b = Q[fila+40]; c = 0
+        if a == 2 and pausa: c = 1
+        if a == 3 and b == pisos: c = 1
+        if a == 4 and b == haciala: c = 1
+        if a == 5 and b == sonido: c = 1
+        if a == 6 and b == bat: c = 1
+        bx = Q[fila]; by = Q[fila+8]; bw = Q[fila+16]; bh = Q[fila+24]; tinta = FONDO
+        if c: tinta = ORO
+        caja(); tinta = TINTA
+        if c: tinta = TINTA+128
+        bx = Q[fila+56]; by = Q[fila+64]; pa = Q[fila+48]; escribir(); fila += 80; i -= 1
+    tinta = TINTA; bx = 14; by = 52; i = 2
+    if bat == 0: i = 0
+    if bat == 512: i = 1
+    pa = Q[ROTULOS + 184 + (i << 3)]; escribir()
+
+def pintar(): anillo(); barras(); tablero(); empacar(); cuadros += 1; sucio = 0
+
+def tocar():                                   # the place son of the scale aloud, at its exact pitch, with this strength and from this side
+    sones += 1
+    if sonido:
+        a = CLAVES + (son << 4); canal = canal+1 & 7; b = canal; pk = 44; pb = 0; pa = 0xC0 | b | INSTRUMENTO << 8; pedido(); pa = 0xB0 | b | 10 << 8 | lado << 16; pedido()
+        pa = 0xE0 | b | Q[a+8] << 8; pedido(); pa = 0x90 | b | Q[a] << 8 | fuerte << 16; pedido()
+
+def gritar(): empezar(); son = 340; fuerte = 120; lado = 64; tocar()
+
+def boton():
+    if et == 1: gritar()
+    if et == 2: pausa = pausa ^ 1
+    if et == 3: pisos = ex; gritar()
+    if et == 4: haciala = ex; gritar()
+    if et == 5: sonido = ex
+    if et == 6: bat = ex; gritar()
+    if et != 2 and et != 5: pausa = 0
+    sucio = 1; resto = 33
+
+def evento():                                  # et: 1 moved, 2 a button down, 3 up, 4 a key, 5 closed
+    if et == 5: vivo = 0
+    if et == 2:
+        i = NB; a = BOTONES
+        while i:
+            if ex >= Q[a] and ex < Q[a]+Q[a+16] and ey >= Q[a+8] and ey < Q[a+8]+Q[a+24]: et = Q[a+32]; ex = Q[a+40]; boton(); i = 1
+            a += 80; i -= 1
+    elif et == 4:
+        if ee == 32: et = 2; boton()
+        elif ee == 13: et = 1; boton()
+
+def todo():
+    pisos = 6; bat = 128; haciala = 1; sonido = 1; resto = 33; vivo = 1; gui = GUION
+    empezar(); espectro(); pintar(); pk = 43; pa = TIT; pb = LT; pedido(); gritar()
+    while vivo:
+        esperar()
+        if vivo:
+            if pausa == 0 and giros:
+                if cuadro < CUADROS:
+                    oir(); espectro()
+                    if cuadro == CUADROS: hallar(); calla = 15
+                else: cantar()
+            pintar()
+        if limite and cuadros >= limite: vivo = 0
+    if limite: pk = 1; pa = 0; pb = POZO; pedido(); pa = ONDA_A; pb = CUARTO - ONDA_A; pedido(); pa = SALIDA; pb = ancho; pedido()
