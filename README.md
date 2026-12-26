@@ -80,7 +80,7 @@ DOI de esta versión (v1.11.0): [10.5281/zenodo.25661509](https://doi.org/10.528
 
 ```
 Nicolás Astorga y Resources Open Doors S.A.S., "Hiperespacio", v1.11.0, 2026.
-https://doi.org/10.5281/zenodo.25645798
+https://doi.org/10.5281/zenodo.25661509
 ```
 
 ## Donaciones
