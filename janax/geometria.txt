@@ -300,16 +300,16 @@ def boton():                                   # what the button (or key) a, b d
         a = 9
         if Q[b] < 5 or Q[MIO]: dib = Q[b]; k = Q[b+8]; lift = Q[b+16]; molde(); a = 1; b = k
     if a == 1:
-        k = b
+        k = b; suyo = b; n = lugar             # the place he chose, or the first one where the figure fits
         if n < k: n = k
         empezar()
     if a == 2:
         lift = b
-        if k == 2: k = 3
+        if k == 2: k = 3; suyo = 3; n = lugar
         if n < k: n = k
         empezar()
     if a == 3:
-        n = b
+        n = b; lugar = b; k = suyo             # and the body he chose, or as much of it as fits
         if k > n: k = n
         empezar()
     if a == 4: elegidos = b; empezar()
@@ -373,7 +373,7 @@ def figurar():                                 # the drawing is done; a mere dot
 
 def esperar():                                 # until the next picture is due, or for ever while nothing moves
     while vivo:
-        if Q[gui] == cuadros:
+        if Q[gui] >= 0 and Q[gui] <= cuadros:
             et = Q[gui+8]; ex = Q[gui+16]; ey = Q[gui+24]; ee = Q[gui+32]; gui += 40; evento()
         else:
             pk = 41; pa = EV; pb = resto
@@ -388,7 +388,7 @@ def esperar():                                 # until the next picture is due, 
         if sucio and (pausa or giros == 0): break
 
 def todo():
-    dib = 0; k = 3; n = 4; elegidos = 9; vel = 1; resto = 33; vivo = 1; gui = GUION; yaw = 300 << 22; pitch = 80 << 22; wa = 0; wb = 0
+    dib = 0; k = 3; n = 4; suyo = 3; lugar = 4; elegidos = 9; vel = 1; resto = 33; vivo = 1; gui = GUION; yaw = 300 << 22; pitch = 80 << 22; wa = 0; wb = 0
     pk = 43; pa = TIT; pb = LT; molde(); empezar(); pintar(); pk = 43; pa = TIT; pb = LT; pedido()
     while vivo:
         esperar()

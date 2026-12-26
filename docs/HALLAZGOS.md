@@ -1045,7 +1045,7 @@ La misma idea corre dentro de Janax ([`janax/geometria.txt`](../janax/geometria.
 4.000 puntos toca y los dibuja. Hay nueve botones de figura, entre ellos el cubo, la esfera y el teseracto. En el cuadro de arriba se dibuja la propia:
 Janax busca el centro del trazo, lleva la punta más lejana al borde y calcula la distancia de cada lugar al dibujo.
 
-**Control.** El motor de la página, escrito aparte y con otra aritmética, repite cada viaje paso por paso. En 20 viajes, con toques, teclas y varios
+**Control.** El motor de la página, escrito aparte y con otra aritmética, repite cada viaje paso por paso. En 23 viajes, con toques, teclas y varios
 dibujos a mano, los 4.000 puntos se encienden en el mismo paso, con una tolerancia de 0,006 del radio. En la ventana real usa 12,5 % de un núcleo
 mientras gira y nada en pausa.
 

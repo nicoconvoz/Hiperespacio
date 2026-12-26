@@ -82,7 +82,7 @@ def tablas():
 T = json.loads(subprocess.run(['node', os.path.join(AQUI, 'geometria_tablas.js')], capture_output=True, check=True).stdout)
 DATOS = bytearray(tablas()); PINTURA = (len(DATOS) + 0xFFFF) & ~0xFFFF; SALIDA = PINTURA + 8*W*H; CUARTO = (SALIDA + 28 + W*H//8 + 3*W*H + 0xFFFF) & ~0xFFFF; TIT = 0x400
 TITULO = "La geometría en movimiento    [dibujar en el cuadro · arrastrar la bola: mirar · botón derecho: mirar en la cuarta · espacio: pausa]".encode("latin-1"); assert len(TITULO) < 0x200 and TIT == 0x400
-MEMORIA = ("limite pk pa pb pr ga gb gang gm gr dib k lift n elegidos vel pausa giros justos recta pasos luces cuadros gui resto sucio m mc cx0 cy0 r2 tx0 ty0 tx1 ty1 tc ancho "
+MEMORIA = ("limite suyo lugar pk pa pb pr ga gb gang gm gr dib k lift n elegidos vel pausa giros justos recta pasos luces cuadros gui resto sucio m mc cx0 cy0 r2 tx0 ty0 tx1 ty1 tc ancho "
            "yaw pitch wa wb agarre ux uy trazando sep et ex ey ee cfg fila fx fy tinta nx ny vivo px0 py0 bx by bw bh bc").split()
 CONST = {k: v for k, v in globals().items() if k.isupper() and isinstance(v, int)} | dict(VUELTA=1 << 32, NB=len(BOT), NT=len(TITULOS), MITAD=CELDA*(LADO//2), HILO=A4(HILO, 4), ARO=A4(ARO, 3), PUNTA=A4(PUNTA, 5), OSCURO=A4(OSCURO, 1), FONDO=A4(FONDO, 1), ORO=A4(ORO, 6), BLANCO=A4((235, 225, 190), 6), GRANO2=GRANO*GRANO, LT=len(TITULO))
 OCHO = '\n        '.join(f"c = Q[p+{8*i}]\n        if c: Q[p+{8*i}] = 0; d = d + {1 << i}; B[b] = c; B[b+1] = c >> 8; B[b+2] = c >> 16; b += 3" for i in range(8))

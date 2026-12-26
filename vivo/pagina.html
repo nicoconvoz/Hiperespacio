@@ -28,7 +28,8 @@ button:hover{border-color:var(--s)}button[aria-pressed=true]{background:var(--o)
 <script>
 const N=Nucleo,$=i=>document.getElementById(i),C=$('lienzo'),c=C.getContext('2d'),P=$('pad'),q=P.getContext('2d'),B={2:'el disco',3:'la esfera',4:'la hiperesfera'};
 const NAMES={cuadrado:'Cuadrado',triangulo:'Triángulo',estrella:'Estrella',corazon:'Corazón',disco:'Disco',mia:'La mía'},UP={recto:'Derecho',punta:'En punta',redondo:'Redondo'};
-const st={o:'cuadrado',k:3,lift:'recto',n:4,t:null},worlds={},outlines={...N.OUTLINES};let w,F,need,all,rx=-.45,ry=.6,edges=[],W,H,D,img;
+const st={o:'cuadrado',k:3,lift:'recto',n:4,t:null,cuerpo:3,lugar:4},worlds={},outlines={...N.OUTLINES};// the place and the body somebody chose are kept: they only change while the figure does not fit
+const body=v=>{st.k=st.cuerpo=v;const n=Math.max(st.lugar,v);if(n!=st.n)st.t=null;st.n=n};let w,F,need,all,rx=-.45,ry=.6,edges=[],W,H,D,img;
 const pace=()=>{const v=+$('vel').value;return v?.3*(120**(v/100)):0};
 function build(){
   const old=w;st.k=Math.min(st.k,st.n);w=worlds[st.n]??=N.world(st.n,st.n==2?5000:9000,7);if(old&&old!==w)w.angles.set(old.angles);
@@ -50,8 +51,8 @@ function wire(f){
 }
 function group(id,items,now,pick,off){const g=$(id);g.replaceChildren(...items.map(([v,t])=>{const b=document.createElement('button');b.textContent=t;b.setAttribute('aria-pressed',v===now);b.disabled=!!off?.(v);b.onclick=()=>{pick(v);build();const k=[...$(id).children].find(x=>x.textContent===t);k?.focus()};return b}))}
 function menu(){
-  group('fig',[...Object.keys(outlines).map(k=>[k,NAMES[k]]),['cubo','Cubo'],['esfera','Esfera']],st.k==3&&st.o=='cuadrado'&&st.lift=='recto'?'cubo':st.k==3&&st.o=='disco'&&st.lift=='redondo'?'esfera':st.o,v=>{const s={cuadrado:['cuadrado',2,st.lift],cubo:['cuadrado',3,'recto'],disco:['disco',2,st.lift],esfera:['disco',3,'redondo']}[v]??[v,st.k,st.lift];[st.o,st.k,st.lift]=s;if(st.n<st.k){st.n=st.k;st.t=null}});group('cuerpo',[2,3,4].map(v=>[v,v==2?'2, plana':''+v]),st.k,v=>st.k=v,v=>v>st.n);
-  group('sube',Object.entries(UP),st.k>2?st.lift:null,v=>st.lift=v,()=>st.k<3);group('lugar',[[2,'2, el plano'],[3,'3, el espacio'],[4,'4']],st.n,v=>{st.n=v;st.t=null});
+  group('fig',[...Object.keys(outlines).map(k=>[k,NAMES[k]]),['cubo','Cubo'],['esfera','Esfera']],st.k==3&&st.o=='cuadrado'&&st.lift=='recto'?'cubo':st.k==3&&st.o=='disco'&&st.lift=='redondo'?'esfera':st.o,v=>{const s={cuadrado:['cuadrado',2,st.lift],cubo:['cuadrado',3,'recto'],disco:['disco',2,st.lift],esfera:['disco',3,'redondo']}[v]??[v,st.k,st.lift];[st.o,st.k,st.lift]=s;body(st.k)});group('cuerpo',[2,3,4].map(v=>[v,v==2?'2, plana':''+v]),st.k,body);
+  group('sube',Object.entries(UP),st.k>2?st.lift:null,v=>st.lift=v,()=>st.k<3);group('lugar',[[2,'2, el plano'],[3,'3, el espacio'],[4,'4']],st.n,v=>{st.n=st.lugar=v;st.k=Math.min(st.cuerpo,v);st.t=null});
   group('giros',Array.from({length:all+1},(_,i)=>[i,i==need?i+' (justos)':''+i]),st.t??all,v=>st.t=v==all?null:v);
 }
 function size(){D=Math.min(devicePixelRatio||1,2);W=C.width=Math.round(C.clientWidth*D);H=C.height=Math.round(C.clientHeight*D);img=c.createImageData(W,H)}
