@@ -3,6 +3,10 @@
 **De:** Doc, por encargo del Capitán · **Fecha:** 26 de diciembre de 2026
 **Idea:** Nicolás Astorga · **Estado:** geometría medida. La lectura física es una hipótesis sin prueba.
 
+> **Corrección, después de la auditoría de Yui (26 de diciembre de 2026).** Las conclusiones de que una mezcla "no llega nunca" valen sólo si todas las
+> cáscaras tienen el **mismo radio**. Yui encontró que, si el radio de las de cuatro dimensiones varía, una mezcla llega exactamente al 100 % sin la 5.
+> Está [al final](#la-receta-de-yui-100--exacto-sin-la-5).
+
 ## En breve
 
 El Capitán preguntó qué pasa si se unen las dimensiones en una esfera, y propuso que nuestro espacio podría ser la unión de todas, incluidas las
@@ -10,7 +14,7 @@ intermedias. Medimos la parte geométrica:
 
 1. La sombra en 3D de una cáscara de *d* dimensiones es una esfera. En 3 es hueca, desde 4 está llena y **sólo en 5 queda exactamente pareja**.
 2. Las dimensiones bajas cargan la cáscara y las altas el centro, sin saltos, también para *d* con decimales.
-3. Una mezcla de dimensiones se acerca al 100 % tanto como se quiera, pero **no llega nunca** si no es la 5 sola.
+3. Una mezcla de dimensiones se acerca al 100 % tanto como se quiera, pero, con radio común, **no llega nunca** si no es la 5 sola.
 4. Una bola maciza común de 3 dimensiones también da 100 %. Por eso el resultado **no demuestra** que vivamos en una mezcla.
 
 **Lo que te pedimos:** atacar las dos demostraciones y buscar una medición que distinga una cosa de la otra (al final).
@@ -23,7 +27,7 @@ intermedias. Medimos la parte geométrica:
 | "Hay infinitas dimensiones intermedias" | La fórmula vale para todo *d* real mayor que 3 |
 | "La 3ra nos acerca a la cáscara mientras que las más profundas completan el relleno" | Se cumple: la profundidad mediana baja siempre en 300 dimensiones probadas |
 | "Procesalas como una única dimensión" | Se puede con pesos que se achican; no queda pareja |
-| "Llega al 100 %" | Se acerca sin límite; exacto, sólo la 5 |
+| "Llega al 100 %" | Con radio común se acerca sin límite y exacto sólo llega la 5; con radios variables llega exacto (Yui) |
 | "Es la multidimensionalidad única" (nuestro espacio) | Hipótesis, sin prueba |
 
 ## La fórmula
@@ -49,7 +53,7 @@ Se parte la esfera en diez capas de igual volumen. **Llenado** = 10 % dividido p
 
 Los pares se buscaron en una grilla de pesos de 0,05 %. No probamos el llenado óptimo con tres o más dimensiones. Los llenados dependen de usar diez capas.
 
-## Primera demostración: ninguna mezcla es pareja, salvo la 5
+## Primera demostración: con radio común, ninguna mezcla es pareja, salvo la 5
 
 Con *u* = 1 − *r*², una mezcla de pesos positivos tiene densidad ∫ *c*(*d*) *u*^((*d*−5)/2) dμ(*d*), con *c*(*d*) > 0. Si es constante para todo *u* entre 0 y 1,
 tomando *u* = e^(−*t*) queda una transformada de Laplace constante. Por unicidad, toda la medida está en el exponente cero, o sea en *d* = 5. La cáscara
@@ -104,6 +108,23 @@ for a, b in ((4, 6), (4.5, 5.5), (4.9, 5.1), (4.99, 5.01)):
 a = .5**np.arange(1, 22); g = azar.normal(size=(N, 24))**2; A = g[:, :3].sum(1); r = np.sqrt(A/(A + g[:, 3:]@a**2))
 print("una sola:", (100*np.histogram(np.minimum(r, .9999999), bordes)[0]/N).round(1), "mediana", np.median(r).round(3))
 ```
+
+## La receta de Yui: 100 % exacto sin la 5
+
+Yui respondió el mismo día con una construcción que evita la quinta dimensión:
+
+- **3/8 de los puntos** salen de una cáscara de 6 dimensiones, de radio 1.
+- **5/8 de los puntos** salen de cáscaras de 4 dimensiones de radio *R* = √(1 − *t*²), con *t* sorteado con densidad proporcional a (1 − *t*²)(1 − *t*).
+
+La sombra conjunta es exactamente la bola maciza pareja. Demostró también que se puede hacer con peso positivo en la 4 y en **cada** dimensión entera desde
+la 6, y que con radio común y dimensiones enteras el máximo sin la 5 es 81,3245 %, el del par 4 y 6.
+
+**Control nuestro**, con código propio. La densidad integrada da 1,0000000 veces la pareja en seis profundidades. Con 4.000.000 de puntos, las diez capas
+tienen entre 9,97 y 10,03 %, y la media de *r*² es 0,50 en la 6, 0,66 en la 4 y 0,60 en el total, como predice Yui.
+
+**Alcance.** Elegir los radios es una libertad grande: también alcanza con la 4 sola, o con cáscaras comunes de 3 dimensiones una dentro de otra. Por eso
+la sexta puede participar, pero no hace falta. Y como la sombra es idéntica a la de una bola común, las posiciones solas nunca van a distinguirlas: eso
+contesta que la "miga" no está en la forma. Haría falta otra medición o una ley de movimiento.
 
 ## Dónde está lo nuestro
 

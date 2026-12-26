@@ -1084,8 +1084,8 @@ puntos a cada lado baja siempre al subir la dimensión (300 dimensiones probadas
 
 El botón "Todas juntas" reparte los 6.000 puntos entre 75 dimensiones, de 3 a 12; en la ventana, una intermedia es una dimensión a medio abrir. Las diez
 capas quedan con 23,8 / 16,6 / 12,4 / 9,8 / 7,8 / 6,1 / 5,2 / 4,0 / 4,2 / 10,2 % de los puntos: más en el centro y un refuerzo en la cáscara. Cada
-dimensión tiene su profundidad típica, pero sus puntos se reparten y las capas se mezclan. Una mezcla de varias nunca queda exactamente pareja; sólo la
-quinta sola.
+dimensión tiene su profundidad típica, pero sus puntos se reparten y las capas se mezclan. Con radio común, una mezcla de varias nunca queda exactamente
+pareja; sólo la quinta sola. Con radios variables sí se puede: es la [receta de Yui](esfera-para-yui.md#la-receta-de-yui-100--exacto-sin-la-5).
 
 **Una sola.** *"Ahora no las pongas por separado, procesalas como una única dimensión"*. En vez de repartir los puntos, cada punto lleva todas las
 dimensiones. Las tres nuestras pesan entero y cada una de las siguientes la mitad que la anterior, según otra regla suya (*"la mitad de la mitad de la
