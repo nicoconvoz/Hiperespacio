@@ -1288,8 +1288,30 @@ cambio el giro que la fuente le da a la onda cambia de signo:
 | 2 | 2,852 − 1,171*i* | −7,01 | +7,01 |
 | 3 | −0,076 − 0,319*i* | −1,07 | +1,07 |
 
-En esos ritmos la onda gira **en contra** de la fuente. En el silencio de abajo (0,586) gira a favor (+0,78) y en el de arriba (3,039) en contra (−0,98): aunque la parte
+En esos ritmos, y en el modelo reducido, la onda gira **en contra** de la fuente. En el silencio de abajo (0,586) gira a favor (+0,78) y en el de arriba (3,039) en contra (−0,98): aunque la parte
 en fase casi se anula, la onda sigue circulando.
+
+**En la torre entera el sentido depende de la nota.** El giro sigue cambiando de signo al invertir la fuente, pero no siempre va en contra. Medido de −1 a +1 (todo a la
+izquierda o todo a la derecha), con la fuente a +0,3 el ritmo 2 gira **a favor**: +0,75. Sumando los modos, entre las 24 primeras notas van en contra sólo la 6 y la
+12 a velocidad 0,3, y la 9 y la 20 a 0,5. A velocidad 0,1 van en contra seis: 5, 6, 9, 10, 15 y 19.
+
+### La ventana de las notas calladas, en Janax
+
+![El 7 y sus cuatro ecos](notas-calladas-ecos.png)
+
+[`janax/calladas.txt`](../janax/calladas.txt) tiene dos vistas. En **Los ecos** se toca una nota y su onda sale por la tercera hasta una pared lejana y vuelve. Hay un renglón
+por cada nota de los hilos; el programa las conoce, pero no cuánto tarda cada eco: lo escucha en la suma de todos y de la demora deduce cuál lo trajo. En **La fuente
+se mueve**, un golpe da vueltas por la red de 64 × 32 celdas. El oro es la onda que va a la derecha, y el azul la que va a la izquierda.
+
+![La fuente a 0,3 con la nota 2: responde apenas al revés y la onda gira a favor](notas-calladas-fuente.png)
+
+**Comprobado en 15 viajes.** numpy corre las mismas ondas por su cuenta y todas las celdas terminan iguales. La respuesta coincide con la suma de los modos de la misma
+red dentro del 3 %. Se repite con `python janax/calladas_pruebas.py <carpeta> <janaxos.exe>`.
+
+**Dónde falla.** Los ecos que llegan pegados no se separan: con el 2, el 3 y el 7 se reconocen todos, pero con el 24 se reconocen 5 de 10. La red de celdas también tiene
+su error: frente a la cuenta ideal, en 72 casos la diferencia típica es 1,6 % y la peor 32 %. En dos cambia el bando, el 19 a 0,5 y el 20 a 0,3, ambos casi en silencio.
+
+**Destellos.** Sin estela, la nota 20 con la fuente a 0,5 pasaba el límite: 34 % del bloque, contra 25 %. Con estela baja a 0,1 %.
 
 **Límites.** Es una simulación de ondas y del efecto Doppler, física conocida. La velocidad está impuesta. Ni el signo de la respuesta ni el del giro son una carga
 eléctrica, ni identifican partículas, como ya advierte Yui.
