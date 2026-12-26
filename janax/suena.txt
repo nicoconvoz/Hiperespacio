@@ -1,0 +1,167 @@
+# The tower that sounds, in the small language of tejedor.py. pedido, caja, escribir, empacar and esperar come from geometria.txt.
+# What lies over one single point of the third: a closed thread of the fourth, 64 cells across, and one of the fifth, ny cells up.
+# A tap leaves a bump there; the wave runs along both, and its notes come out of what is heard at the tapped cell. Nothing knows the formula.
+
+def golpear():                                 # the threads at rest, but for a bump at the cell (golx, goly)
+    i = 0; muestras = 0; pasos = 0; binario = PRIMERO; nm = 0; hecho = 0; prendidas = 0; pico = 1
+    while i < 8*64*64: Q[ONDA1+i] = 0; Q[ONDA2+i] = 0; i += 8
+    ahora = ONDA1; antes = ONDA2; i = 0
+    while i < BINES: Q[ESPEC + (i << 3)] = 0; i += 1
+    i = 0
+    while i < ny:
+        a = i - goly & ny-1; j = 0
+        if a > ny >> 1: a = ny - a
+        while j < 64:
+            b = j - golx & 63
+            if b > 32: b = 64 - b
+            c = a*a + b*b
+            if c < 64: c = Q[GOLPE + (c << 3)]; Q[ONDA1 + ((i << 6) + j << 3)] = c; Q[ONDA2 + ((i << 6) + j << 3)] = c
+            j += 1
+        i += 1
+
+def paso():                                    # one instant of the wave equation: each cell with two neighbours to each side
+    i = 0
+    while i < ny:
+        f = ahora + (i << 9); g = antes + (i << 9); a = ahora + ((i+1 & ny-1) << 9); b = ahora + ((i-1 & ny-1) << 9); c = ahora + ((i+2 & ny-1) << 9); d = ahora + ((i-2 & ny-1) << 9); j = 0
+        while j < 512:
+            e = 16*(Q[f + (j+8 & 511)] + Q[f + (j-8 & 511)] + Q[a+j] + Q[b+j]) - Q[f + (j+16 & 511)] - Q[f + (j-16 & 511)] - Q[c+j] - Q[d+j] - 60*Q[f+j]
+            Q[g+j] = 2*Q[f+j] - Q[g+j] + e//48; j += 8
+        i += 1
+    a = ahora; ahora = antes; antes = a; pasos += 1
+
+def tocar():                                   # the note whose square is nota: its own channel, bent to its exact pitch
+    if sonido:
+        a = CLAVES + 24*nota; b = nota-1
+        while b > 14: b -= 15
+        if b > 8: b += 1
+        pk = 44; pb = 0; pa = 0xC0 | b | INSTRUMENTO << 8; pedido(); pa = 0xE0 | b | Q[a+8] << 8; pedido(); pa = 0x90 | b | Q[a] << 8 | 100 << 16; pedido()
+
+def analizar():                                # a few places of the spectrum a frame; when it has gone over all of them, which notes are there
+    if binario == PRIMERO:
+        nm = muestras; i = 0; a = 0
+        while i < nm: a += Q[OIDO + (i << 3)]; i += 1
+        if nm: media = a//nm
+    k = 20
+    if nm < 256: k = 0
+    while k:
+        i = 0; x = 0; y = 0; f = 0; g = 0; r = VUELTA//nm
+        while i < nm:                          # what was heard, softened at both ends, against a turn of this pace
+            c = (1 << 20) - Q[SENO + (((g >> 19) + 2048 & 8191) << 3)] >> 7; c = (Q[OIDO + (i << 3)] - media >> 24)*c >> 14
+            j = f >> 19; x += c*(Q[SENO + ((j+2048 & 8191) << 3)] >> 6); y += c*(Q[SENO + (j << 3)] >> 6); f = f + Q[RITMO + (binario << 3)] & VUELTA-1; g += r; i += 1
+        x = x >> 13; y = y >> 13; d = x*x + y*y; r = 1 << 30; i = 0
+        while i < 60:
+            c = r + d//r >> 1
+            if c >= r: break
+            r = c; i += 1
+        Q[ESPEC2 + (binario << 3)] = r//nm; binario += 1; k -= 1
+        if binario == BINES: k = 0; repasar()
+
+def repasar():
+    i = PRIMERO; pico = 1
+    while i < BINES:
+        a = Q[ESPEC2 + (i << 3)]; Q[ESPEC + (i << 3)] = a
+        if a > pico: pico = a
+        i += 1
+    i = 1
+    while i <= 20:                             # a note counts when the listening was long enough to tell it from the next one
+        p = ESPEC + 56*i; a = Q[p]
+        if Q[p-8] > a: a = Q[p-8]
+        if Q[p+8] > a: a = Q[p+8]
+        if nm*nm > 262144*i and a*16 > pico and a > 2*Q[p-24] and a > 2*Q[p+24] and (prendidas >> i & 1) == 0: prendidas = prendidas | 1 << i; nota = i; tocar()
+        i += 1
+    binario = PRIMERO
+    if nm == MUESTRAS: hecho = 1
+
+def mapa():                                    # the wave: gold where it goes one way, blue where it goes the other
+    alto = 9
+    if ny == 1: alto = 36
+    arriba = MEDIO - (ny*alto >> 1); i = 0; m = 1
+    while i < ny << 9:
+        a = Q[ahora+i]
+        if a < 0: a = -a
+        if a > m: m = a
+        i += 8
+    i = 0; by = arriba; bh = alto; bw = 9; m = m//15 + 1
+    while i < ny:
+        j = 0; bx = IZQ; f = ahora + (i << 9)
+        while j < 64: tinta = Q[COLOR + 120 + (Q[f + (j << 3)]//m << 3)]; caja(); bx += 9; j += 1
+        by += alto; i += 1
+    bx = IZQ + 9*golx + 3; by = arriba + alto*goly + (alto >> 1) - 1; bw = 3; bh = 3; tinta = BLANCO; caja()
+
+def tablero():
+    a = ROTULOS + 400; i = NT
+    while i: tinta = TINTA; pa = Q[a]; bx = Q[a+8]; by = Q[a+16]; escribir(); a += 24; i -= 1
+    i = PRIMERO
+    while i < BINES:                           # the spectrum, by the square of the note
+        bw = 2; bh = Q[ESPEC + (i << 3)]*ALTO//pico; bx = BX + 2*(i-PRIMERO); by = BY-bh; tinta = GRIS
+        a = (i+3)//7
+        if prendidas >> a & 1: tinta = ORO
+        if bh: caja()
+        i += 1
+    bx = BX; by = BY; bw = 280; bh = 1; tinta = GRIS; caja(); bx = 704; by = 488; bw = 290; bh = 8; tinta = FONDO; caja(); bw = 290*muestras//MUESTRAS; tinta = ORO
+    if bw: caja()
+    fila = BOTONES; i = NB
+    while i:
+        a = Q[fila+32]; b = Q[fila+40]; c = 0
+        if a == 2 and pausa: c = 1
+        if a == 3 and b == ny: c = 1
+        if a == 5 and b == sonido: c = 1
+        if a == 6 and prendidas >> b & 1: c = 1
+        bx = Q[fila]; by = Q[fila+8]; bw = Q[fila+16]; bh = Q[fila+24]; tinta = FONDO
+        if c: tinta = ORO
+        caja(); tinta = TINTA
+        if c: tinta = TINTA+128
+        bx = Q[fila+56]; by = Q[fila+64]; pa = Q[fila+48]; escribir(); fila += 80; i -= 1
+    tinta = TINTA; bx = 14; by = 52; i = 0
+    if ny == 32: i = 1
+    if ny == 64: i = 2
+    pa = Q[ROTULOS + 208 + (i << 3)]; escribir()
+
+def pintar(): mapa(); tablero(); empacar(); cuadros += 1; sucio = 0
+
+def avanzar():
+    i = 8
+    while i:
+        if muestras < MUESTRAS: Q[OIDO + (muestras << 3)] = Q[ahora + ((goly << 6) + golx << 3)]; muestras += 1
+        paso(); paso(); i -= 1
+    if hecho == 0: analizar()
+    if acorde:                                 # the notes that were heard, one after the other, from low to high
+        espera -= 1
+        if espera == 0:
+            espera = 5
+            while acorde and (prendidas >> acorde & 1) == 0: acorde = acorde+1 & 31
+            if acorde: nota = acorde; tocar(); acorde = acorde+1 & 31
+
+def boton():
+    if et == 1: golpear()
+    if et == 2: pausa = pausa ^ 1
+    if et == 3: ny = ex; goly = ny >> 1; golpear()
+    if et == 4: acorde = 1; espera = 1
+    if et == 5: sonido = ex
+    if et == 6 and prendidas >> ex & 1: nota = ex; tocar()
+    if et == 1 or et == 3 or et == 4: pausa = 0
+    sucio = 1; resto = 33
+
+def evento():                                  # et: 1 moved, 2 a button down, 3 up, 4 a key, 5 closed
+    if et == 5: vivo = 0
+    if et == 2:
+        if ex >= IZQ and ex < IZQ+576 and ey >= arriba and ey < arriba + ny*alto: golx = (ex-IZQ)//9; goly = (ey-arriba)//alto; et = 1; boton()
+        else:
+            i = NB; a = BOTONES
+            while i:
+                if ex >= Q[a] and ex < Q[a]+Q[a+16] and ey >= Q[a+8] and ey < Q[a+8]+Q[a+24]: et = Q[a+32]; ex = Q[a+40]; boton(); i = 1
+                a += 80; i -= 1
+    elif et == 4:
+        if ee == 32: et = 2; boton()
+        elif ee == 13: et = 1; boton()
+
+def todo():
+    ny = 32; golx = 20; goly = 16; sonido = 1; resto = 33; vivo = 1; giros = 1; gui = GUION
+    golpear(); pintar(); pk = 43; pa = TIT; pb = LT; pedido()
+    while vivo:
+        esperar()
+        if vivo:
+            if pausa == 0: avanzar()
+            pintar()
+        if limite and cuadros >= limite: vivo = 0
+    if limite: pk = 1; pa = 0; pb = POZO; pedido(); pa = SALIDA; pb = ancho; pedido()

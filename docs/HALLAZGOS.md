@@ -1169,6 +1169,15 @@ Son todas las que predice Yui (*q* = *n*₁² + 4*n*₂² + 16*n*₃² + ...), s
 - **Aparece √5** apenas hay un segundo hilo de la mitad: es dar una vuelta por cada uno a la vez.
 - **El tercer hilo no agrega notas nuevas hasta 20.** Sólo refuerza las de 16 en adelante. Contar pisos pide medir también la intensidad.
 
+![La torre que suena, en Janax](torre-que-suena.png)
+
+**La torre que suena, en Janax** ([`janax/suena.txt`](../janax/suena.txt)). El mapa es un solo punto de la tercera, abierto: a lo ancho el hilo de la cuarta
+y a lo alto el de la quinta. Se golpea con un toque, la onda corre, y las notas se prenden cuando se escuchó lo suficiente para separarlas de su vecina. Cada una
+suena por los parlantes a su altura exacta; que la más grave sea un La de 110 Hz es una elección. El programa no conoce la fórmula: mide.
+
+Se comprobó en 8 viajes. numpy corre la misma onda por su cuenta y las 2.048 o 4.096 celdas terminan iguales, número por número; el espectro difiere menos
+de 0,2 %; y las notas prendidas son las esperadas con un hilo, con la mitad y con dos iguales. Se repite con `python janax/suena_pruebas.py <carpeta> <janaxos.exe>`.
+
 **Desde la tercera, dar vueltas por el hilo se ve como peso.** Cuatro paquetes de onda salen con el mismo empuje y con 0, 1, 2 y 3 vueltas por el hilo.
 Avanzan a 1,000, 0,893, 0,706 y 0,554 de la velocidad máxima; la fórmula da 1, 0,894, 0,707 y 0,555.
 
