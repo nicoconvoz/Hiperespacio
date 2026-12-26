@@ -1167,7 +1167,7 @@ Son todas las que predice Yui (*q* = *n*₁² + 4*n*₂² + 16*n*₃² + ...), s
 
 - **La regla de la mitad tiene una firma:** el cuadrado de la nota nunca deja resto 2 ni 3 al dividirlo por 4. Una nota 2 o 3 la descarta.
 - **Aparece √5** apenas hay un segundo hilo de la mitad: es dar una vuelta por cada uno a la vez.
-- **El tercer hilo no agrega notas nuevas hasta 20.** Sólo refuerza las de 16 en adelante. Contar pisos pide medir también la intensidad.
+- **El tercer hilo no agrega notas nuevas hasta 20.** Sólo refuerza las de 16 en adelante. La primera nueva es la 21: ver [contar los hilos](#contar-los-hilos-de-oído-hallazgo-de-yui).
 
 ![La torre que suena, en Janax](torre-que-suena.png)
 
@@ -1184,6 +1184,31 @@ Avanzan a 1,000, 0,893, 0,706 y 0,554 de la velocidad máxima; la fórmula da 1,
 **Qué no dice.** Es la física conocida de Kaluza y Klein aplicada a esta torre, en una simulación. Nadie observó estas notas en el universo. El
 experimento de gravedad de [Lee y colaboradores (2020)](https://arxiv.org/abs/2002.11761) limita el radio de la mayor dimensión extra a menos de 30 µm bajo
 sus supuestos; trasladado a un hilo cerrado son unos 0,19 mm de largo. No calculamos si ese límite vale tal cual para la torre.
+
+### Contar los hilos de oído (hallazgo de Yui)
+
+Yui señaló que justo después del 20 aparece la primera nota que delata al tercer hilo: **21 = 1² + 4·1² + 16·1²**. Con dos hilos es imposible. Con la más
+grave en 110 Hz son 504,083 Hz. Esto corrige lo que decíamos antes, que contar hilos exigía medir la intensidad. Al seguir la misma cuenta, el cuarto
+hilo también tiene su nota: la **112**.
+
+Se probó con la onda, que no conoce la fórmula ([`janax/torre_contar.py`](../janax/torre_contar.py)). La fuerza es relativa a la nota más fuerte:
+
+| Hilos, cada uno la mitad | Nota 21 | Nota 112 |
+|---:|---:|---:|
+| 2 | nada (0,0003) | nada (0,0003) |
+| 3 | **suena** (0,40) | nada (0,0004) |
+| 4 | **suena** (0,23) | **suena** (0,19) |
+
+**Del quinto hilo en adelante no aparece ninguna nota nueva.** Contadas todas hasta un millón, los hilos agregan 1.000, 161.406, 264.680, 10.414, y después
+0, 0 y 0. Con cuatro hilos ya suena todo lo que la regla de la mitad permite: los cuadrados con resto 1 al dividir por 4, y los que son 4 veces un número
+que no deja resto 3. Así que por las notas se distinguen uno, dos, tres y "cuatro o más" hilos. Para seguir contando sí hace falta la intensidad.
+
+**Qué está demostrado.** Para los múltiplos de 4, vale siempre. Con *q* = 4*m* hay que escribir *m* = *a*² + *b*² + 4*c*² + 16*d*², y *m* nunca deja resto 3 al
+dividirlo por 4. Por el teorema de los tres cuadrados de Legendre, alcanza con *d* = 0 salvo que *m* = 4^*k* (8*j* + 7), con *k* mayor que 0. En ese caso, con
+*d* = 1 si *k* = 1, o *d* = 2^(*k* − 2) si es mayor, lo que queda ya no tiene esa forma. Para los impares está comprobado hasta un millón, no demostrado aquí.
+
+**Límites.** Es aritmética de formas cuadráticas, un tema clásico, y no se afirma prioridad. Vale para el modelo ideal, con hilos que miden exactamente la
+mitad, y si el golpe despierta esa nota y se escucha lo suficiente para separarla de sus vecinas.
 
 ## Que nadie se sienta mal al mirar (pedido del Capitán)
 
