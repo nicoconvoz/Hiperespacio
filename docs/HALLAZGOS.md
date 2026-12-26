@@ -963,3 +963,36 @@ esa cara.
 **Reproducir:** las ventanas de Janax salen de `janax/puente.py` y `janax/siete.py`, con sus controles al lado.
 
 ![El cubo de siete dimensiones, un color por dirección](siete-dimensiones.png)
+
+## La escalera de giros (idea del Capitán, desde LAGA)
+
+![Arriba el cuadrado, en el medio el cubo y abajo el teseracto: quietos, a mitad de camino y con todos sus giros](escalera-giros.png)
+
+En [LAGA](https://github.com/nicoconvoz/LAGA), un cuadrado relleno que gira un cuarto de vuelta sobre su centro cubre su disco entero. ¿Y
+el cubo, y el teseracto? **Cada dimensión pide un giro más.** Los giros van uno detrás del otro: el primero barre la figura y cada uno de
+los siguientes barre todo lo que dejó el anterior.
+
+| Figura | Quieta | 1 giro | 2 giros | 3 giros |
+|---|---:|---:|---:|---:|
+| Cuadrado | 62,8 % | **100 %** | | |
+| Cubo | 35,7 % | 67,0 % | **100 %** | |
+| Teseracto | 20,8 % | 45,0 % | 65,4 % | **100 %** |
+
+Son 4.000 puntos al azar en cada bola, contados por Janax. El valor exacto del cuadrado quieto es 2/π = 63,7 %. El cuadrado gira 90° y
+los demás, media vuelta por giro. Los porcentajes intermedios dependen de los planos elegidos; el 100 % final, no.
+
+- **Con n − 1 giros alcanza.** Se pone un eje apuntando a un vértice. Los n − 1 ángulos pueden llevar ese vértice hacia cualquier
+  dirección, y el segmento del centro al vértice cubre todos los puntos que hay en ella.
+- **Con menos nunca.** El borde de la bola tiene n − 1 dimensiones, y los vértices sólo recorren tantas como giros haya. Siempre queda una
+  parte sin tocar.
+- **Más allá de la pantalla.** De la dimensión 2 a la 10, con 3.000 puntos en cada una, ninguno quedó afuera. La séptima pide seis giros.
+- **En Janax.** Los 32 cuadros comparados coinciden con la cuenta aparte, y el control rechaza dos escaleras rotas a propósito. La ventana
+  hace un viaje y descansa: quieta, no gasta procesador.
+
+**En qué se diferencia del puente.** El puente abre un cubo hacia la dimensión que sigue y conserva sus distancias. La escalera mide cuánto
+espacio llena una figura al girar.
+
+**Qué no dice.** Es matemática elemental, el conteo de ángulos de las coordenadas esféricas, y no se afirma prioridad. No muestra que
+existan otras dimensiones. En la cuarta se ve la sombra de los puntos, no la bola.
+
+**Reproducir:** `janax/escalera.py` y `janax/escalera_control.py`.
