@@ -49,10 +49,13 @@ separado, con los nombres WZ Scl, HD 9065, HIP 6888, HR 431 y TIC 70489756, en b
 OpenAlex: **9,687 y 12,330 tampoco aparecieron**. En la tabla de Barac et al. (2022) la estrella figura con un solo ritmo, 10,42. Sus
 autores aclaran que miden el dominante y no hacen el análisis completo.
 
+**El trabajo más grande, revisado.** En 2026 se analizaron los espectros de
+[4.681 estrellas de este tipo](https://arxiv.org/abs/2609.32418), tomadas de una [lista de 5.381](https://doi.org/10.5281/zenodo.15270349)
+(Singh et al. 2025). **WZ Sculptoris no está en esa lista**, y tampoco en las 2.828 páginas con nombre de su
+[archivo de figuras](https://doi.org/10.5281/zenodo.22064659). Como control, las 2.828 estrellas dibujadas sí figuran en la lista.
+
 Falta revisar:
 
-- Un trabajo de 2026 con los espectros de [4.681 estrellas de este tipo](https://arxiv.org/abs/2609.32418). Su texto no la nombra, pero su
-  [archivo de figuras](https://doi.org/10.5281/zenodo.22064659) no se abrió.
 - El [archivo de observaciones sin publicar de 1979 a 1981](https://doi.org/10.1086/130872), que la menciona.
 - ADS, que pide una comprobación manual, y SIMBAD, que no respondía.
 
