@@ -64,6 +64,7 @@ ninguno de los cuatro. No figura en la tabla de estrellas jóvenes con varios ri
 
 Falta revisar:
 
+- La tabla `vari_summary` de Gaia DR4, el resumen estadístico de la variabilidad, que no respondió en ningún intento.
 - El [archivo de observaciones sin publicar de 1979 a 1981](https://doi.org/10.1086/130872), que la menciona, y SIMBAD, que no respondía.
 
 Hasta entonces: **no encontrados en dos búsquedas**, que no es lo mismo que nuevos.
