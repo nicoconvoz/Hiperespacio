@@ -1392,6 +1392,34 @@ pantalla, y entre una vuelta y otra se pueden correr hasta medio segundo.
 **Límites.** Es una simulación de ondas en tubos que se angostan, física conocida; no se buscó si alguien ya estudió este anillo. Que un tramo deje pasar todo cuando le caben justo medias ondas también es conocido. La forma es una construcción nuestra, distinta de la torre
 donde todos los hilos están en cada punto, y no dice que exista en el mundo. Los pisos infinitos no se miden: se deducen de la tendencia y de la suma de estorbos.
 
+### La hormiga y lo que deja (idea del Capitán)
+
+> *"La hormiga tiene un lugar por donde sale el desperdicio, se reconfigura, y el resto se usa de base para otra estructura."*
+
+La hormiga es un golpe corto que da vueltas al anillo en un solo sentido. Lo que rebota en cada puerta es lo que deja ([`janax/anillo_hormiga.py`](../janax/anillo_hormiga.py)).
+
+**El resto es otra hormiga.** En la primera puerta cruza 8/9 de la energía y rebota 1/9, y ese rebote tiene **exactamente la misma forma**, con un tercio de la altura y en
+sentido contrario. No falta ni sobra nada: en 150 vueltas el total cambia menos de una parte en 10¹³.
+
+**Se rearma según los pisos.** Parte de la hormiga original que hay al completar cada vuelta:
+
+| Pisos | Vuelta 1 | Vuelta 3 | Mejor regreso en 150 vueltas |
+|---:|---:|---:|---|
+| 1 y 2 | 100 % | 100 % | 100 %, en todas |
+| 3 | 81 % | 17 % | **99,9 %, en la 14** |
+| 4 | 66 % | 4 % | 82 %, en la 93 |
+| 6 | 52 % | 1,2 % | 52 %, en la 1 |
+| 10 | 13 % | 0,3 % | 13 %, en la 1 |
+
+Con tres pisos vuelve porque catorce veces cada nota da casi un número entero. Con más pisos los restos siguen todos ahí, repartidos.
+
+**Alimentada, se queda quieta.** Si en cada vuelta pierde un décimo de la altura (número elegido, no medido) y recibe una hormiga nueva, llega a una forma que se repite, y lo que entra es igual a lo
+que sale. Si se le saca un bocado, en diez vueltas le falta la octava parte del daño, y en cuarenta casi nada. Sin comida, en cuarenta vueltas le queda 0,02 %. Con diez pisos la forma
+que se sostiene se parece poco a la comida: 0,44 de 1.
+
+**Límites.** No hay comida perpetua: la forma dura lo que dura el alimento. Que se cure sale de las reglas puestas, porque cada vuelta olvida un décimo. La onda no decide ni busca nada; "hormiga"
+es una manera de nombrarla. La onda que rebota en un cambio de ancho es física conocida.
+
 ## Que nadie se sienta mal al mirar (pedido del Capitán)
 
 Las imágenes que destellan pueden provocar crisis en personas fotosensibles. El Capitán vio que los gráficos iban demasiado rápido y pidió cuidarlo. Se midió
