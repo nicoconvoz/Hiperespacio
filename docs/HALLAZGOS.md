@@ -1215,6 +1215,43 @@ dividirlo por 4. Por el teorema de los tres cuadrados de Legendre, alcanza con *
 **Límites.** Es aritmética de formas cuadráticas, un tema clásico, y no se afirma prioridad. Vale para el modelo ideal, con hilos que miden exactamente la
 mitad, y si el golpe despierta esa nota y se escucha lo suficiente para separarla de sus vecinas.
 
+### Las notas que no suenan (idea del Capitán)
+
+El Capitán pidió tocar las notas calladas, seguirlas con el murciélago y que no se escapara ninguna. Se hizo con las 24 primeras, en la torre de dos hilos
+([`janax/torre_calladas.py`](../janax/torre_calladas.py)). Suenan 1, 4, 5, 8, 9, 13, 16, 17 y 20. Las otras quince son calladas.
+
+**1. Si los hilos están cerrados, la callada no junta fuerza.** Al empujar un punto sin parar, las que suenan crecen unas 3 veces en el tiempo medido y las
+calladas entre 1,0 y 1,4. Hay un efecto inverso: justo encima de cada nota, el punto se mueve **al revés** del empuje (6, 10, 14, 18, 21, 22 y 23). Más arriba
+vuelve a acompañarlo (2, 3, 7, 11, 12, 15, 19 y 24). Entre los dos comportamientos hay un **silencio**, un ritmo en el que el punto empujado queda quieto. Hay
+uno entre cada nota y la siguiente: 1,44, 4,41, 6,24, 8,63, 10,46, 14,03, 16,46, 18,32 y 23,08. El lugar exacto depende del ancho del golpe.
+
+**2. Si se abre la tercera, la callada se va y vuelve contando.** Se agregó una dirección de la tercera con una pared lejos, y el murciélago gritó cada nota:
+
+| | Queda en los hilos cuando el grito ya pasó |
+|---|---:|
+| Las que suenan | 7 a 23 % |
+| Las calladas | 0,02 % o menos |
+
+La callada se reparte en varias ondas, una por cada nota de los hilos que es más grave que ella. Cada onda viaja a su propia velocidad, así que la pared
+devuelve **varios ecos**, y la demora de cada uno dice qué nota lo trajo. El 2 vuelve con dos ecos, que delatan 0 y 1. El 7 vuelve con cuatro: 0, 1, 4 y 5. Es
+decir, la callada no suena, pero **dice cuáles suenan**. Entre las quince hubo 75 ecos, cada uno de una nota distinta de su lista. Las listas suman 102: los
+27 que faltan son débiles o llegan pegados a otro, sobre todo del 18 en adelante. De los 75, 67 caen a menos de 0,25 de la nota y el peor a 0,5.
+
+**3. Cada callada suena en otra torre.** Con hilos **todos iguales**, sumados de a uno, aparecen por primera vez así:
+
+| Hilos iguales | Notas nuevas hasta 24 |
+|---:|---|
+| 1 | 1, 4, 9, 16 |
+| 2 | **2**, 5, 8, 10, 13, 17, 18, 20 |
+| 3 | **3**, 6, 11, 12, 14, 19, 21, 22, 24 |
+| 4 | 7, 15, 23 |
+
+**No se escapa ninguna.** El 2 es 1 + 1 y necesita dos hilos iguales; el 3 es 1 + 1 + 1 y necesita tres. Con la regla de la mitad, en cambio, el 2 y el 3 no suenan
+nunca, por más hilos que se agreguen, porque ninguna nota deja resto 2 o 3 al dividirla por 4.
+
+**Límites.** Es una simulación de física de ondas conocida (guías de onda y resonancia), no una señal del universo. Que cuatro hilos iguales alcancen para
+todas las notas, sin límite, es el teorema de los cuatro cuadrados de Lagrange. Aquí sólo se escuchó hasta la 24, y no se afirma prioridad.
+
 ## Que nadie se sienta mal al mirar (pedido del Capitán)
 
 Las imágenes que destellan pueden provocar crisis en personas fotosensibles. El Capitán vio que los gráficos iban demasiado rápido y pidió cuidarlo. Se midió
