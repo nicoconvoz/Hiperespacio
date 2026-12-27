@@ -8,7 +8,8 @@ Doc · 26 de diciembre de 2026 · Idea: Nicolás Astorga y Yui, la ida y vuelta 
 
 **Resultado.** La rama se ve con claridad: 41 estrellas de un lado del río contra 3 del lado espejo. El río además tiene un ritmo: grumos cada 17 grados.
 Un golpe solo mejora mucho el dibujo, pero **no arma la rama entera**. Rebobinando las estrellas reales, la rama vuelve al río en **cinco momentos**
-marcados; si hubo un golpe corto, fue en uno de ellos. No es una detección de materia oscura.
+marcados; si hubo un golpe corto, fue en uno de ellos. El de hace 702 millones de años es el que mejor
+dibuja la rama, pero no predice sus velocidades. No es una detección de materia oscura.
 
 ## Cuarta vuelta: el golpe al revés
 
@@ -35,10 +36,64 @@ La velocidad que les sobra ahí es la que dejó el golpe.
   soles por cada 100 pársecs de distancia a la que pasó.
 - **Los errores de la tabla suponen esta galaxia.** Con otras cuatro, de distinta fuerza y achatamiento, el segundo cruce queda entre 412 y 447 y el tercero entre 671 y 736.
 - **Que la rama cruce no prueba que haya habido un golpe**: cualquier grupo que oscile cruza el río. Dice cuándo pudo ser, si lo hubo.
-- A las estrellas sin velocidad hacia nosotros, 21 de 41, se les puso la del medio de la rama.
+- A 24 de las 41 estrellas se les puso la velocidad del medio de la rama: 21 no la tienen medida y 3 la tienen con más de 6 km/s de error. La quinta vuelta
+  repite la cuenta sin ellas.
 
 Un primer intento, que ajustaba un golpe para cada hora, no distinguía los momentos: quedó en `al_reves_rio.py`. El que sirvió es `rebobinar.py`, con `cruces.py` y
 `dibujar_rebobinado.py`.
+
+## Quinta vuelta: las pruebas de Yui
+
+Yui auditó el informe y propuso las pruebas de esta vuelta.
+
+### Sólo las estrellas con velocidad medida
+
+| Estrellas de la rama | Cruces (millones de años atrás) |
+|---|---|
+| Las 41 | 205 · 431 · 702 · 976 · 1194 |
+| **Las 20 medidas** | **205 · 430 · 701 · 978 · 1192** |
+| Las 17 medidas con menos de 6 km/s de error | 205 · 431 · 701 · 979 · 1194 |
+| Las 24 restantes, con velocidad supuesta | 213 · 434 · 705 · 975 · no llega a cruzar |
+
+**Los cinco cruces no salen de las velocidades supuestas.**
+
+### La simetría de los intervalos
+
+Yui notó que los intervalos (226, 271, 274, 218) van corto, largo, largo, corto. **Es el reloj de la galaxia, no una huella del golpe.** Una sola estrella de prueba, apartada del
+río como la rama de hoy y sin ninguna historia, cruza cada 227, 275, 286 y 244 millones de años, y después repite: 224, 275, 279, 228. El río pasa cerca del centro de la galaxia cada
+346 millones de años (hace 351, 696 y 1.044). Los intervalos con ese paso en el medio son los cortos; allí la galaxia tira más fuerte y la hamaca va más rápido.
+
+### Un río nacido de su cúmulo, sin golpe
+
+Un cúmulo recorrió la órbita de GD-1 perdiendo estrellas por sus dos puertas. Fueron 24 nacimientos: tres pesos, cuatro lugares actuales, dos edades, goteo parejo o en pulsos.
+
+| | GD-1 | Río nacido, sin golpe |
+|---|---:|---:|
+| Estrellas en la rama, −38 a −30° | **26 %** | **0 a 1,2 %** con un ancho parecido al real; hasta 6,6 % con ríos demasiado anchos |
+| Fuerza del ritmo de grumos | 0,39 | 0,07 a 0,24 |
+
+**En estos nacimientos, la dinámica propia del río no hace la herida.** Tampoco llega a la fuerza de los grumos, así que a la receta le falta algo. No se probaron una
+galaxia con barra, nubes de gas, ni un cúmulo que se deshace de golpe.
+
+### El río nacido, golpeado en cada cruce
+
+Un cuerpo por vez, 500 intentos por búsqueda, elegido sólo por los lugares. Después se destaparon las velocidades.
+
+| Cruce | Búsquedas | Mejora en lugares | Velocidades tapadas | Parte en la rama (real 26 %) |
+|---:|---:|---|---|---|
+| 205 | 2 | 28 · 39 | −25 · −11 | 6 · 10 % |
+| 431 | 3 | 44 · 42 · 46 | 0 · −24 · +3 | 18 · 6 · 15 % |
+| **702** | **4** | **72 · 60 · 69 · 61** | −4 · +3 · +1 · −6 | **21 · 19 · 17 · 17 %** |
+| 976 | 3 | 41 · 50 · 45 | +2 · 0 · −3 | 8 · 14 · 7 % |
+| 1194 | 1 | 48 | −28 | 7 % |
+
+- **El cruce de 702 gana siempre.** Sus cuatro búsquedas, sobre tres ríos distintos, superan a las nueve de las otras fechas, y coinciden: el golpe cae hoy entre −26 y −28°, empuja
+  12 a 16 km/s y pesa 6,4 a 7,9 millones de soles si pasó a 200 km/s. Con otra velocidad, el peso cambia en proporción.
+- **Falla la exigencia de Yui.** Las velocidades tapadas quedan alrededor de cero: el cuerpo dibuja la rama, pero no predice cómo se mueve. **No está confirmado.**
+- Es también el cruce que pasa más nítido por el costado: 74 ± 13 pársecs. Para que sea exacto, la rama tendría que estar 71 ± 16 pársecs más cerca que el río.
+- 1194 tiene una sola búsqueda y todas usan la misma galaxia y el mismo peso de cúmulo (10.000 soles).
+
+Programas: `medidas.py`, `nacer.py` y `golpear_nacido.py`.
 
 ## Tercera vuelta: todas las herramientas juntas
 
