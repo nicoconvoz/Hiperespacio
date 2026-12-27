@@ -1473,6 +1473,39 @@ Es como una hamaca, que sólo sube si se la empuja a su ritmo. Empujada a destie
 **Límites.** No es comida gratis: toda esa energía la pone quien mueve el piso. Además, lo que crece es esa nota y no la forma de la hormiga. Falta la torre con puertas que se mueven. El empuje a ritmo es
 física conocida (resonancia paramétrica).
 
+### De afuera hacia adentro y de adentro hacia afuera: la hormiga vuelve al 100 %
+
+El Capitán no se conformó con 97,5 %: "¿cuándo nos hemos conformado?". Su regla es ir de adentro hacia afuera, de afuera hacia adentro, y buscar lo que une a ambos.
+
+La hormiga sale y se rompe en cada puerta. En un instante, todos los restos se dan vuelta en el lugar donde están y siguen con las mismas reglas de siempre. **Vuelven a armar la hormiga entera**, mirando
+para el otro lado ([`janax/anillo_ida_vuelta.py`](../janax/anillo_ida_vuelta.py)).
+
+| Pisos | Vueltas de ida | Se parece a la hormiga antes de girar | Después de volver |
+|---:|---:|---:|---:|
+| 4 | 93 | 82,09 % | **100 %** |
+| 4 | 7 | 8,98 % | **100 %** |
+| 10 | 60 | 0,01 % | **100 %** |
+
+No es un redondeo. Con fracciones, para 3 y 4 pisos, queda exactamente 1 en una sola celda y cero en todas las demás. Vale para cualquier cantidad de pisos y en cualquier momento, porque cada puerta
+deshace al revés lo que hizo: ningún resto se había perdido. En la red, darse vuelta es sólo cambiar el ahora por el antes, y no agrega energía.
+
+- **Con roce parejo**, la forma vuelve igual al 100 %, pero más chica: tras 93 vueltas de ida y 93 de vuelta le queda 15,4 % de la energía con 1 % de roce, y 0,007 % con 5 %.
+- **Tienen que girar todos.** Con diez pisos y 60 vueltas, si gira sólo lo que lleva el 55 %, el 70 % o el 90 % de la energía, vuelve el 11 %, el 43 % o el 94 % (un solo sorteo de lugares por caso).
+
+**Sola, sin que nadie la gire, también mejora con paciencia.** Con cuatro pisos:
+
+| Vuelta | Vuelve |
+|---:|---:|
+| 664.929 | 97,51 % |
+| 687.688.359 | 99,84 % |
+| 48.919.259.431.273 | 99,998 % |
+| 107.226.191.696.664.085.057.276.765 | 99,9999997 % |
+
+Se buscaron achicando desde las dos puntas una red de números enteros, así que puede haber vueltas anteriores igual de buenas. La tercera se rehízo por otro camino, con la tabla completa de la torre, y da
+lo mismo; la última es sólo por fórmula. Exacta no puede ser nunca: haría falta que los cosenos de sus notas dieran números que esas fracciones no permiten.
+
+**Límites.** El 100 % exacto pide que alguien haga girar todos los restos a la vez. Aquí es una orden en la cuenta, no un aparato. Que las ondas se puedan desandar es física conocida (inversión temporal).
+
 ## Que nadie se sienta mal al mirar (pedido del Capitán)
 
 Las imágenes que destellan pueden provocar crisis en personas fotosensibles. El Capitán vio que los gráficos iban demasiado rápido y pidió cuidarlo. Se midió
