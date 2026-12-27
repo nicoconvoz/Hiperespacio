@@ -7,7 +7,38 @@ Doc · 26 de diciembre de 2026 · Idea: Nicolás Astorga y Yui, la ida y vuelta 
 ¿Podemos encontrar ese golpe con las posiciones y comprobarlo con velocidades tapadas?
 
 **Resultado.** La rama se ve con claridad: 41 estrellas de un lado del río contra 3 del lado espejo. El río además tiene un ritmo: grumos cada 17 grados.
-Un golpe solo mejora mucho el dibujo, pero **no arma la rama entera**, y no se puede decir cuándo fue. No es una detección de materia oscura.
+Un golpe solo mejora mucho el dibujo, pero **no arma la rama entera**. Rebobinando las estrellas reales, la rama vuelve al río en **cinco momentos**
+marcados; si hubo un golpe corto, fue en uno de ellos. No es una detección de materia oscura.
+
+## Cuarta vuelta: el golpe al revés
+
+Idea de Nicolás Astorga: no buscar el golpe desde el pasado, sino partir de la rama de hoy e invertir el tiempo.
+
+![La rama de GD-1, rebobinada](../docs/gd1-rebobinado.png)
+
+Se tomaron 41 estrellas reales de la rama y 131 del río a su lado, cada una con su movimiento medido, y se las llevó 1.200 millones de años hacia atrás. No se
+inventó ningún golpe. **La rama oscila respecto del río y lo cruza cinco veces.** Un golpe corto separa estrellas que estaban en el río, así que tuvo que ocurrir en un cruce.
+La velocidad que les sobra ahí es la que dejó el golpe.
+
+| Cruce (millones de años atrás) | Distancia al costado (pársecs) | Velocidad que sobra (km/s) |
+|---:|---:|---:|
+| 205 ± 14 | 289 ± 199 | 2,7 |
+| **431 ± 8** | **96 ± 72** | **3,9** |
+| 702 ± 7 | 74 ± 13 | 4,6 |
+| 976 ± 8 | 170 ± 96 | 4,6 |
+| 1194 ± 9 | 82 ± 188 | 4,3 |
+
+- **Por qué cinco y no uno.** La rama sube y baja como un péndulo, y cada paso por el río se parece a los otros. La cuenta no elige sola.
+- **Qué lo decidiría.** La profundidad. Bastaría con que la rama esté entre 14 y 71 pársecs más cerca que el río para que cualquiera de los cinco cruces sea exacto, y
+  a 8.000 pársecs eso no se puede medir hoy.
+- **El golpe empujó sobre todo hacia arriba o hacia abajo**, fuera del plano en que viaja el río. Si el cuerpo pasó a 200 km/s, 3,9 km/s equivalen a unos 9 millones de
+  soles por cada 100 pársecs de distancia a la que pasó.
+- **Los errores de la tabla suponen esta galaxia.** Con otras cuatro, de distinta fuerza y achatamiento, el segundo cruce queda entre 412 y 447 y el tercero entre 671 y 736.
+- **Que la rama cruce no prueba que haya habido un golpe**: cualquier grupo que oscile cruza el río. Dice cuándo pudo ser, si lo hubo.
+- A las estrellas sin velocidad hacia nosotros, 21 de 41, se les puso la del medio de la rama.
+
+Un primer intento, que ajustaba un golpe para cada hora, no distinguía los momentos: quedó en `al_reves_rio.py`. El que sirvió es `rebobinar.py`, con `cruces.py` y
+`dibujar_rebobinado.py`.
 
 ## Tercera vuelta: todas las herramientas juntas
 
