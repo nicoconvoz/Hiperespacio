@@ -99,5 +99,5 @@ Separa las estrellas que suben rápido y bajan despacio de las que hacen lo cont
 
 ## El río de estrellas GD-1 (2026-12-26)
 
-La rama desviada se ve clara: 41 estrellas de un lado del río y 3 del otro. Se buscó el golpe de un cuerpo invisible: todas las épocas señalan el mismo lugar, pero
-un golpe solo explica una quinta parte de la rama. Detalle en [RIO-GD1.md](RIO-GD1.md).
+La rama desviada se ve clara: 41 estrellas de un lado del río y 3 del otro. El río también tiene grumos cada 17 grados, un ritmo ya publicado. El golpe de un cuerpo
+invisible mejora el dibujo, pero no arma la rama entera ni se sabe cuándo habría sido. Detalle en [RIO-GD1.md](RIO-GD1.md).

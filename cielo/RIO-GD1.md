@@ -6,8 +6,48 @@ Doc · 26 de diciembre de 2026 · Idea: Nicolás Astorga y Yui, la ida y vuelta 
 [Bonaca y otros (2018)](https://arxiv.org/abs/1811.03631) lo explican con el paso de un cuerpo invisible de entre 1 y 100 millones de soles.
 ¿Podemos encontrar ese golpe con las posiciones y comprobarlo con velocidades tapadas?
 
-**Resultado.** La rama se ve con claridad: 41 estrellas de un lado del río contra 3 del lado espejo. Un solo golpe, en nuestro modelo, siempre cae en el
-mismo lugar, entre −35 y −32 grados, pero **arma apenas una quinta parte de la rama**. No alcanza para decir qué la hizo ni cuándo.
+**Resultado.** La rama se ve con claridad: 41 estrellas de un lado del río contra 3 del lado espejo. El río además tiene un ritmo: grumos cada 17 grados.
+Un golpe solo mejora mucho el dibujo, pero **no arma la rama entera**, y no se puede decir cuándo fue. No es una detección de materia oscura.
+
+## Tercera vuelta: todas las herramientas juntas
+
+**El espejo.** Se comparó un lado con el otro por todo el río. Sólo se distingue la rama, entre −40 y −27,5 grados. Entre −35 y −30 no apareció nada igual en
+400 ríos con los lados sorteados. `rio_murcielago.py`
+
+**El murciélago.** El murmullo soltado en la rama entra al río alrededor de −32 (entre −36 y −28). Pero la rama corre casi paralela, así que eso dice dónde está y
+no de dónde salió. La dimensión del tramo herido, 3,7, no se distingue de la de los tramos quietos, 3,8.
+
+**El eco.** Los grumos vuelven cada 17,4 grados, con 39 % de cambio; no pasó en 600 ríos al azar. Las estrellas de al lado no muestran ese ritmo, así que no
+parece cosa del telescopio. Con sólo las brillantes no alcanza: por azar pasa en 5 de cada 100. Ya estaba publicado:
+[Ibata y otros (2020)](https://arxiv.org/abs/2002.01488) midieron grumos cada 2,64 ± 0,18 kiloparsecs y los explican sin ningún golpe. Los nuestros son unos 2,4. `rio_ritmo.py`
+
+**La hormiga: un río con ancho real que vuelve exacto.** Setecientas estrellas con el ancho medido caminan hacia atrás, reciben uno o dos golpes y vuelven con los mismos
+pasos. Sin golpe, cada una regresa a su lugar con diferencia cero. `ancho.py`
+
+| Control | Se puso | Se leyó, con otras estrellas simuladas |
+|---|---|---|
+| Hora (millones de años) | 270 · 495 · 585 · 888 | 246 · 822 · 900 · 894 |
+| Lugar (grados) | −30,5 · −40,1 · −49,2 · −49,2 | −32,5 · −42,4 · −54,8 · −45,7 |
+| Masa (millones de soles, a 200 km/s) | 29 · 54 · 13 · 10 | 24 · 39 · 19 · 5 |
+| Río sin golpe | ventaja 4,7 | |
+
+El lugar sale a menos de 6 grados y la masa dentro de un factor 2,2. **La hora no es confiable.** Buscando con las mismas estrellas con que se plantó, todo salía mejor;
+esa prueba no vale.
+
+**GD-1, seis búsquedas con un golpe:**
+
+- Ventaja por posiciones entre 82 y 101, contra 4,7 sin golpe y un techo de 228.
+- Lugar entre −50 y −36 grados. La hora se va siempre hacia el borde más viejo que se le permite, aun con 1.200 millones de años.
+- Masa entre 5 y 10 millones de soles si pasó a 200 km/s; con otra velocidad, cambia en proporción. Cae dentro del rango publicado.
+- Pone en la rama entre 3 y 8 % de las estrellas de su tramo; la real tiene 23 %.
+- Las velocidades tapadas se oponen en cuatro búsquedas (cerca de −11) y no en las dos con otras estrellas simuladas (+2 y +3).
+
+**Con dos golpes** (tres búsquedas) la ventaja es la misma, de 96 a 102, con el doble de perillas: no hay motivo para preferirlos. Llegan a poner 14 % en la rama, pero abren el
+hueco en otro lugar. Un par de golpes plantado tampoco se recuperó.
+
+**Qué cambia de la segunda vuelta.** Allí las seis épocas señalaban de −35 a −32 grados. Con el ancho real ese acuerdo desaparece: era efecto del río fino.
+
+**Qué falta.** El ritmo de grumos indica que el río nació con textura propia, y aquí se lo supuso parejo. Lo próximo sería hacerlo nacer de su cúmulo, con sus grumos, y recién entonces golpearlo.
 
 ## Segunda vuelta, con muchas más estrellas
 
