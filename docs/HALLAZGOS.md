@@ -1506,6 +1506,29 @@ lo mismo; la última es sólo por fórmula. Exacta no puede ser nunca: haría fa
 
 **Límites.** El 100 % exacto pide que alguien haga girar todos los restos a la vez. Aquí es una orden en la cuenta, no un aparato. Que las ondas se puedan desandar es física conocida (inversión temporal).
 
+### ¿Qué restos conviene girar primero? (hallazgo de Yui)
+
+Yui (ChatGPT) preguntó qué pasa si gira sólo la mitad de los lugares, y encontró cuáles importan más. Con diez pisos y 60 vueltas, sus números salen iguales con nuestra red
+(`python janax/anillo_ida_vuelta.py parte`):
+
+| Qué mitad gira | Invirtiendo la pendiente (Yui) | Invirtiendo el movimiento (nosotros) |
+|---|---:|---:|
+| Desde la base | 27,61 % | 12,04 % |
+| Los de más energía | 73,94 % | 76,49 % |
+| **Los de mayor diferencia entre los dos sentidos** | **90,29 %** | **87,49 %** |
+| Todos | 100 % | 100 % |
+
+**La regla de Yui es la mejor posible.** Lo que se pierde es una suma, un término por cada lugar que no gira, así que conviene girar primero los términos más grandes. Vale mientras lo recuperado quede con su
+signo, como en todos estos casos.
+
+**Por qué hay dos columnas.** Una onda en un lugar tiene pendiente y movimiento, y para que desande el camino alcanza con invertir una de las dos cosas. Con todos los lugares da lo mismo. Con una parte, no: si se
+invierte el movimiento, los lugares quietos no hace falta tocarlos; si se invierte la pendiente, los que no hace falta tocar son los planos.
+
+**Cuántos hacen falta.** Con diez pisos, para volver al 90 % hay que girar cerca de la mitad de los 1.024 lugares, y para el 99,9 %, unos 900.
+
+La ventana `Hormiga.html` de Yui se probó en el navegador: los botones, la ida, el giro de la mitad y el regreso dan lo que dice su informe. **Con diez pisos destella de más:** según nuestro medidor
+llega a 44 % del bloque en la vuelta 60, y a 33 % en la velocidad más lenta. El límite es 25 %. Antes de compartirla conviene calmarla.
+
 ## Que nadie se sienta mal al mirar (pedido del Capitán)
 
 Las imágenes que destellan pueden provocar crisis en personas fotosensibles. El Capitán vio que los gráficos iban demasiado rápido y pidió cuidarlo. Se midió

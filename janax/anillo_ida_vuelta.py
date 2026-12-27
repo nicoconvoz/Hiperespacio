@@ -1,12 +1,12 @@
 """Out and back in. Idea: Nicolas Astorga: from the outside in and from the inside out, and what joins them. The ant goes out and breaks at
 each door; then, at one instant, every leftover turns round where it stands, and all of them walk home. Nobody is told where to go.
-Usage: python anillo_ida_vuelta.py vuelta|paciencia"""
+Usage: python anillo_ida_vuelta.py vuelta|paciencia|parte"""
 import sys
 from decimal import Decimal as D, getcontext
 from fractions import Fraction as F
 import numpy as np
 import anillo_medir as am
-from anillo_regreso import C2, celdas, ver, bicho
+from anillo_regreso import C2, SG, celdas, ver, bicho
 def anda(e, N, n):
     for _ in range(n): e = am.paso(*e, N), e[0]
     return e
@@ -116,4 +116,16 @@ def paciencia():
         if m & 1: x = por(P, x)
         m >>= 1; P = por(P, P) if m else P
     print("la misma cuenta con la tabla entera, vuelta", t, ":", f"{100*x[0][0]**2:.12f} %")
-if __name__ == '__main__': {'vuelta': vuelta, 'paciencia': paciencia}[sys.argv[1]]()
+def parte():                                    # only some places turn round: which ones matter. The rule of the biggest difference is Yui's
+    from anillo_regreso import giro
+    rng = np.random.default_rng(1); i = np.arange(C2); f = lambda x: np.exp(-((x-128)/SG)**2/2)
+    for N, n in ((10, 60), (10, 7), (4, 93)):
+        P = np.linalg.matrix_power(giro(N), n); h = np.r_[0*i, f(i-1)-f(i+1)]*np.tile(am.ancho(N)**.5, 2); h /= (h@h)**.5; x = P@h; L, R = x[:C2], x[C2:]
+        for sg, giro_ in ((1, "se invierte el movimiento"), (-1, "se invierte la pendiente")):           # two ways of turning round; with every place they are the same
+            casa = sg*np.r_[h[C2:], h[:C2]]; d = (R-sg*L)**2
+            def vuelve(m): y = np.r_[np.where(m, sg*R, L), np.where(m, sg*L, R)]; return float(casa@(P@y)), 1-float(d[~m].sum())
+            def primeros(v): m = np.zeros(C2, bool); m[np.argsort(-v, kind='stable')[:512]] = True; return m
+            o = {nom: vuelve(primeros(v)) for nom, v in (("desde la base", -i), ("mas energia", R*R+L*L), ("mas diferencia", d))}; azar = max(vuelve(rng.permutation(C2) < 512)[0] for _ in range(100))
+            falta = d.sum()-np.r_[0, np.cumsum(np.sort(d)[::-1])]; assert all(abs(a-b) < 1e-9 for a, b in o.values()) and azar < o["mas diferencia"][0]
+            print(N, "pisos,", n, "vueltas,", giro_, "en la mitad:", {k: round(100*a*a, 2) for k, (a, b) in o.items()}, "% ; mejor de 100 sorteos", round(100*azar**2, 2), "; lugares para 90, 99 y 99.9 %:", [int(np.argmax(1-falta >= q**.5)) for q in (.9, .99, .999)], flush=True)
+if __name__ == '__main__': {'vuelta': vuelta, 'paciencia': paciencia, 'parte': parte}[sys.argv[1]]()
