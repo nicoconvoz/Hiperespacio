@@ -1,0 +1,198 @@
+# The ant that goes home, in the small language of tejedor.py. pedido, caja, escribir, empacar and esperar come from geometria.txt.
+# Each of the 1024 cells holds two waves, one for each way round. Nothing is moved: each wave slides as a whole (corre), and only the doors
+# work, where a third of the difference goes to both. With whole numbers that can be undone without losing a single unit.
+
+def empezar():
+    i = 0
+    while i < NODOS: Q[DER + (i << 3)] = Q[BICHO + (i << 3)]; Q[IZQU + (i << 3)] = 0; i += 1
+    corre = 0; pasos = 0; fase = 0; giros = 1; canta = 0; queda = 0; pausa = 0; resto = 33; tabla = CELDAS + (opc << 13); pisos = Q[NIVELES + (opc << 3)]
+
+def andar():                                   # tramo instants
+    n = tramo; s = corre
+    while n:
+        s += 1; i = pisos-1; d = 256; n -= 1
+        while i:                               # one door where the thread halves and its mirror, where it doubles
+            a = DER + ((512-d-s & 1023) << 3); b = IZQU + ((511-d+s & 1023) << 3); x = Q[a]; y = Q[b]; c = (x-y)//3; Q[a] = x+c; Q[b] = y+c
+            a = DER + ((512+d-s & 1023) << 3); b = IZQU + ((511+d+s & 1023) << 3); x = Q[a]; y = Q[b]; c = (y-x)//3; Q[a] = x+c; Q[b] = y+c; d = d >> 1; i -= 1
+    corre = s
+
+def elegir():                                  # who would turn round now, and how much of the ant would come back
+    i = 0
+    while i < NODOS:
+        x = Q[DER + ((i-corre & 1023) << 3)] >> 8; y = Q[IZQU + ((i+corre & 1023) << 3)] >> 8; a = Q[tabla + (i << 3)] & 1023; b = (x-y)*(x-y)*a; Q[DIF + (i << 3)] = b
+        if regla == 1: b = (x*x + y*y)*a
+        if regla == 2: b = 2000-i
+        Q[VAL + (i << 3)] = b; i += 1
+    a = 0; b = 1 << 50                         # the value that leaves out as many as asked: halving
+    while b-a > 1:
+        m = a+b >> 1; c = 0; p = VAL
+        while p < VAL + 8*NODOS:
+            if Q[p] >= m: c += 1
+            p += 8
+        if c >= cuantos: a = m
+        else: b = m
+    c = 0; p = VAL
+    while p < VAL + 8*NODOS:
+        if Q[p] > a: c += 1
+        p += 8
+    c = cuantos-c; i = 0; b = 0
+    while i < NODOS:
+        p = VAL + (i << 3); x = Q[p]; y = 0
+        if x > a: y = 1
+        if x == a and c: y = 1; c -= 1
+        Q[p] = y
+        if y == 0: b += Q[DIF + (i << 3)]
+        i += 1
+    dira = 1000000 - b//UNIDAD
+
+def girar():                                   # the chosen ones turn round where they stand: the two waves of the cell change places
+    elegir(); i = 0
+    while i < NODOS:
+        x = Q[DER + ((i-corre & 1023) << 3)]; y = Q[IZQU + ((i+corre & 1023) << 3)]
+        if Q[VAL + (i << 3)]: a = x; x = y; y = a
+        Q[NUEVA + (i << 4)] = x; Q[NUEVA + (i << 4) + 8] = y; i += 1
+    i = 0; corre = 0; fase = 2; giros = 1; pausa = 0; resto = 33; queda = 0; prometio = dira
+    while i < NODOS: Q[DER + (i << 3)] = Q[NUEVA + (i << 4)]; Q[IZQU + (i << 3)] = Q[NUEVA + (i << 4) + 8]; i += 1
+
+def parecido():                                # how much of the ant is at home, looking the way it should
+    i = 32; a = 0
+    while i < 224:
+        x = Q[DER + ((i-corre & 1023) << 3)]
+        if fase > 1: x = Q[IZQU + ((i+corre & 1023) << 3)]
+        a += (x >> 8)*(Q[BICHO + (i << 3)] >> 8) << 9; i += 1
+    es = a//UNIDAD
+
+def mover():
+    if fase == 0:
+        tramo = 8
+        if pasos >= NODOS: tramo = LARGO
+        a = vueltas*NODOS - pasos
+        if a < tramo: tramo = a
+        andar(); pasos += tramo
+        if a == tramo: fase = 1; queda = REPOSO
+    elif fase == 2:
+        tramo = 8
+        if pasos > NODOS:
+            tramo = LARGO
+            if pasos-NODOS < tramo: tramo = pasos-NODOS
+        if pasos < tramo: tramo = pasos
+        andar(); pasos -= tramo
+        if pasos == 0: fase = 3; queda = REPOSO; canta = 0
+    elif fase == 3 and canta < 3: parecido(); a = es*es//1000000; son = Q[CANTO + (canta << 3)]; fuerte = 25 + a*90//1000000; lado = 64; tocar(); canta += 1; resto = COMPAS
+    elif queda: queda -= 1
+    else: giros = 0
+
+def anillo():
+    i = 0; e = 4                               # each cell goes a part of the way to its colour: it leaves a trail and does not flash
+    if tramo > 8: e = 12
+    while i < NODOS:
+        p = Q[tabla + (i << 3)] >> 10 & 1023; x = Q[DER + ((i-corre & 1023) << 3)] >> 8
+        if x < 0: x = -x
+        x = x*p//ESCALA
+        if x > 16128: x = 16128
+        a = Q[ESTELA + (i << 4)]; a += (x-a)//e; Q[ESTELA + (i << 4)] = a; Q[TONO + (i << 4) + 8] = Q[VERDE + (a >> 8 << 3)]; x = Q[IZQU + ((i+corre & 1023) << 3)] >> 8
+        if x < 0: x = -x
+        x = x*p//ESCALA
+        if x > 16128: x = 16128
+        a = Q[ESTELA + (i << 4) + 8]; a += (x-a)//e; Q[ESTELA + (i << 4) + 8] = a; Q[TONO + (i << 4)] = Q[NARANJA + (a >> 8 << 3)]; i += 1
+    p = PIXELES; i = NPIX
+    while i:
+        a = Q[p]; c = a >> 24 & 1023; d = a >> 34 & 127
+        if d <= Q[tabla + (c << 3)] >> 20:
+            b = PINTURA + ((a & 0xFFFFFF) << 3); e = a >> 51 << 3; Q[b] = Q[TONO + (c << 4) + e]; b -= (a >> 41 & 1023) << 3; Q[b] = Q[TONO + ((1024-c & 1023) << 4) + e]
+        p += 8; i -= 1
+
+def redondo():                                 # the square of num in hundredths of a percent; only a whole ant is a hundred
+    a = num; num = (a*a//1000000 + 50)//100
+    if num >= 10000 and a < 1000000: num = 9999
+
+def cifra():                                   # num hundredths from the cell (bx, by), with the numbers at cifras, each avance wide
+    b = 10000; c = 0; tinta = TINTA
+    while b:
+        d = num//b; d = d - d//10*10
+        if c or d or b <= 100: c = 1; pa = Q[cifras + (d << 3)]; escribir(); bx += avance
+        if b == 100: pa = Q[cifras+80]; escribir(); bx += avance >> 1
+        b = b//10
+
+def tablero():
+    a = LINEAS; i = NL
+    while i: tinta = TINTA; pa = Q[a]; bx = Q[a+8]; by = Q[a+16]; escribir(); a += 24; i -= 1
+    fila = BOTONES; i = NB
+    while i:
+        a = Q[fila+32]; b = Q[fila+40]; c = 0
+        if a == 1 and fase == 1: c = 1
+        if a == 2 and pausa: c = 1
+        if a == 3 and b == opc: c = 1
+        if a == 4 and b == vueltas: c = 1
+        if a == 5 and b == sonido: c = 1
+        if a == 6 and b == cuantos: c = 1
+        if a == 7 and b == regla: c = 1
+        bx = Q[fila]; by = Q[fila+8]; bw = Q[fila+16]; bh = Q[fila+24]; tinta = FONDO
+        if c: tinta = ORO
+        caja(); tinta = TINTA
+        if c: tinta = TINTA+128
+        bx = Q[fila+56]; by = Q[fila+64]; pa = Q[fila+48]; escribir(); fila += 80; i -= 1
+    i = fase
+    if fase == 3 and cuantos < NODOS: i = 4
+    tinta = TINTA; bx = 14; by = 52; pa = Q[FRASES + (i << 3)]; escribir()
+    cifras = GRANDES; avance = 27; num = es; redondo(); bx = CX-70
+    if num >= 10000: bx = CX-84
+    by = CY-34; cifra(); bx += 6; pa = Q[cifras+88]; escribir()
+    cifras = CHICAS; avance = 9; num = pasos*100//NODOS; bx = CX+16; by = CY+34; cifra()
+    num = dira
+    if fase > 1: num = prometio
+    redondo(); bx = 926; by = PROMESA; cifra(); bx += 3; pa = Q[cifras+88]; escribir()
+
+def pintar():
+    parecido()
+    if fase < 2: elegir()
+    anillo(); tablero(); empacar(); cuadros += 1; sucio = 0
+
+def tocar():                                   # the place son of the scale aloud, with this strength; each note lets go the one its channel had
+    Q[DIARIO + ((sones & 127) << 3)] = son << 14 | lado << 7 | fuerte; sones += 1
+    if sonido:
+        a = CLAVES + (son << 4); canal = canal+1 & 7; b = canal; pk = 44; pb = 0; pa = 0x80 | b | Q[TOCADAS + (b << 3)] << 8; pedido(); Q[TOCADAS + (b << 3)] = Q[a]; pa = 0xC0 | b | INSTRUMENTO << 8; pedido(); pa = 0xB0 | b | 10 << 8 | lado << 16; pedido()
+        pa = 0xE0 | b | Q[a+8] << 8; pedido(); pa = 0x90 | b | Q[a] << 8 | fuerte << 16; pedido()
+
+def soltar():
+    pk = 44; pb = 0; i = 0
+    while i < 8: pa = 0x80 | i | Q[TOCADAS + (i << 3)] << 8; pedido(); i += 1
+    canal = 0
+
+def salir(): empezar(); soltar(); son = Q[CANTO+16]; fuerte = 90; lado = 64; tocar()
+
+def boton():
+    if et == 1 and fase < 2 and pasos: girar(); soltar(); son = Q[CANTO]; fuerte = 100; lado = 64; tocar()
+    if et == 2 and giros: pausa = pausa ^ 1
+    if et == 3: opc = ex; salir()
+    if et == 4: vueltas = ex; salir()
+    if et == 5: sonido = ex
+    if et == 6: cuantos = ex
+    if et == 7: regla = ex
+    if et == 8 or (et == 6 or et == 7) and fase > 1: salir()
+    sucio = 1; resto = 33
+
+def evento():                                  # et: 1 moved, 2 a button down, 3 up, 4 a key, 5 closed
+    if et == 5: vivo = 0
+    if et == 2:
+        i = NB; a = BOTONES
+        while i:
+            if ex >= Q[a] and ex < Q[a]+Q[a+16] and ey >= Q[a+8] and ey < Q[a+8]+Q[a+24]: et = Q[a+32]; ex = Q[a+40]; boton(); i = 1
+            a += 80; i -= 1
+    elif et == 4:
+        if ee == 32: et = 2; boton()
+        elif ee == 13:
+            et = 1
+            if fase > 1: et = 8
+            boton()
+
+def todo():
+    opc = 4; vueltas = 60; cuantos = NODOS; regla = 0; sonido = 1; vivo = 1; gui = GUION
+    empezar(); pintar(); pk = 43; pa = TIT; pb = LT; pedido(); salir()
+    while vivo:
+        esperar()
+        if vivo:
+            if pausa == 0 and giros: mover()
+            pintar()
+        if limite and cuadros >= limite: vivo = 0
+    if limite: pk = 1; pa = 0; pb = POZO; pedido(); pa = DER; pb = CUARTO - DER; pedido(); pa = SALIDA; pb = ancho; pedido()

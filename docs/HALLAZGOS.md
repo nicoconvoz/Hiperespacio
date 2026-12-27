@@ -1529,6 +1529,20 @@ invierte el movimiento, los lugares quietos no hace falta tocarlos; si se invier
 La ventana `Hormiga.html` de Yui se probó en el navegador: los botones, la ida, el giro de la mitad y el regreso dan lo que dice su informe. **Con diez pisos destella de más:** según nuestro medidor
 llega a 44 % del bloque en la vuelta 60, y a 33 % en la velocidad más lenta. El límite es 25 %. Antes de compartirla conviene calmarla.
 
+### La ventana: la hormiga vuelve a casa
+
+En Janax ([`hormiga.py`](../janax/hormiga.py), [`hormiga.txt`](../janax/hormiga.txt)). La hormiga sale, se rompe en cada puerta y se desparrama. Se toca «¡A casa!» y los restos vuelven. Se eligen los pisos,
+las vueltas, cuántos restos giran y cuáles primero, con la regla de Yui. Antes de girar, dice cuánto va a volver. Se puede girar en cualquier instante, sin completar una vuelta.
+
+![La hormiga después de sesenta vueltas, antes de girar](hormiga-vuelve.png)
+
+**Vuelve sin perder una sola unidad.** El programa usa números enteros. En cada puerta suma a las dos ondas un tercio de su diferencia, con redondeo y todo, y al volver resta exactamente lo mismo. Después de
+60 o 93 vueltas de ida y otras tantas de regreso, las 1.024 celdas quedan iguales a las del comienzo.
+
+**Comprobado.** Quince viajes terminan con los mismos números que una cuenta aparte en numpy ([`hormiga_pruebas.py`](../janax/hormiga_pruebas.py)), y girando la mitad salen los tres porcentajes de Yui: 90,29,
+73,94 y 27,61. Destellos: 2,1 % del bloque en el peor de los dos viajes medidos, contra 25 %. Se midió el volumen en
+los parlantes al girar y al llegar. Usa cerca de 20 % de un núcleo mientras camina, y nada cuando espera.
+
 ## Que nadie se sienta mal al mirar (pedido del Capitán)
 
 Las imágenes que destellan pueden provocar crisis en personas fotosensibles. El Capitán vio que los gráficos iban demasiado rápido y pidió cuidarlo. Se midió
