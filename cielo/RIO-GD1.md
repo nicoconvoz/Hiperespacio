@@ -6,7 +6,51 @@ Doc · 26 de diciembre de 2026 · Idea: Nicolás Astorga y Yui, la ida y vuelta 
 [Bonaca y otros (2018)](https://arxiv.org/abs/1811.03631) lo explican con el paso de un cuerpo invisible de entre 1 y 100 millones de soles.
 ¿Podemos encontrar ese golpe con las posiciones y comprobarlo con velocidades tapadas?
 
-**Resultado: con estos datos, todavía no.** Los primeros datos traen muy pocas estrellas en la rama. No confirma el golpe ni lo descarta.
+**Resultado.** La rama se ve con claridad: 41 estrellas de un lado del río contra 3 del lado espejo. Un solo golpe, en nuestro modelo, siempre cae en el
+mismo lugar, entre −35 y −32 grados, pero **arma apenas una quinta parte de la rama**. No alcanza para decir qué la hizo ni cuándo.
+
+## Segunda vuelta, con muchas más estrellas
+
+Se usó la [tabla de Tavangar y Price-Whelan](https://zenodo.org/records/15428120), que trae el campo entero. Las estrellas se eligieron por color y movimiento,
+**sin mirar de qué lado del río están ni su velocidad hacia nosotros**: 786 estrellas, unas 693 del río y 372 con esa velocidad medida.
+
+| Tramo (grados) | Sobre el río | Lado de la rama | Lado espejo | Fondo esperado |
+|---|---:|---:|---:|---:|
+| −50 a −45 | 93 | 2 | 2 | 0,8 |
+| −45 a −40 | 57 | 2 | 3 | 3,0 |
+| −40 a −35 | 54 | **11** | 2 | 0,8 |
+| −35 a −30 | 55 | **30** | 1 | 1,5 |
+| −30 a −25 | 77 | 10 | 4 | 3,8 |
+| −25 a −20 | 38 | 4 | 5 | 2,2 |
+
+El río también se afina entre −45 y −30 y entre −25 y −20. La rama viaja con el río: 34 estrellas dan −0,4 ± 0,9 km/s respecto de la línea del río.
+La rama y el hueco ya estaban publicados; esto los vuelve a encontrar con una selección propia.
+
+**El golpe, época por época.** En cada una se buscó el mejor golpe con las posiciones y las velocidades de media rama. La otra mitad quedó tapada.
+
+| Hace (millones de años) | Lugar | Ventaja por posiciones | Mitad tapada | Parte de las estrellas en la rama |
+|---|---:|---:|---:|---:|
+| 50 a 150 | −35,3 | 65 | −4,0 | 6 % |
+| 150 a 300 | −33,7 | 51 | +1,6 | 4 % |
+| 300 a 450 | −33,4 | 64 | −0,6 | 4 % |
+| 450 a 600 | −33,7 | 59 | −3,9 | 5 % |
+| 600 a 750 | −32,1 | 57 | −1,1 | 3 % |
+| 750 a 900 | −33,4 | 61 | −0,7 | 4 % |
+| **Río verdadero** | | techo: 168 | | **23 %** |
+
+- **Cuándo:** no se sabe. Las seis épocas empatan.
+- **Dónde:** todas coinciden en un tramo de tres grados.
+- **Con qué:** los mejores golpes piden entre 1 y 19 millones de soles, si el cuerpo pasó a 200 km/s. Como no explican la rama entera, no es una medida.
+- **Las velocidades tapadas** no premian ni castigan a estos golpes. Sí descartan al que habían elegido las posiciones solas, reciente y fuerte: −33.
+- **Control.** Otros golpes del modelo arman ramas con 15 a 35 % de las estrellas (17 de 3.000), así que puede hacerlas, pero ninguna con la forma de la real.
+
+**Dos errores corregidos en el camino.** Un golpe que no dejaba estrellas en un lugar se contaba como si hubiera pronosticado mal la velocidad. Y el río simulado
+tenía muy pocas estrellas justo donde pega el golpe. Las velocidades de la primera vuelta, más abajo, tienen el primer error.
+
+**Qué falta.** Un río con su ancho y su historia real, más de un golpe y otras causas, como una
+[galaxia madre](https://arxiv.org/abs/2612.04488). El trabajo de 2018 sí logró una rama con un golpe; no se reprodujo su modelo.
+
+# Primera vuelta, sólo con DESI
 
 ## Cómo se hizo
 
@@ -48,7 +92,6 @@ lejos de la rama. **No se lo puede tomar como hallazgo.**
 - Se supone un solo golpe, un río fino y una galaxia quieta. No se probaron otras explicaciones, como una galaxia madre.
 - Un golpe tampoco diría de qué está hecho el cuerpo.
 
-**Lo que sigue.** Repetirlo con los [datos de Gaia y Pan-STARRS](https://zenodo.org/records/1295543), que cubren muchas más estrellas.
-
 **Reproducir.** Con las tablas de DESI en una carpeta: `rio.py <carpeta>`, `golpe.py biblioteca <carpeta> 1 6000` (también con 2 y 3),
 `juez.py mapa <carpeta>`, `juez.py siembra <carpeta> 21 8` y `juez.py rio <carpeta>`.
+Segunda vuelta: `rio_tabla.py <tabla.mrt> <carpeta>/campo.npy`, `campo.py <carpeta>`, `epocas.py <carpeta> 2 50 150` (y las demás épocas) y `capaz.py <carpeta>`.
