@@ -91,3 +91,13 @@ posición, se adelanta 1,63 segundos cada 100 manchas. Dos pronósticos fallaron
 
 **¿Está el Siete en el Sol?** No. La prueba la propuso Yui: con otro instrumento el avance es otro, y soles sin vórtice lo imitan una de cada nueve
 veces. Los ecos impares que crecen sí se repiten en los dos instrumentos. Detalle en [SIETE-EN-EL-SOL.md](SIETE-EN-EL-SOL.md).
+
+## La película de una estrella, al revés (2026-12-26)
+
+Separa las estrellas que suben rápido y bajan despacio de las que hacen lo contrario. En el sector 106 quedan veinte por identificar. Detalle en
+[PELICULA-AL-REVES.md](PELICULA-AL-REVES.md).
+
+## El río de estrellas GD-1 (2026-12-26)
+
+Se buscó el golpe de un cuerpo invisible con posiciones y se lo comparó con velocidades tapadas. Con los datos de DESI **no alcanza para decidir**. Detalle en
+[RIO-GD1.md](RIO-GD1.md).
